@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="id" data-t="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" id="mc" content="#070711">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>SENSI 2026 · FF Sensitivity Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070711;--s1:#0F0F1E;--s2:#161626;--s3:#1D1D30;--s4:#26263C;--s5:#2F2F4A;
+  --ln:rgba(255,255,255,.06);--ln2:rgba(255,255,255,.11);--ln3:rgba(255,255,255,.18);
+  --t0:#EEEEF8;--t1:#9898B8;--t2:#52526E;--t3:#2A2A3E;
+  --sh:rgba(0,0,0,.65);--sh2:rgba(0,0,0,.28);--sh3:rgba(0,0,0,.12);
+  --nb:rgba(7,7,18,.93);
+  --ac:#FF4D1A;--ac2:#FF7744;--acg:rgba(255,77,26,.2);--acg2:rgba(255,77,26,.09);--acg3:rgba(255,77,26,.04);
+  --gold:#FFAA20;--blue:#3EA6FF;--teal:#1ED990;--pur:#A855FF;--rose:#FF3D6E;
+  --nh:62px;--sab:env(safe-area-inset-bottom,0px);
+  --r:20px;--r2:14px;--rp:999px;
+  --ease:cubic-bezier(.4,0,.2,1);--tr:.22s;
+}
+[data-t="light"]{
+  --bg:#EEEFF8;--s1:#FFFFFF;--s2:#F5F5FF;--s3:#EBEBF8;--s4:#DDDDEF;--s5:#CFCFE2;
+  --ln:rgba(0,0,0,.06);--ln2:rgba(0,0,0,.1);--ln3:rgba(0,0,0,.16);
+  --t0:#080818;--t1:#3C3C58;--t2:#8080A0;--t3:#C0C0D8;
+  --sh:rgba(0,0,0,.09);--sh2:rgba(0,0,0,.04);--sh3:rgba(0,0,0,.02);
+  --nb:rgba(238,239,248,.93);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t0);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;padding-bottom:calc(var(--nh) + var(--sab) + 14px);min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;outline:none}
+input,textarea,select{font-family:inherit;outline:none}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-thumb{background:var(--s5);border-radius:3px}
+/* Global color transition */
+body *{transition:background-color .22s var(--ease),border-color .22s var(--ease),color .22s var(--ease),box-shadow .22s var(--ease)}
+/* Exclude animation-critical */
+.splash,.splash *,.sp,.bar-fill,.spin,.ring,.amb,.spl-prog-fill{transition:none!important}
+.card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important}
+.chip,.fb-cat,.bm,.cpbtn,.fsub,.th-btn{transition:all .15s ease!important}
+.fab{transition:opacity .18s ease,transform .18s ease!important}
+.nav-btn{transition:transform .12s ease!important}
+
+/* ══ SPLASH ══ */
+#splash{position:fixed;inset:0;z-index:9999;background:#070711;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+#splash.out{animation:spOut .5s var(--ease) forwards}
+@keyframes spOut{to{opacity:0;transform:scale(.96)}}
+.amb{position:absolute;border-radius:50%;pointer-events:none}
+.amb1{width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-56%);background:radial-gradient(circle,rgba(255,77,26,.15) 0%,transparent 65%);animation:aP 3.5s ease infinite}
+.amb2{width:220px;height:220px;top:20%;right:10%;background:radial-gradient(circle,rgba(255,170,32,.09) 0%,transparent 65%);animation:aP 4s ease 1s infinite}
+@keyframes aP{0%,100%{opacity:.5;transform:translate(-50%,-56%) scale(1)}50%{opacity:1;transform:translate(-50%,-56%) scale(1.15)}}
+.sp{position:absolute;border-radius:50%;background:var(--ac);opacity:0;animation:spf var(--d,3s) ease var(--dl,0s) infinite}
+@keyframes spf{0%,100%{opacity:0;transform:translateY(0)scale(0)}50%{opacity:.6;transform:translateY(-80px)scale(1)}}
+.sp-wrap{position:relative;width:116px;height:116px;display:flex;align-items:center;justify-content:center;animation:lIn .8s cubic-bezier(.34,1.56,.64,1) .1s both}
+@keyframes lIn{from{transform:scale(.2)rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.ring{position:absolute;border-radius:34px;border:1.5px solid var(--ac);opacity:0;animation:rP 2.6s ease-out .7s infinite}
+.ring.r2{inset:-18px;border-color:rgba(255,77,26,.3);animation-delay:1.3s}
+@keyframes rP{0%{opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.sp-logo{width:116px;height:116px;border-radius:30px;background:linear-gradient(150deg,#181828,#222238);border:1px solid rgba(255,77,26,.28);display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(255,77,26,.22),0 28px 60px rgba(0,0,0,.85);position:relative;z-index:1}
+.sp-logo svg{width:60px;height:60px;color:var(--ac)}
+.sp-name{margin-top:28px;font-size:3.2rem;font-weight:900;letter-spacing:-2.5px;background:linear-gradient(135deg,#FFF 10%,var(--ac) 52%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:fU .5s ease .42s both}
+.sp-tag{margin-top:6px;font-size:.73rem;color:#3A3A50;font-weight:500;animation:fU .5s ease .57s both}
+.sp-pb{margin-top:54px;width:168px;animation:fU .5s ease .7s both}
+.sp-pb-bg{height:3px;background:rgba(255,255,255,.05);border-radius:99px;overflow:hidden}
+.sp-pb-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--gold));box-shadow:0 0 12px rgba(255,77,26,.55);animation:pbF 2.2s var(--ease) .32s forwards}
+@keyframes pbF{0%{width:0}20%{width:18%}60%{width:65%}100%{width:100%}}
+.sp-ver{position:absolute;bottom:28px;font-size:.58rem;color:#20202E;letter-spacing:2px;animation:fU .5s ease .88s both}
+@keyframes fU{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ APP SHELL ══ */
+.app{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease!important}
+.app.on{opacity:1;transform:none}
+.page{display:none}
+.page.on{display:block;animation:pgIn .28s ease both}
+@keyframes pgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ══ HOME HEADER ══ */
+.hdr{padding:3rem 1.3rem 1.4rem;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;top:-80px;right:-60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,77,26,.1) 0%,transparent 65%);pointer-events:none}
+.hdr::after{content:'';position:absolute;bottom:0;left:1.3rem;right:1.3rem;height:1px;background:linear-gradient(90deg,transparent,var(--ln2),transparent)}
+.hdr-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hdr-l{flex:1}
+.ew{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.ew-dot{width:6px;height:6px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac);animation:blink 2.2s ease infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 5px var(--ac)}50%{opacity:.3;box-shadow:0 0 16px var(--ac)}}
+.ew-txt{font-size:.62rem;font-weight:700;color:var(--ac);letter-spacing:1.8px;text-transform:uppercase}
+.hdr h1{font-size:2.25rem;font-weight:900;letter-spacing:-1.3px;line-height:1.1;color:var(--t0)}
+.hdr h1 em{font-style:normal;background:linear-gradient(125deg,var(--ac),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hdr-sub{margin-top:7px;font-size:.77rem;color:var(--t2);line-height:1.55}
+.hdr-tags{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.htag{display:inline-flex;align-items:center;gap:5px;background:var(--s2);border:1px solid var(--ln2);padding:5px 12px;border-radius:var(--rp);font-size:.62rem;font-weight:600;color:var(--t1);box-shadow:0 1px 4px var(--sh3)}
+.htag svg{color:var(--ac)}
+.htag svg{width:9px;height:9px}
+.th-row{display:flex;gap:6px;flex-shrink:0;margin-top:2px}
+.th-btn{width:42px;height:42px;border-radius:13px;background:var(--s2);border:1.5px solid var(--ln2);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px var(--sh2)}
+.th-btn:active{transform:scale(.85) rotate(20deg)!important}
+.th-btn svg{width:18px;height:18px;color:var(--t1)}
+.col-btn{width:42px;height:42px;border-radius:13px;background:var(--s2);border:1.5px solid var(--ln2);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px var(--sh2);position:relative}
+.col-btn:active{transform:scale(.85)!important}
+.col-dot{width:18px;height:18px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 2px var(--s2),0 0 10px var(--acg)}
+.col-pop{position:absolute;top:48px;right:0;background:var(--s2);border:1.5px solid var(--ln2);border-radius:16px;padding:12px;box-shadow:0 16px 40px var(--sh);display:none;z-index:600;width:200px;max-height:280px;overflow-y:auto}
+.col-pop.on{display:block;animation:colIn .2s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes colIn{from{opacity:0;transform:translateY(-8px) scale(.94)}to{opacity:1;transform:none}}
+.col-title{font-size:.62rem;font-weight:700;color:var(--t2);letter-spacing:.8px;text-transform:uppercase;margin-bottom:9px;padding:0 2px}
+.col-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.col-sw{width:36px;height:36px;border-radius:11px;border:2px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .14s!important}
+.col-sw:active{transform:scale(.88)!important}
+.col-sw.sel{border-color:var(--t0)}
+.col-sw svg{width:14px;height:14px;color:#fff;opacity:0;transition:none}
+.col-sw.sel svg{opacity:1}
+[data-t="dark"] .ic-moon{display:none}
+[data-t="light"] .ic-sun{display:none}
+
+/* ══ SEARCH ══ */
+.srch{padding:.9rem 1.3rem 0}
+.srch-b{display:flex;align-items:center;background:var(--s1);border:1.5px solid var(--ln2);border-radius:var(--rp);padding:0 .95rem;box-shadow:0 2px 14px var(--sh2);transition:border-color .18s,box-shadow .18s!important}
+.srch-b:focus-within{border-color:rgba(255,77,26,.48);box-shadow:0 0 0 3px var(--acg2),0 2px 14px var(--sh2)}
+.srch-b svg{width:16px;height:16px;color:var(--t2);flex-shrink:0}
+.srch-i{flex:1;background:none;border:none;padding:.84rem .75rem;font-size:.88rem;font-weight:500;color:var(--t0);transition:none!important}
+.srch-i::placeholder{color:var(--t2);font-weight:400}
+.srch-x{color:var(--t2);padding:4px;border-radius:8px;display:flex;align-items:center}
+.srch-x:hover{color:var(--t1);background:var(--s3)}
+.srch-x svg{width:15px;height:15px}
+
+/* ══ CHIPS + TOOLBAR ══ */
+.chips-w{padding:.7rem 1.3rem 0;overflow-x:auto;scrollbar-width:none}
+.chips-w::-webkit-scrollbar{display:none}
+.chips-t{display:flex;gap:7px;width:max-content}
+.chip{display:flex;align-items:center;gap:5px;background:var(--s1);border:1.5px solid var(--ln2);padding:.38rem .9rem;border-radius:var(--rp);font-size:.68rem;font-weight:600;color:var(--t1);cursor:pointer;white-space:nowrap;box-shadow:0 1px 6px var(--sh3)}
+.chip svg{width:10px;height:10px;opacity:.55;transition:none}
+.chip:active{transform:scale(.92)}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 4px 16px rgba(255,77,26,.35)}
+.chip.on svg{opacity:1}
+.bar-r{display:flex;align-items:center;justify-content:space-between;padding:.5rem 1.3rem .4rem}
+.res-c{font-size:.7rem;font-weight:600;color:var(--t2);display:flex;align-items:center;gap:5px}
+.res-c svg{width:12px;height:12px}
+.sort-w{display:flex;align-items:center;gap:6px}
+.sort-s{background:var(--s2);border:1.5px solid var(--ln2);border-radius:10px;padding:4px 24px 4px 9px;font-size:.67rem;font-weight:600;color:var(--t1);cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='2.5'%3E%3Cpolyline points='6,9 12,15 18,9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center}
+
+/* ══ SECTION ROW ══ */
+.sec-r{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.3rem .5rem}
+.sec-l{display:flex;align-items:center;gap:7px;font-size:.82rem;font-weight:800;color:var(--t0)}
+.sec-l svg{width:14px;height:14px;color:var(--ac)}
+.sec-bd{font-size:.58rem;font-weight:700;padding:2px 8px;border-radius:var(--rp);background:var(--acg2);border:1px solid var(--acg);color:var(--ac);letter-spacing:.5px}
+
+/* ══ MINI CARDS (horizontal) ══ */
+.hscr{padding:0 1.3rem .6rem;overflow-x:auto;scrollbar-width:none}
+.hscr::-webkit-scrollbar{display:none}
+.hrow{display:flex;gap:10px;width:max-content}
+.mc{width:200px;background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:1rem;flex-shrink:0;box-shadow:0 2px 12px var(--sh2);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important}
+.mc:hover{border-color:var(--acg)}
+.mc:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--sh)}
+.mc-b{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:var(--rp);font-size:.58rem;font-weight:700;margin-bottom:8px}
+.mc-b.hot{background:rgba(255,170,32,.12);border:1px solid rgba(255,170,32,.22);color:var(--gold)}
+.mc-b.nw{background:rgba(62,166,255,.12);border:1px solid rgba(62,166,255,.22);color:var(--blue)}
+.mc-b svg{width:8px;height:8px}
+.mc-n{font-size:.78rem;font-weight:800;color:var(--t0);line-height:1.3;margin-bottom:2px}
+.mc-s{font-size:.6rem;color:var(--t2);margin-bottom:9px}
+.mc-g{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.mc-c{background:var(--s2);border-radius:8px;padding:5px 6px;text-align:center;border:1px solid var(--ln)}
+.mc-c span{display:block;font-size:.53rem;color:var(--t2);font-weight:500;margin-bottom:1px}
+.mc-c b{font-size:.8rem;font-weight:800;color:var(--t0)}
+
+/* ══ DEVICE GRID ══ */
+.dg{padding:0 1rem 1rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+@media(max-width:640px){.dg{grid-template-columns:1fr}}
+
+/* ══ DEVICE CARD ══ */
+.card{background:var(--s1);background-image:linear-gradient(160deg,rgba(255,255,255,.025),transparent 40%);border-radius:var(--r);border:1px solid var(--ln);padding:1.2rem 1.2rem 1.1rem;position:relative;overflow:hidden;box-shadow:0 2px 12px var(--sh3);animation:cIn .3s ease both}
+@keyframes cIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--ac),transparent);opacity:0;transition:opacity .22s!important}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,77,26,.22);box-shadow:0 16px 40px var(--sh),0 0 0 1px rgba(255,77,26,.08)}
+.card:hover::before{opacity:1}
+[data-t="light"] .card{box-shadow:0 2px 14px rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.04)}
+[data-t="light"] .card:hover{box-shadow:0 10px 30px rgba(0,0,0,.1),0 0 0 1.5px rgba(255,77,26,.18)}
+.c-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;gap:8px}
+.c-inf{flex:1;min-width:0}
+.c-nm{font-size:.95rem;font-weight:700;color:var(--t0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.c-cat{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:2px 9px;border-radius:var(--rp);font-size:.61rem;font-weight:600;background:var(--s2);border:1px solid var(--ln)}
+.c-cat svg{width:8px;height:8px;flex-shrink:0}
+.cg{background:rgba(255,77,26,.09);border-color:rgba(255,77,26,.2);color:#FF6844}
+.cp{background:rgba(255,170,32,.09);border-color:rgba(255,170,32,.2);color:var(--gold)}
+.cm{background:rgba(62,166,255,.09);border-color:rgba(62,166,255,.2);color:var(--blue)}
+.cb{background:rgba(30,217,144,.09);border-color:rgba(30,217,144,.2);color:var(--teal)}
+.cf{background:rgba(168,85,255,.09);border-color:rgba(168,85,255,.2);color:var(--pur)}
+.ci{background:rgba(180,180,200,.08);border-color:rgba(180,180,200,.18);color:#A0A0C0}
+.ct{background:rgba(62,166,255,.08);border-color:rgba(62,166,255,.18);color:#60C0FF}
+.c-acts{display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex-shrink:0}
+.bm,.cpbtn{width:33px;height:33px;border-radius:10px;background:var(--s2);border:1.5px solid var(--ln2);display:flex;align-items:center;justify-content:center}
+.bm svg,.cpbtn svg{width:13px;height:13px;color:var(--t2)}
+.bm:active,.cpbtn:active{transform:scale(.82)}
+.bm.on{background:var(--acg2);border-color:rgba(255,77,26,.32)}
+.bm.on svg{color:var(--ac)}
+.cpbtn.ok{background:rgba(30,217,144,.12);border-color:rgba(30,217,144,.3)}
+.cpbtn.ok svg{color:var(--teal)}
+/* bars */
+.bars{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.br{display:flex;flex-direction:column;gap:3px}
+.bm2{display:flex;justify-content:space-between;align-items:center}
+.bl{font-size:.62rem;font-weight:600;color:var(--t2);display:flex;align-items:center;gap:4px}
+.bl svg{width:9px;height:9px}
+.bv{font-size:.7rem;font-weight:800;color:var(--t0)}
+.bb{height:4px;background:var(--s3);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;width:0%;transition:width .9s var(--ease)}
+.fg{background:linear-gradient(90deg,#FF4D1A,#FF8048)}
+.fr{background:linear-gradient(90deg,#FF1A38,#FF4D1A)}
+.f2{background:linear-gradient(90deg,#3EA6FF,#80CCFF)}
+.f4{background:linear-gradient(90deg,#1ED990,#66F4B4)}
+.fs{background:linear-gradient(90deg,#FFAA20,#FFD060)}
+.ff{background:linear-gradient(90deg,#A855FF,#D08CFF)}
+/* footer */
+.c-ft{display:flex;align-items:center;justify-content:space-between;padding-top:9px;border-top:1px solid var(--ln);margin-top:3px}
+.cfl{font-size:.62rem;color:var(--t2);display:flex;align-items:center;gap:4px}
+.cfl svg{width:10px;height:10px}
+.dpi{font-size:.71rem;font-weight:800;color:var(--ac);background:var(--acg3);border:1px solid var(--acg2);padding:4px 11px;border-radius:9px;font-variant-numeric:tabular-nums}
+/* empty */
+.empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;padding:3rem 2rem;text-align:center;background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);box-shadow:0 2px 12px var(--sh3)}
+.empty svg{width:46px;height:46px;color:var(--t2);opacity:.25;margin-bottom:14px}
+.empty h3{font-size:.94rem;font-weight:700;color:var(--t1);margin-bottom:4px}
+.empty p{font-size:.76rem;color:var(--t2)}
+.ebtn{margin-top:14px;padding:8px 22px;border-radius:var(--rp);background:var(--ac);color:#fff;font-size:.78rem;font-weight:700;box-shadow:0 4px 14px rgba(255,77,26,.3);transition:opacity .15s,transform .1s!important}
+.ebtn:active{transform:scale(.96);opacity:.9}
+/* footnote */
+.fnote{margin:1rem 1rem 0;padding:1.1rem 1.3rem;background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);text-align:center;font-size:.62rem;color:var(--t2);line-height:1.8;box-shadow:0 2px 10px var(--sh3)}
+
+/* ══ BOTTOM NAV ══ */
+.bnav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nh) + var(--sab));background:var(--nb);border-top:1px solid var(--ln2);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);display:flex;align-items:flex-start;justify-content:space-around;padding:0 4px;padding-bottom:var(--sab);z-index:500;box-shadow:0 -8px 24px var(--sh3)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 4px 4px;background:none;-webkit-user-select:none;user-select:none}
+.nav-btn:active{transform:scale(.84)}
+.nav-ic{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:background .16s!important}
+.nav-ic svg{width:20px;height:20px;color:var(--t2);transition:color .16s!important}
+.nav-lb{font-size:.56rem;font-weight:600;color:var(--t2);transition:color .16s!important}
+.nav-btn.on .nav-ic{background:rgba(255,77,26,.14)}
+.nav-btn.on .nav-ic svg{color:var(--ac)}
+.nav-btn.on .nav-lb{color:var(--ac)}
+
+/* ══ PAGE HEADER ══ */
+.pgh{padding:2.6rem 1.3rem 1.3rem;position:relative}
+.pgh::after{content:'';position:absolute;bottom:0;left:1.3rem;right:1.3rem;height:1px;background:linear-gradient(90deg,transparent,var(--ln2),transparent)}
+.pgh-row{display:flex;align-items:center;gap:11px;margin-bottom:5px}
+.pgh-ic{width:40px;height:40px;border-radius:12px;background:var(--acg2);border:1px solid var(--acg);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px var(--acg2)}
+.pgh-ic svg{width:19px;height:19px;color:var(--ac)}
+.pgh h2{font-size:1.8rem;font-weight:900;letter-spacing:-.8px;color:var(--t0)}
+.pgh h2 em{font-style:normal;color:var(--ac)}
+.pgh p{font-size:.76rem;color:var(--t2);margin-top:4px}
+
+/* ══ COMMUNITY CARDS ══ */
+.cwrap{padding:.75rem 1rem 0;display:flex;flex-direction:column;gap:11px}
+.cc{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:1.1rem;box-shadow:0 2px 10px var(--sh3);animation:cIn .3s ease both}
+.cc-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cc-av{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--ac),var(--gold));display:flex;align-items:center;justify-content:center;font-size:.86rem;font-weight:900;color:#fff;box-shadow:0 4px 14px rgba(255,77,26,.3);flex-shrink:0}
+.cc-m{flex:1;min-width:0}
+.cc-nk{font-size:.85rem;font-weight:700;color:var(--t0)}
+.cc-dv{font-size:.67rem;color:var(--t2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-ts{font-size:.59rem;color:var(--t2);flex-shrink:0}
+.cc-tt{font-size:.82rem;font-weight:700;color:var(--t0);margin-bottom:8px}
+.cc-vg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:9px}
+.cv{background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:7px;text-align:center}
+.cv span{display:block;font-size:.55rem;font-weight:600;color:var(--t2);margin-bottom:2px}
+.cv b{font-size:.86rem;font-weight:800;color:var(--t0)}
+.cc-note{font-size:.69rem;color:var(--t2);background:var(--s2);border-radius:10px;padding:8px 11px;border-left:3px solid var(--ac);line-height:1.6}
+.cempty{display:flex;flex-direction:column;align-items:center;padding:2.5rem 1.5rem;text-align:center;background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);margin:0 1rem;box-shadow:0 2px 10px var(--sh3)}
+.cempty svg{width:44px;height:44px;color:var(--t2);opacity:.22;margin-bottom:12px}
+.cempty p{font-size:.77rem;color:var(--t2);line-height:1.65}
+.ld{display:flex;align-items:center;justify-content:center;padding:2.5rem}
+.spin{width:26px;height:26px;border:2.5px solid var(--s4);border-top-color:var(--ac);border-radius:50%;animation:sp .62s linear infinite;transition:none!important}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ══ FORMS ══ */
+.fbody{padding:0 1rem 1rem}
+.fdiv{display:flex;align-items:center;gap:10px;padding:1.1rem 0 .4rem}
+.fline{flex:1;height:1px;background:var(--ln2)}
+.fdtxt{font-size:.63rem;font-weight:700;color:var(--t2);white-space:nowrap}
+.fsec{font-size:.62rem;font-weight:800;color:var(--ac);letter-spacing:1.4px;text-transform:uppercase;margin:18px 0 10px;display:flex;align-items:center;gap:5px}
+.fsec svg{width:10px;height:10px}
+.fg2{margin-bottom:10px}
+.flab{display:block;font-size:.7rem;font-weight:600;color:var(--t1);margin-bottom:5px}
+.flab .req{color:var(--ac)}
+.fi,.fta{width:100%;background:var(--s1);border:1.5px solid var(--ln2);border-radius:13px;padding:.7rem .95rem;font-size:.86rem;color:var(--t0);font-weight:500;box-shadow:0 1px 6px var(--sh3);transition:border-color .18s,box-shadow .18s!important}
+.fi::placeholder,.fta::placeholder{color:var(--t2);font-weight:400}
+.fi:focus,.fta:focus{border-color:rgba(255,77,26,.5);box-shadow:0 0 0 3px var(--acg2)}
+.fta{resize:none;height:88px;line-height:1.55}
+.fg3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.sgl{display:block;font-size:.61rem;font-weight:600;color:var(--t2);margin-bottom:4px}
+.fsub{width:100%;padding:.95rem;border-radius:14px;background:linear-gradient(135deg,var(--ac),#FF7040);color:#fff;font-size:.9rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;box-shadow:0 8px 24px rgba(255,77,26,.3);transition:opacity .15s,transform .1s!important}
+.fsub:active{transform:scale(.98);opacity:.88}
+.fsub:disabled{opacity:.5;cursor:not-allowed}
+.fsub svg{width:17px;height:17px}
+.rfbtn{display:flex;align-items:center;gap:4px;background:var(--acg2);border:1px solid var(--acg);color:var(--ac);font-size:.63rem;font-weight:700;padding:5px 11px;border-radius:9px}
+.dlbtn{display:flex;align-items:center;gap:4px;background:var(--s2);border:1.5px solid var(--ln2);color:var(--t1);font-size:.67rem;font-weight:700;padding:5px 11px;border-radius:9px;box-shadow:0 1px 6px var(--sh3);transition:all .15s ease!important}
+.dlbtn:active{transform:scale(.94)!important}
+.dlbtn svg{width:11px;height:11px}
+.rfbtn svg{width:11px;height:11px}
+
+/* ══ KALKULATOR ══ */
+.kcard{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:1.2rem;margin:0 1rem;box-shadow:0 2px 14px var(--sh3)}
+.kcard+.kcard{margin-top:12px}
+.kt{font-size:.82rem;font-weight:800;color:var(--t0);display:flex;align-items:center;gap:7px;margin-bottom:1rem}
+.kt svg{width:15px;height:15px;color:var(--ac)}
+.crow{display:flex;gap:9px;align-items:flex-end;margin-bottom:12px}
+.crow .fg2{flex:1;margin-bottom:0}
+.ceq{font-size:1.1rem;font-weight:700;color:var(--t2);padding-bottom:8px;flex-shrink:0}
+.cbtn{padding:.7rem 1.1rem;background:linear-gradient(135deg,var(--ac),#FF7040);color:#fff;border-radius:11px;font-size:.8rem;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 4px 14px rgba(255,77,26,.28);flex-shrink:0;height:42px;transition:opacity .15s,transform .1s!important}
+.cbtn:active{transform:scale(.95);opacity:.88}
+.cbtn svg{width:13px;height:13px}
+.cres{background:var(--s2);border-radius:14px;padding:1rem;border:1px solid var(--ln)}
+.crg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cri{background:var(--s1);border-radius:10px;padding:9px 8px;text-align:center;border:1px solid var(--ln)}
+.cri .crl{display:block;font-size:.58rem;font-weight:600;color:var(--t2);margin-bottom:3px}
+.cri .crv{font-size:1.1rem;font-weight:900;color:var(--ac);line-height:1}
+.cri .crd{font-size:.58rem;color:var(--t2);margin-top:2px}
+.cnote{font-size:.67rem;color:var(--t2);margin-top:10px;line-height:1.6;text-align:center}
+.cmprow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.cmpsel{background:var(--s2);border:1.5px solid var(--ln2);border-radius:11px;padding:.6rem .85rem;font-size:.8rem;color:var(--t0);cursor:pointer;width:100%;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5'%3E%3Cpolyline points='6,9 12,15 18,9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;padding-right:28px}
+.cmpbtn{width:100%;padding:.7rem;background:linear-gradient(135deg,var(--pur),#C880FF);color:#fff;border-radius:12px;font-size:.82rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(168,85,255,.28);transition:opacity .15s,transform .1s!important}
+.cmpbtn:active{transform:scale(.97);opacity:.9}
+.cmpbtn svg{width:13px;height:13px}
+.cmpr{margin-top:12px;display:none}
+.cmpr.on{display:block}
+.cleg{display:flex;gap:14px;margin-bottom:9px}
+.cleg-i{display:flex;align-items:center;gap:5px;font-size:.65rem;font-weight:600;color:var(--t1)}
+.cleg-d{width:8px;height:8px;border-radius:50%}
+.cmpbars{display:flex;flex-direction:column;gap:7px}
+.cmpbr{display:flex;flex-direction:column;gap:4px}
+.cmptop{display:flex;justify-content:space-between;align-items:center}
+.cmplb{font-size:.65rem;font-weight:600;color:var(--t2)}
+.cmpvs{display:flex;gap:8px;align-items:center}
+.cmpa{font-size:.72rem;font-weight:800;color:var(--ac)}
+.cmpvs span{font-size:.59rem;color:var(--t2)}
+.cmpbv{font-size:.72rem;font-weight:800;color:var(--blue)}
+.cmptrk{height:8px;background:var(--s3);border-radius:99px;overflow:hidden;position:relative}
+.fa,.fb{position:absolute;top:0;height:100%;border-radius:99px;transition:width .8s ease}
+.fa{left:0;background:linear-gradient(90deg,var(--ac),#FF7040)}
+.fb{right:0;background:linear-gradient(270deg,var(--blue),#80CCFF)}
+.svd-list{display:flex;flex-direction:column;gap:0}
+.svd-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--ln)}
+.svd-row:last-child{border-bottom:none}
+.svd-l{flex:1;min-width:0}
+.svd-n{font-size:.78rem;font-weight:700;color:var(--t0)}
+.svd-s{font-size:.62rem;color:var(--t2);margin-top:1px}
+.svd-cp{background:var(--acg2);border:1px solid var(--acg);color:var(--ac);font-size:.62rem;font-weight:700;padding:4px 10px;border-radius:8px;display:flex;align-items:center;gap:4px;flex-shrink:0;transition:all .14s!important}
+.svd-cp svg{width:10px;height:10px}
+
+/* ══ DASHBOARD ══ */
+.dstats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;padding:0 1rem}
+@media(min-width:600px){.dstats{grid-template-columns:repeat(4,1fr)}}
+.sc{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:1.1rem;position:relative;overflow:hidden;box-shadow:0 2px 12px var(--sh3)}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:.7}
+.sor::before{background:var(--ac)} .ste::before{background:var(--teal)} .sbl::before{background:var(--blue)} .sgo::before{background:var(--gold)}
+.scg{position:absolute;bottom:-20px;right:-20px;width:72px;height:72px;border-radius:50%;opacity:.08}
+.scic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+.scic svg{width:17px;height:17px}
+.scn{font-size:1.95rem;font-weight:900;letter-spacing:-1.3px;line-height:1}
+.scl{font-size:.67rem;color:var(--t2);font-weight:500;margin-top:3px}
+.sor .scic{background:rgba(255,77,26,.12)} .sor .scic svg,.sor .scn{color:var(--ac)} .sor .scg{background:var(--ac)}
+.ste .scic{background:rgba(30,217,144,.12)} .ste .scic svg,.ste .scn{color:var(--teal)} .ste .scg{background:var(--teal)}
+.sbl .scic{background:rgba(62,166,255,.12)} .sbl .scic svg,.sbl .scn{color:var(--blue)} .sbl .scg{background:var(--blue)}
+.sgo .scic{background:rgba(255,170,32,.12)} .sgo .scic svg,.sgo .scn{color:var(--gold)} .sgo .scg{background:var(--gold)}
+.dsec{padding:.95rem 1rem 0}
+.dstit{font-size:.81rem;font-weight:800;color:var(--t0);margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.dstit svg{width:13px;height:13px;color:var(--ac)}
+.dsl{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;box-shadow:0 2px 10px var(--sh3)}
+.dsr{display:flex;align-items:center;gap:11px;padding:10px 13px;border-bottom:1px solid var(--ln)}
+.dsr:last-child{border-bottom:none}
+.dsd{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dsn{flex:1;font-size:.74rem;font-weight:600;color:var(--t1)}
+.dsbb{flex:2;height:5px;background:var(--s3);border-radius:99px;overflow:hidden}
+.dsbf{height:100%;border-radius:99px;transition:width 1.1s ease}
+.dsc{font-size:.67rem;font-weight:700;color:var(--t2);min-width:16px;text-align:right}
+.ar{display:flex;align-items:center;gap:10px;padding:10px 13px;border-bottom:1px solid var(--ln)}
+.ar:last-child{border-bottom:none}
+.aic{width:32px;height:32px;border-radius:10px;background:var(--acg2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.aic svg{width:14px;height:14px;color:var(--ac)}
+.atx{flex:1;min-width:0}
+.atn{font-size:.74rem;font-weight:700;color:var(--t0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ats{font-size:.61rem;color:var(--t2);margin-top:1px}
+.atw{font-size:.59rem;color:var(--t2);flex-shrink:0}
+
+/* ══ SARAN ══ */
+.catg{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:0 1rem .5rem}
+@media(min-width:560px){.catg{grid-template-columns:repeat(4,1fr)}}
+.fb-cat{background:var(--s1);border:2px solid var(--ln2);border-radius:15px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 10px var(--sh3)}
+.fb-cat svg{width:22px;height:22px;color:var(--t2)}
+.fb-cat span{font-size:.68rem;font-weight:700;color:var(--t2)}
+.fb-cat:active{transform:scale(.93)}
+.fb-cat.on{border-color:var(--ac);background:var(--acg3)}
+.fb-cat.on svg,.fb-cat.on span{color:var(--ac)}
+.ibox{margin:1rem 1rem 0;padding:1.1rem 1.2rem;background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);box-shadow:0 2px 10px var(--sh3)}
+.ibh{font-size:.71rem;font-weight:700;color:var(--t1);display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.ibh svg{width:13px;height:13px;color:var(--ac)}
+.ibox p{font-size:.67rem;color:var(--t2);line-height:1.72}
+
+/* ══ TOAST ══ */
+.thost{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:9990;display:flex;flex-direction:column;gap:7px;pointer-events:none;width:calc(100% - 2rem);max-width:370px}
+.toast{display:flex;align-items:center;gap:10px;background:var(--s2);border:1px solid var(--ln2);border-radius:16px;padding:11px 13px;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);box-shadow:0 12px 32px var(--sh),0 0 0 1px var(--ln2);pointer-events:auto;animation:tIn .3s cubic-bezier(.34,1.56,.64,1) both}
+.toast.bye{animation:tOut .22s ease forwards}
+@keyframes tIn{from{opacity:0;transform:translateY(-12px)scale(.9)}to{opacity:1;transform:none}}
+@keyframes tOut{to{opacity:0;transform:translateY(-8px)scale(.94)}}
+.tic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tic svg{width:15px;height:15px}
+.tb{flex:1}
+.tt{font-size:.79rem;font-weight:700;color:var(--t0)}
+.td{font-size:.65rem;color:var(--t2);margin-top:1px}
+.tx{color:var(--t2);display:flex;align-items:center;padding:3px;border-radius:6px}
+.tx svg{width:13px;height:13px}
+.toast.ok .tic{background:rgba(30,217,144,.14)} .toast.ok .tic svg{color:var(--teal)}
+.toast.er .tic{background:rgba(255,61,110,.14)} .toast.er .tic svg{color:var(--rose)}
+.toast.nf .tic{background:rgba(62,166,255,.14)} .toast.nf .tic svg{color:var(--blue)}
+
+/* ══ FAB ══ */
+.fab{position:fixed;bottom:calc(var(--nh) + var(--sab) + 14px);right:16px;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--ac),#FF7040);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(255,77,26,.4);z-index:400}
+.fab:active{transform:scale(.88)}
+.fab svg{width:20px;height:20px;color:#fff}
+.fab.off{opacity:0;pointer-events:none;transform:scale(.8) translateY(8px)}
+</style></head><body>
+<div id="splash"><div class="amb amb1"></div><div class="amb amb2" style="animation:aP 4s ease 1s infinite"></div><div id="spbg"></div><div class="sp-wrap"><div class="ring" style="inset:-8px"></div><div class="ring r2"></div><div class="sp-logo"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="32" r="10" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="32" r="3" fill="currentColor"/><line x1="32" y1="4" x2="32" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="32" y1="46" x2="32" y2="60" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="4" y1="32" x2="18" y2="32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="46" y1="32" x2="60" y2="32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div></div><div class="sp-name">SENSI</div><div class="sp-tag">Rekomendasi Sensitivitas Free Fire Indonesia</div><div class="sp-pb"><div class="sp-pb-bg"><div class="sp-pb-fill"></div></div></div><div class="sp-ver">SENSI 2026 · v4.0 · Kalth Development</div></div>
+<div class="app" id="app">
+
+<!-- HOME -->
+<div class="page on" id="pg-home">
+<div class="hdr"><div class="hdr-row"><div class="hdr-l"><div class="ew"><div class="ew-dot"></div><span class="ew-txt">Free Fire Sensi Hub 2026</span></div><h1>Rekomendasi<br><em>Sensi Terbaik</em></h1><p class="hdr-sub">30 perangkat nyata · Kalkulator DPI · Bandingkan perangkat</p><div class="hdr-tags"><div class="htag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Fair Play</div><div class="htag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Terverifikasi</div><div class="htag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Komunitas</div></div></div><div class="th-row"><div style="position:relative"><button class="col-btn" id="cBtn2"><div class="col-dot" id="colDot"></div></button><div class="col-pop" id="colPop"><div class="col-title">Pilih Warna Tema</div><div class="col-grid" id="colGrid"></div></div></div><button class="th-btn" id="tBtn"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div></div></div>
+<div class="srch"><div class="srch-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="srch-i" id="SI" type="text" placeholder="Cari perangkat, brand, atau kategori..." autocomplete="off"><button class="srch-x" id="SC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div></div>
+<div class="chips-w"><div class="chips-t" id="CT"></div></div>
+<div class="bar-r"><div class="res-c" id="RC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/></svg>Semua perangkat</div><div class="sort-w"><button class="dlbtn" id="dlAllBtn" title="Download semua preset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Unduh</button><select class="sort-s" id="SS"><option value="def">Default</option><option value="az">A → Z</option><option value="gen">General ↓</option><option value="dpi">DPI ↓</option></select></div></div>
+<div class="sec-r"><div class="sec-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"/></svg>Populer</div><span class="sec-bd">TOP</span></div>
+<div class="hscr"><div class="hrow" id="rPop"></div></div>
+<div class="sec-r"><div class="sec-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>Terbaru</div><span class="sec-bd">NEW</span></div>
+<div class="hscr"><div class="hrow" id="rNew"></div></div>
+<div class="dg" id="DG"></div>
+<div class="fnote">Database 30 perangkat nyata · Nilai sensitivitas 0–200 · No cheat · Fair play only<br><strong style="color:var(--t1)">Skill &gt; setting — tapi setting yang tepat sangat membantu.</strong></div>
+</div>
+
+<!-- PUBLIC -->
+<div class="page" id="pg-pub">
+<div class="pgh"><div class="pgh-row"><div class="pgh-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h2>Public <em>Sensi</em></h2></div><p>Kiriman komunitas & bagikan setting terbaikmu</p></div>
+<div style="display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.3rem .3rem"><div class="sec-l" style="font-size:.79rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Kiriman Komunitas</div><button class="rfbtn" onclick="loadPub()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="1,4 1,10 7,10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>Refresh</button></div>
+<div id="CL"><div class="ld"><div class="spin"></div></div></div>
+<div class="fbody">
+<div class="fdiv"><div class="fline"></div><div class="fdtxt">✦ Bagikan Setting Sensimu ✦</div><div class="fline"></div></div>
+<div class="fsec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Identitas</div>
+<div class="fg2"><label class="flab">Nickname <span class="req">*</span></label><input class="fi" id="pNk" placeholder="ex: ProPlayer_ID" maxlength="30"></div>
+<div class="fg2"><label class="flab">Nama Perangkat <span class="req">*</span></label><input class="fi" id="pDv" placeholder="ex: Redmi Note 15 Pro" maxlength="50"></div>
+<div class="fg2"><label class="flab">Judul <span class="req">*</span></label><input class="fi" id="pTi" placeholder="ex: Aggressive hipfire rush" maxlength="60"></div>
+<div class="fsec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>Nilai Sensi (0–200)</div>
+<div class="fg3"><div><span class="sgl">General</span><input class="fi" id="pG" type="number" min="0" max="200" placeholder="0–200"></div><div><span class="sgl">Red Dot</span><input class="fi" id="pR" type="number" min="0" max="200" placeholder="0–200"></div><div><span class="sgl">Scope 2x</span><input class="fi" id="pS2" type="number" min="0" max="200" placeholder="0–200"></div><div><span class="sgl">Scope 4x</span><input class="fi" id="pS4" type="number" min="0" max="200" placeholder="0–200"></div><div><span class="sgl">Sniper</span><input class="fi" id="pSn" type="number" min="0" max="200" placeholder="0–200"></div><div><span class="sgl">Free Look</span><input class="fi" id="pFl" type="number" min="0" max="200" placeholder="0–200"></div></div>
+<div class="fsec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Catatan (opsional)</div>
+<div class="fg2"><textarea class="fta" id="pNo" placeholder="Tips atau kondisi terbaik pemakaian setting ini..." maxlength="300"></textarea></div>
+<button class="fsub" id="pBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9 22,2"/></svg>Kirim Setting Sensi</button>
+</div></div>
+
+<!-- KALKULATOR -->
+<div class="page" id="pg-kalk">
+<div class="pgh"><div class="pgh-row"><div class="pgh-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg></div><h2>Kalkulator <em>DPI</em></h2></div><p>Konversi sensi antar DPI & bandingkan 2 perangkat</p></div>
+<div class="kcard" style="margin-top:.85rem">
+<div class="kt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>Konversi Sensi Antar DPI</div>
+<div class="fg2"><label class="flab">Pilih Perangkat Referensi</label><select class="fi" id="cRef" style="appearance:none;cursor:pointer;background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%2210%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23888%22 stroke-width=%222.5%22%3E%3Cpolyline points=%226,9 12,15 18,9%22/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 10px center;padding-right:30px"></select></div>
+<div class="crow"><div class="fg2"><label class="flab">DPI Referensi</label><input class="fi" id="cDA" type="number" placeholder="cth: 400" min="50" max="3000"></div><div class="ceq">→</div><div class="fg2"><label class="flab">DPI HP Kamu</label><input class="fi" id="cDB" type="number" placeholder="cth: 800" min="50" max="3000"></div><button class="cbtn" id="cBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>Hitung</button></div>
+<div id="cRes" style="display:none"><div class="cres"><div class="crg" id="cGrid"></div><p class="cnote" id="cNote"></p></div></div>
+</div>
+<div class="kcard">
+<div class="kt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>Bandingkan 2 Perangkat</div>
+<div class="cmprow"><select class="cmpsel" id="cA"></select><select class="cmpsel" id="cB"></select></div>
+<button class="cmpbtn" id="cmpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>Bandingkan Sekarang</button>
+<div class="cmpr" id="cmpR"><div class="cleg"><div class="cleg-i"><div class="cleg-d" style="background:var(--ac)"></div><span id="lA">—</span></div><div class="cleg-i"><div class="cleg-d" style="background:var(--blue)"></div><span id="lB">—</span></div></div><div class="cmpbars" id="cBars"></div></div>
+</div>
+<div class="kcard">
+<div class="kt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="14" rx="2"/><line x1="8" y1="22" x2="16" y2="22"/><line x1="12" y1="18" x2="12" y2="22"/></svg>Kalkulator Resolusi Layar</div>
+<div class="fg2"><label class="flab">Pilih Resolusi Umum</label><select class="fi" id="resPick" style="appearance:none;cursor:pointer;background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%2210%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23888%22 stroke-width=%222.5%22%3E%3Cpolyline points=%226,9 12,15 18,9%22/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 10px center;padding-right:30px"></select></div>
+<div class="crow"><div class="fg2"><label class="flab">Lebar (px)</label><input class="fi" id="resW" type="number" placeholder="cth: 1080" min="240" max="4320"></div><div class="ceq">×</div><div class="fg2"><label class="flab">Tinggi (px)</label><input class="fi" id="resH" type="number" placeholder="cth: 2400" min="240" max="4320"></div><button class="cbtn" id="resBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>Hitung</button></div>
+<div id="resRes" style="display:none"><div class="cres"><div class="crg" id="resGrid"></div><p class="cnote" id="resNote"></p></div></div>
+</div>
+<div class="kcard" style="margin-bottom:1rem">
+<div class="kt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Perangkat Tersimpan</div>
+<div id="svdL"></div>
+</div></div>
+
+<!-- DASHBOARD -->
+<div class="page" id="pg-dash">
+<div class="pgh"><div class="pgh-row"><div class="pgh-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div><h2><em>Dashboard</em></h2></div><p>Statistik & aktivitas komunitas real-time</p></div>
+<div class="dstats">
+<div class="sc sor"><div class="scg"></div><div class="scic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/></svg></div><div class="scn">30</div><div class="scl">Total Perangkat</div></div>
+<div class="sc ste"><div class="scg"></div><div class="scic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="scn" id="dCm">0</div><div class="scl">Kiriman Komunitas</div></div>
+<div class="sc sbl"><div class="scg"></div><div class="scic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div><div class="scn">9</div><div class="scl">Kategori</div></div>
+<div class="sc sgo"><div class="scg"></div><div class="scic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div><div class="scn" id="dBm">0</div><div class="scl">Tersimpan</div></div>
+</div>
+<div class="dsec"><div class="dstit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>Distribusi Kategori</div><div class="dsl" id="catL"></div></div>
+<div class="dsec" style="padding-bottom:1rem"><div class="dstit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>Aktivitas Komunitas</div><div class="dsl" id="actL"><div class="ld"><div class="spin"></div></div></div></div>
+</div>
+
+<!-- SARAN -->
+<div class="page" id="pg-sar">
+<div class="pgh"><div class="pgh-row"><div class="pgh-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h2>Saran &amp; <em>Kritik</em></h2></div><p>Bantu kami terus berkembang untuk komunitas</p></div>
+<div style="padding:0 1.3rem .6rem"><div class="sec-l" style="font-size:.78rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>Pilih Kategori</div></div>
+<div class="catg" id="catG">
+<button class="fb-cat on" data-c="kritik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>Kritik</span></button>
+<button class="fb-cat" data-c="saran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Saran</span></button>
+<button class="fb-cat" data-c="fitur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"/></svg><span>Fitur Baru</span></button>
+<button class="fb-cat" data-c="bug"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2l1.5 2.5h5L16 2"/><path d="M9 7h6l1 11a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2L9 7z"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="13" y2="15"/><line x1="6" y1="10" x2="9" y2="10"/><line x1="15" y1="10" x2="18" y2="10"/></svg><span>Bug Report</span></button>
+</div>
+<div class="fbody">
+<div class="fsec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Informasi (Opsional)</div>
+<div class="fg2"><label class="flab">Nama / Nickname</label><input class="fi" id="fN" placeholder="ex: GamerPro_ID" maxlength="30"></div>
+<div class="fsec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Pesan <span style="color:var(--ac)">*</span></div>
+<div class="fg2"><textarea class="fta" id="fM" style="height:110px" placeholder="Tulis kritik, saran, request fitur, atau laporan bug secara detail..." maxlength="500"></textarea></div>
+<button class="fsub" id="sBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9 22,2"/></svg>Kirim Masukan</button>
+</div>
+<div class="ibox"><div class="ibh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Komitmen Kalth Dev</div><p>Setiap masukan dibaca dan dipertimbangkan. Kami berkomitmen mengembangkan SENSI 2026 berdasarkan feedback nyata dari komunitas Free Fire Indonesia.</p></div>
+</div>
+
+</div>
+<nav class="bnav">
+<button class="nav-btn on" data-p="home" onclick="goP('home')"><div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div><span class="nav-lb">Beranda</span></button>
+<button class="nav-btn" data-p="pub" onclick="goP('pub')"><div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><span class="nav-lb">Public</span></button>
+<button class="nav-btn" data-p="kalk" onclick="goP('kalk')"><div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg></div><span class="nav-lb">Kalkulator</span></button>
+<button class="nav-btn" data-p="dash" onclick="goP('dash')"><div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div><span class="nav-lb">Dashboard</span></button>
+<button class="nav-btn" data-p="sar" onclick="goP('sar')"><div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><span class="nav-lb">Saran</span></button>
+</nav>
+<div class="thost" id="TH"></div>
+<button class="fab off" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="18,15 12,9 6,15"/></svg></button>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+let FB;try{firebase.initializeApp({apiKey:"AIzaSyCaLjz-nP5QoNSoLEXjjQrGGAKqcX7s4qg",authDomain:"private-saver-kalth.firebaseapp.com",databaseURL:"https://private-saver-kalth-default-rtdb.firebaseio.com",projectId:"private-saver-kalth",storageBucket:"private-saver-kalth.firebasestorage.app",messagingSenderId:"256247279016",appId:"1:256247279016:android:545b98c6f77d31258dc19d"});FB=firebase.database();}catch(e){console.warn(e);}
+
+const DB=[
+{id:1,n:"REDMAGIC 11 Pro",cat:"Gaming Flagship",dpi:550,pop:true,nw:false,s:{g:160,r:150,x2:130,x4:110,sn:80,fl:120}},
+{id:2,n:"ASUS ROG Phone 9",cat:"Gaming Flagship",dpi:500,pop:true,nw:false,s:{g:170,r:160,x2:140,x4:120,sn:85,fl:130}},
+{id:3,n:"Lenovo Legion Y700",cat:"Gaming Tablet",dpi:420,pop:false,nw:false,s:{g:155,r:145,x2:125,x4:105,sn:75,fl:115}},
+{id:4,n:"Samsung Galaxy S26 Ultra",cat:"Premium",dpi:480,pop:true,nw:false,s:{g:190,r:185,x2:170,x4:160,sn:95,fl:135}},
+{id:5,n:"iPhone 17 Pro Max",cat:"iOS Flagship",dpi:460,pop:true,nw:false,s:{g:185,r:180,x2:165,x4:150,sn:90,fl:125}},
+{id:6,n:"Google Pixel 10 Pro",cat:"Premium",dpi:470,pop:false,nw:false,s:{g:175,r:170,x2:155,x4:140,sn:85,fl:125}},
+{id:7,n:"Xiaomi Poco X7 Pro 5G",cat:"Flagship Killer",dpi:450,pop:true,nw:false,s:{g:195,r:190,x2:175,x4:165,sn:100,fl:140}},
+{id:8,n:"OnePlus 15",cat:"Flagship Killer",dpi:460,pop:false,nw:false,s:{g:180,r:175,x2:160,x4:145,sn:85,fl:130}},
+{id:9,n:"Realme GT 7 Pro",cat:"Flagship Killer",dpi:455,pop:false,nw:false,s:{g:185,r:178,x2:162,x4:148,sn:88,fl:132}},
+{id:10,n:"Universal Mid-Range",cat:"Mid Range",dpi:411,pop:true,nw:false,s:{g:174,r:155,x2:150,x4:140,sn:70,fl:140}},
+{id:11,n:"Samsung Galaxy A56 5G",cat:"Mid Range",dpi:400,pop:false,nw:false,s:{g:180,r:165,x2:152,x4:142,sn:78,fl:135}},
+{id:12,n:"Xiaomi Redmi Note 15 Pro",cat:"Mid Range",dpi:395,pop:true,nw:false,s:{g:188,r:172,x2:160,x4:150,sn:82,fl:138}},
+{id:13,n:"Universal Low-End",cat:"Budget",dpi:392,pop:false,nw:false,s:{g:195,r:185,x2:170,x4:160,sn:100,fl:130}},
+{id:14,n:"Infinix Hot 50",cat:"Budget",dpi:380,pop:false,nw:false,s:{g:192,r:180,x2:168,x4:155,sn:95,fl:125}},
+{id:15,n:"iPad Pro 2026 M5",cat:"Tablet iOS",dpi:400,pop:false,nw:false,s:{g:140,r:135,x2:120,x4:100,sn:65,fl:110}},
+{id:16,n:"Xiaomi Pad 7 Pro",cat:"Android Tablet",dpi:380,pop:false,nw:false,s:{g:148,r:140,x2:125,x4:105,sn:68,fl:115}},
+{id:17,n:"Nubia Z70 Ultra",cat:"Gaming Flagship",dpi:530,pop:false,nw:false,s:{g:165,r:155,x2:135,x4:115,sn:82,fl:125}},
+{id:18,n:"Vivo X200 Pro",cat:"Premium",dpi:485,pop:false,nw:false,s:{g:182,r:177,x2:163,x4:152,sn:88,fl:128}},
+{id:19,n:"Xiaomi 15 Ultra",cat:"Premium",dpi:490,pop:false,nw:true,s:{g:188,r:182,x2:168,x4:155,sn:92,fl:136}},
+{id:20,n:"OPPO Find X8 Ultra",cat:"Premium",dpi:475,pop:false,nw:true,s:{g:186,r:180,x2:165,x4:152,sn:90,fl:130}},
+{id:21,n:"Samsung Galaxy A36 5G",cat:"Mid Range",dpi:405,pop:false,nw:true,s:{g:178,r:162,x2:150,x4:138,sn:75,fl:132}},
+{id:22,n:"Tecno Camon 30 Pro",cat:"Mid Range",dpi:390,pop:false,nw:true,s:{g:185,r:168,x2:155,x4:142,sn:80,fl:136}},
+{id:23,n:"Xiaomi Poco M7 Pro",cat:"Mid Range",dpi:398,pop:false,nw:true,s:{g:182,r:166,x2:153,x4:142,sn:78,fl:136}},
+{id:24,n:"Realme C75",cat:"Budget",dpi:370,pop:false,nw:true,s:{g:190,r:178,x2:165,x4:150,sn:92,fl:128}},
+{id:25,n:"Samsung Galaxy S25 FE",cat:"Mid Range",dpi:408,pop:false,nw:true,s:{g:176,r:160,x2:148,x4:136,sn:73,fl:133}},
+{id:26,n:"iPhone 16 Pro",cat:"iOS Flagship",dpi:460,pop:false,nw:true,s:{g:180,r:175,x2:160,x4:145,sn:88,fl:122}},
+{id:27,n:"ASUS ZenFone 11 Ultra",cat:"Premium",dpi:465,pop:false,nw:true,s:{g:183,r:176,x2:162,x4:148,sn:87,fl:127}},
+{id:28,n:"Infinix Zero 40 5G",cat:"Mid Range",dpi:393,pop:false,nw:true,s:{g:186,r:170,x2:158,x4:145,sn:82,fl:138}},
+{id:29,n:"OPPO A3 Pro",cat:"Budget",dpi:375,pop:false,nw:true,s:{g:188,r:176,x2:162,x4:148,sn:90,fl:126}},
+{id:30,n:"Vivo Y300 Pro",cat:"Mid Range",dpi:401,pop:false,nw:true,s:{g:180,r:163,x2:150,x4:138,sn:76,fl:134}},
+{id:31,n:"ASUS ROG Phone 10",cat:"Gaming Flagship",dpi:509,pop:true,nw:false,s:{g:169,r:150,x2:129,x4:120,sn:80,fl:122}},
+{id:32,n:"Lenovo Legion Y900",cat:"Gaming Flagship",dpi:534,pop:false,nw:true,s:{g:161,r:160,x2:130,x4:119,sn:87,fl:127}},
+{id:33,n:"Black Shark 7 Pro",cat:"Gaming Flagship",dpi:494,pop:false,nw:true,s:{g:168,r:155,x2:129,x4:109,sn:77,fl:122}},
+{id:34,n:"RedMagic 10S Pro",cat:"Gaming Flagship",dpi:530,pop:false,nw:true,s:{g:167,r:158,x2:129,x4:117,sn:79,fl:130}},
+{id:35,n:"Lenovo Legion Y800",cat:"Gaming Tablet",dpi:412,pop:false,nw:true,s:{g:147,r:143,x2:127,x4:102,sn:77,fl:107}},
+{id:36,n:"Black Shark Pad 2",cat:"Gaming Tablet",dpi:407,pop:false,nw:true,s:{g:155,r:142,x2:123,x4:102,sn:67,fl:110}},
+{id:37,n:"Samsung Galaxy S26+",cat:"Premium",dpi:478,pop:false,nw:true,s:{g:179,r:173,x2:164,x4:146,sn:88,fl:128}},
+{id:38,n:"Samsung Galaxy S26",cat:"Premium",dpi:476,pop:false,nw:true,s:{g:190,r:172,x2:169,x4:152,sn:91,fl:124}},
+{id:39,n:"Google Pixel 10",cat:"Premium",dpi:463,pop:false,nw:true,s:{g:179,r:180,x2:162,x4:155,sn:92,fl:128}},
+{id:40,n:"Google Pixel 10 Pro XL",cat:"Premium",dpi:471,pop:true,nw:false,s:{g:189,r:173,x2:158,x4:155,sn:86,fl:135}},
+{id:41,n:"Vivo X200 Pro Mini",cat:"Premium",dpi:483,pop:false,nw:true,s:{g:179,r:175,x2:159,x4:151,sn:87,fl:130}},
+{id:42,n:"OPPO Find X8 Pro",cat:"Premium",dpi:472,pop:false,nw:true,s:{g:180,r:177,x2:163,x4:148,sn:93,fl:127}},
+{id:43,n:"Huawei Pura 80 Pro",cat:"Premium",dpi:479,pop:false,nw:true,s:{g:187,r:182,x2:160,x4:153,sn:94,fl:126}},
+{id:44,n:"Honor Magic7 Pro",cat:"Premium",dpi:475,pop:false,nw:true,s:{g:185,r:178,x2:162,x4:155,sn:94,fl:131}},
+{id:45,n:"Xiaomi 16 Pro",cat:"Premium",dpi:481,pop:false,nw:true,s:{g:188,r:177,x2:170,x4:157,sn:83,fl:126}},
+{id:46,n:"OnePlus 15 Pro",cat:"Flagship Killer",dpi:464,pop:false,nw:true,s:{g:194,r:180,x2:166,x4:151,sn:84,fl:130}},
+{id:47,n:"Realme GT 8 Pro",cat:"Flagship Killer",dpi:454,pop:false,nw:true,s:{g:185,r:185,x2:167,x4:153,sn:93,fl:134}},
+{id:48,n:"iQOO 14 Pro",cat:"Flagship Killer",dpi:465,pop:false,nw:true,s:{g:186,r:177,x2:163,x4:158,sn:91,fl:135}},
+{id:49,n:"Poco F8 Pro",cat:"Flagship Killer",dpi:451,pop:true,nw:false,s:{g:193,r:184,x2:166,x4:156,sn:89,fl:132}},
+{id:50,n:"Nothing Phone 3",cat:"Flagship Killer",dpi:443,pop:false,nw:true,s:{g:184,r:183,x2:167,x4:148,sn:95,fl:127}},
+{id:51,n:"Motorola Edge 60 Pro",cat:"Mid Range",dpi:396,pop:false,nw:true,s:{g:177,r:169,x2:147,x4:146,sn:81,fl:135}},
+{id:52,n:"Samsung Galaxy M56",cat:"Mid Range",dpi:390,pop:false,nw:true,s:{g:181,r:165,x2:154,x4:141,sn:79,fl:133}},
+{id:53,n:"Vivo V40",cat:"Mid Range",dpi:396,pop:false,nw:true,s:{g:185,r:170,x2:146,x4:144,sn:79,fl:141}},
+{id:54,n:"OPPO Reno 13",cat:"Mid Range",dpi:397,pop:false,nw:true,s:{g:187,r:169,x2:150,x4:135,sn:75,fl:135}},
+{id:55,n:"Realme 14 Pro",cat:"Mid Range",dpi:391,pop:false,nw:true,s:{g:182,r:159,x2:156,x4:145,sn:75,fl:137}},
+{id:56,n:"Xiaomi Redmi K80",cat:"Mid Range",dpi:408,pop:false,nw:true,s:{g:183,r:160,x2:155,x4:138,sn:81,fl:137}},
+{id:57,n:"iQOO Z10",cat:"Mid Range",dpi:400,pop:false,nw:true,s:{g:177,r:164,x2:157,x4:136,sn:79,fl:141}},
+{id:58,n:"Poco X8 Pro",cat:"Mid Range",dpi:400,pop:true,nw:false,s:{g:175,r:168,x2:150,x4:141,sn:71,fl:130}},
+{id:59,n:"Honor 200 Pro",cat:"Mid Range",dpi:397,pop:false,nw:true,s:{g:187,r:163,x2:148,x4:134,sn:74,fl:138}},
+{id:60,n:"Samsung Galaxy A57 5G",cat:"Mid Range",dpi:395,pop:false,nw:true,s:{g:176,r:170,x2:152,x4:135,sn:83,fl:137}},
+{id:61,n:"Infinix Note 50 Pro",cat:"Mid Range",dpi:399,pop:false,nw:true,s:{g:177,r:169,x2:152,x4:142,sn:73,fl:133}},
+{id:62,n:"Tecno Pova 7 Pro",cat:"Mid Range",dpi:386,pop:false,nw:true,s:{g:184,r:165,x2:148,x4:142,sn:83,fl:140}},
+{id:63,n:"Vivo Y200 Pro",cat:"Mid Range",dpi:401,pop:false,nw:true,s:{g:186,r:163,x2:151,x4:144,sn:81,fl:134}},
+{id:64,n:"Realme Narzo 80 Pro",cat:"Budget",dpi:380,pop:false,nw:true,s:{g:193,r:181,x2:161,x4:149,sn:91,fl:122}},
+{id:65,n:"Tecno Spark 30 Pro",cat:"Budget",dpi:364,pop:false,nw:false,s:{g:185,r:183,x2:168,x4:149,sn:97,fl:124}},
+{id:66,n:"Infinix Smart 10",cat:"Budget",dpi:358,pop:false,nw:false,s:{g:186,r:185,x2:170,x4:146,sn:91,fl:122}},
+{id:67,n:"Samsung Galaxy A17",cat:"Budget",dpi:381,pop:true,nw:false,s:{g:190,r:175,x2:168,x4:149,sn:92,fl:131}},
+{id:68,n:"Xiaomi Redmi 15C",cat:"Budget",dpi:383,pop:false,nw:false,s:{g:188,r:182,x2:162,x4:157,sn:97,fl:130}},
+{id:69,n:"Vivo Y19s",cat:"Budget",dpi:365,pop:false,nw:false,s:{g:188,r:186,x2:167,x4:158,sn:94,fl:124}},
+{id:70,n:"OPPO A5 Pro",cat:"Budget",dpi:379,pop:false,nw:false,s:{g:186,r:184,x2:166,x4:151,sn:94,fl:127}},
+{id:71,n:"Itel S25",cat:"Budget",dpi:353,pop:false,nw:false,s:{g:196,r:174,x2:170,x4:156,sn:98,fl:122}},
+{id:72,n:"Universal Entry-Level 2GB",cat:"Budget",dpi:353,pop:false,nw:false,s:{g:191,r:185,x2:165,x4:158,sn:89,fl:124}},
+{id:73,n:"iPhone 17",cat:"iOS Flagship",dpi:460,pop:false,nw:false,s:{g:179,r:179,x2:163,x4:143,sn:89,fl:119}},
+{id:74,n:"iPhone 17 Pro",cat:"iOS Flagship",dpi:455,pop:false,nw:false,s:{g:183,r:174,x2:157,x4:148,sn:95,fl:125}},
+{id:75,n:"iPhone 16",cat:"iOS Flagship",dpi:459,pop:false,nw:false,s:{g:176,r:181,x2:164,x4:141,sn:84,fl:129}},
+{id:76,n:"iPhone 16 Plus",cat:"iOS Flagship",dpi:453,pop:true,nw:false,s:{g:178,r:177,x2:163,x4:148,sn:86,fl:123}},
+{id:77,n:"iPhone SE 4",cat:"iOS Flagship",dpi:466,pop:false,nw:false,s:{g:178,r:177,x2:156,x4:147,sn:87,fl:129}},
+{id:78,n:"Samsung Galaxy Tab S11",cat:"Android Tablet",dpi:392,pop:false,nw:false,s:{g:144,r:138,x2:128,x4:108,sn:73,fl:116}},
+{id:79,n:"Lenovo Tab P12",cat:"Android Tablet",dpi:368,pop:false,nw:false,s:{g:142,r:135,x2:121,x4:100,sn:61,fl:117}},
+{id:80,n:"OPPO Pad 3 Pro",cat:"Android Tablet",dpi:390,pop:false,nw:false,s:{g:151,r:137,x2:117,x4:97,sn:70,fl:115}},
+{id:81,n:"Xiaomi Pad 8",cat:"Android Tablet",dpi:382,pop:false,nw:false,s:{g:148,r:134,x2:117,x4:105,sn:62,fl:110}},
+{id:82,n:"iPad Air M4",cat:"Tablet iOS",dpi:399,pop:false,nw:false,s:{g:145,r:131,x2:125,x4:98,sn:66,fl:106}},
+{id:83,n:"iPad Mini 8",cat:"Tablet iOS",dpi:403,pop:false,nw:false,s:{g:145,r:139,x2:115,x4:104,sn:61,fl:111}},
+{id:84,n:"ASUS ROG Phone 11",cat:"Gaming Flagship",dpi:513,pop:true,nw:false,s:{g:164,r:154,x2:131,x4:117,sn:77,fl:121}},
+{id:85,n:"RedMagic 11",cat:"Gaming Flagship",dpi:529,pop:false,nw:true,s:{g:160,r:160,x2:129,x4:112,sn:86,fl:124}},
+{id:86,n:"Black Shark 8",cat:"Gaming Flagship",dpi:495,pop:false,nw:true,s:{g:168,r:159,x2:136,x4:109,sn:84,fl:125}},
+{id:87,n:"Lenovo Legion Y90",cat:"Gaming Flagship",dpi:510,pop:false,nw:true,s:{g:164,r:159,x2:137,x4:117,sn:78,fl:130}},
+{id:88,n:"iQOO Neo 11 Gaming Edition",cat:"Gaming Flagship",dpi:497,pop:false,nw:true,s:{g:171,r:154,x2:141,x4:118,sn:78,fl:120}},
+{id:89,n:"Tecno Pova Gaming X",cat:"Gaming Flagship",dpi:492,pop:false,nw:true,s:{g:168,r:150,x2:141,x4:117,sn:80,fl:119}},
+{id:90,n:"RedMagic Astra Gaming Tab",cat:"Gaming Tablet",dpi:410,pop:false,nw:true,s:{g:153,r:147,x2:118,x4:104,sn:69,fl:112}},
+{id:91,n:"ASUS ROG Flow Tablet",cat:"Gaming Tablet",dpi:420,pop:false,nw:true,s:{g:147,r:143,x2:117,x4:103,sn:67,fl:111}},
+{id:92,n:"Samsung Galaxy Z Fold 7",cat:"Premium",dpi:471,pop:false,nw:true,s:{g:178,r:178,x2:165,x4:158,sn:85,fl:131}},
+{id:93,n:"Samsung Galaxy Z Flip 7",cat:"Premium",dpi:466,pop:false,nw:true,s:{g:177,r:176,x2:159,x4:147,sn:96,fl:133}},
+{id:94,n:"Huawei Mate 70 Pro",cat:"Premium",dpi:487,pop:false,nw:true,s:{g:188,r:183,x2:164,x4:153,sn:96,fl:124}},
+{id:95,n:"Honor Magic7 Ultimate",cat:"Premium",dpi:484,pop:true,nw:false,s:{g:187,r:173,x2:157,x4:145,sn:82,fl:124}},
+{id:96,n:"Vivo X200 Ultra",cat:"Premium",dpi:477,pop:false,nw:true,s:{g:187,r:184,x2:163,x4:145,sn:96,fl:128}},
+{id:97,n:"OPPO Find N6",cat:"Premium",dpi:467,pop:false,nw:true,s:{g:179,r:175,x2:166,x4:144,sn:88,fl:127}},
+{id:98,n:"Xiaomi Mix Fold 5",cat:"Premium",dpi:465,pop:false,nw:true,s:{g:185,r:177,x2:160,x4:158,sn:94,fl:122}},
+{id:99,n:"Google Pixel 10 Fold",cat:"Premium",dpi:459,pop:false,nw:true,s:{g:184,r:175,x2:165,x4:150,sn:95,fl:134}},
+{id:100,n:"Sony Xperia 1 VII",cat:"Premium",dpi:453,pop:false,nw:true,s:{g:182,r:182,x2:164,x4:158,sn:82,fl:124}},
+{id:101,n:"Meizu 22 Pro",cat:"Premium",dpi:462,pop:false,nw:true,s:{g:186,r:177,x2:158,x4:145,sn:83,fl:124}},
+{id:102,n:"OnePlus Ace 6 Pro",cat:"Flagship Killer",dpi:468,pop:false,nw:true,s:{g:183,r:176,x2:165,x4:148,sn:96,fl:129}},
+{id:103,n:"iQOO 14",cat:"Flagship Killer",dpi:462,pop:false,nw:true,s:{g:186,r:186,x2:166,x4:158,sn:85,fl:139}},
+{id:104,n:"Realme GT Neo 8",cat:"Flagship Killer",dpi:448,pop:false,nw:true,s:{g:182,r:187,x2:172,x4:151,sn:84,fl:136}},
+{id:105,n:"Poco F8",cat:"Flagship Killer",dpi:451,pop:false,nw:true,s:{g:189,r:178,x2:159,x4:155,sn:95,fl:126}},
+{id:106,n:"Nothing Phone 3a Pro",cat:"Flagship Killer",dpi:449,pop:true,nw:false,s:{g:184,r:180,x2:165,x4:151,sn:95,fl:138}},
+{id:107,n:"Redmi Turbo 5 Pro",cat:"Flagship Killer",dpi:449,pop:false,nw:true,s:{g:187,r:180,x2:172,x4:151,sn:90,fl:127}},
+{id:108,n:"Samsung Galaxy A57",cat:"Mid Range",dpi:404,pop:false,nw:true,s:{g:188,r:158,x2:158,x4:138,sn:81,fl:141}},
+{id:109,n:"Samsung Galaxy M36",cat:"Mid Range",dpi:395,pop:false,nw:true,s:{g:186,r:165,x2:147,x4:137,sn:83,fl:138}},
+{id:110,n:"Vivo V41",cat:"Mid Range",dpi:396,pop:false,nw:true,s:{g:184,r:169,x2:148,x4:134,sn:83,fl:139}},
+{id:111,n:"Vivo Y300",cat:"Mid Range",dpi:391,pop:false,nw:true,s:{g:177,r:170,x2:156,x4:144,sn:80,fl:139}},
+{id:112,n:"OPPO Reno 14",cat:"Mid Range",dpi:404,pop:false,nw:true,s:{g:180,r:162,x2:151,x4:145,sn:71,fl:142}},
+{id:113,n:"OPPO A6 Pro",cat:"Mid Range",dpi:392,pop:false,nw:true,s:{g:180,r:172,x2:148,x4:134,sn:78,fl:132}},
+{id:114,n:"Realme 15 Pro",cat:"Mid Range",dpi:395,pop:false,nw:true,s:{g:186,r:165,x2:152,x4:135,sn:84,fl:142}},
+{id:115,n:"Realme Note 70",cat:"Mid Range",dpi:385,pop:false,nw:true,s:{g:180,r:172,x2:148,x4:139,sn:80,fl:141}},
+{id:116,n:"Xiaomi Redmi Note 16",cat:"Mid Range",dpi:413,pop:false,nw:true,s:{g:178,r:164,x2:154,x4:143,sn:79,fl:141}},
+{id:117,n:"Xiaomi Civi 6",cat:"Mid Range",dpi:395,pop:true,nw:false,s:{g:177,r:164,x2:149,x4:147,sn:73,fl:133}},
+{id:118,n:"iQOO Z11",cat:"Mid Range",dpi:388,pop:false,nw:true,s:{g:184,r:163,x2:155,x4:137,sn:83,fl:131}},
+{id:119,n:"Poco X8",cat:"Mid Range",dpi:396,pop:false,nw:true,s:{g:186,r:168,x2:148,x4:143,sn:76,fl:139}},
+{id:120,n:"Honor 300",cat:"Mid Range",dpi:396,pop:false,nw:true,s:{g:180,r:171,x2:157,x4:138,sn:80,fl:134}},
+{id:121,n:"Honor X70",cat:"Mid Range",dpi:387,pop:false,nw:true,s:{g:175,r:166,x2:152,x4:136,sn:70,fl:136}},
+{id:122,n:"Motorola Edge 70",cat:"Mid Range",dpi:405,pop:false,nw:true,s:{g:184,r:169,x2:146,x4:141,sn:82,fl:140}},
+{id:123,n:"Motorola Moto G Power 2026",cat:"Mid Range",dpi:389,pop:false,nw:true,s:{g:188,r:161,x2:148,x4:144,sn:83,fl:139}},
+{id:124,n:"Nubia Z80",cat:"Mid Range",dpi:412,pop:false,nw:true,s:{g:181,r:166,x2:152,x4:143,sn:79,fl:140}},
+{id:125,n:"ZTE Axon 70",cat:"Mid Range",dpi:387,pop:false,nw:true,s:{g:177,r:169,x2:144,x4:134,sn:82,fl:132}},
+{id:126,n:"Tecno Spark 31",cat:"Budget",dpi:377,pop:false,nw:true,s:{g:193,r:173,x2:159,x4:151,sn:91,fl:125}},
+{id:127,n:"Tecno Pop 10",cat:"Budget",dpi:352,pop:false,nw:true,s:{g:194,r:184,x2:168,x4:154,sn:91,fl:123}},
+{id:128,n:"Infinix Smart 11",cat:"Budget",dpi:362,pop:true,nw:false,s:{g:197,r:185,x2:165,x4:151,sn:99,fl:122}},
+{id:129,n:"Infinix Note 51",cat:"Budget",dpi:385,pop:false,nw:false,s:{g:191,r:178,x2:161,x4:159,sn:89,fl:134}},
+{id:130,n:"Samsung Galaxy A08",cat:"Budget",dpi:380,pop:false,nw:false,s:{g:197,r:186,x2:170,x4:156,sn:93,fl:126}},
+{id:131,n:"Samsung Galaxy F08",cat:"Budget",dpi:371,pop:false,nw:false,s:{g:195,r:175,x2:164,x4:149,sn:90,fl:124}},
+{id:132,n:"Xiaomi Redmi A6",cat:"Budget",dpi:370,pop:false,nw:false,s:{g:193,r:186,x2:173,x4:156,sn:93,fl:122}},
+{id:133,n:"Xiaomi Poco C80",cat:"Budget",dpi:367,pop:false,nw:false,s:{g:193,r:187,x2:169,x4:159,sn:101,fl:127}},
+{id:134,n:"Vivo Y29",cat:"Budget",dpi:362,pop:false,nw:false,s:{g:185,r:181,x2:162,x4:152,sn:95,fl:120}},
+{id:135,n:"OPPO A20s",cat:"Budget",dpi:358,pop:false,nw:false,s:{g:189,r:185,x2:166,x4:146,sn:92,fl:130}},
+{id:136,n:"Realme C76",cat:"Budget",dpi:383,pop:false,nw:false,s:{g:193,r:183,x2:167,x4:149,sn:97,fl:120}},
+{id:137,n:"Itel P75",cat:"Budget",dpi:351,pop:false,nw:false,s:{g:189,r:179,x2:163,x4:147,sn:89,fl:129}},
+{id:138,n:"Lava Blaze 4",cat:"Budget",dpi:365,pop:false,nw:false,s:{g:190,r:173,x2:159,x4:150,sn:95,fl:123}},
+{id:139,n:"Universal Entry-Level 1GB",cat:"Budget",dpi:354,pop:false,nw:false,s:{g:196,r:177,x2:161,x4:158,sn:94,fl:120}},
+{id:140,n:"iPhone 18",cat:"iOS Flagship",dpi:459,pop:false,nw:false,s:{g:178,r:182,x2:158,x4:141,sn:89,fl:118}},
+{id:141,n:"iPhone 18 Pro",cat:"iOS Flagship",dpi:457,pop:false,nw:false,s:{g:179,r:180,x2:160,x4:141,sn:90,fl:130}},
+{id:142,n:"iPhone 17 Plus",cat:"iOS Flagship",dpi:468,pop:false,nw:false,s:{g:187,r:178,x2:157,x4:151,sn:87,fl:126}},
+{id:143,n:"iPhone Air",cat:"iOS Flagship",dpi:455,pop:false,nw:false,s:{g:176,r:181,x2:165,x4:141,sn:93,fl:118}},
+{id:144,n:"Samsung Galaxy Tab S11 Ultra",cat:"Android Tablet",dpi:393,pop:false,nw:false,s:{g:141,r:139,x2:117,x4:96,sn:72,fl:115}},
+{id:145,n:"Lenovo Tab P13",cat:"Android Tablet",dpi:374,pop:false,nw:false,s:{g:141,r:136,x2:129,x4:108,sn:71,fl:110}},
+{id:146,n:"Xiaomi Redmi Pad Pro 2",cat:"Android Tablet",dpi:387,pop:false,nw:false,s:{g:144,r:143,x2:116,x4:110,sn:65,fl:119}},
+{id:147,n:"Realme Pad 3",cat:"Android Tablet",dpi:382,pop:false,nw:false,s:{g:142,r:135,x2:118,x4:107,sn:61,fl:109}},
+{id:148,n:"Honor Pad 10",cat:"Android Tablet",dpi:384,pop:false,nw:false,s:{g:149,r:139,x2:127,x4:110,sn:60,fl:110}},
+{id:149,n:"iPad Pro 13 M5",cat:"Tablet iOS",dpi:403,pop:false,nw:false,s:{g:149,r:139,x2:126,x4:95,sn:71,fl:116}},
+{id:150,n:"iPad 11",cat:"Tablet iOS",dpi:385,pop:false,nw:false,s:{g:144,r:136,x2:125,x4:106,sn:68,fl:117}},
+{id:151,n:"RedMagic 11 Pro Plus",cat:"Gaming Flagship",dpi:503,pop:true,nw:false,s:{g:159,r:153,x2:136,x4:116,sn:85,fl:131}},
+{id:152,n:"ASUS ROG Phone 9 Pro",cat:"Gaming Flagship",dpi:513,pop:false,nw:true,s:{g:172,r:151,x2:142,x4:117,sn:84,fl:126}},
+{id:153,n:"Black Shark 8 Pro",cat:"Gaming Flagship",dpi:515,pop:false,nw:true,s:{g:170,r:157,x2:136,x4:121,sn:86,fl:130}},
+{id:154,n:"iQOO Neo 12 Gaming",cat:"Gaming Flagship",dpi:519,pop:false,nw:true,s:{g:170,r:160,x2:137,x4:115,sn:78,fl:118}},
+{id:155,n:"Tecno Pova Gaming Y",cat:"Gaming Flagship",dpi:500,pop:false,nw:true,s:{g:159,r:149,x2:132,x4:121,sn:76,fl:125}},
+{id:156,n:"Infinix GT 30 Pro",cat:"Gaming Flagship",dpi:506,pop:false,nw:true,s:{g:171,r:162,x2:138,x4:115,sn:85,fl:123}},
+{id:157,n:"Lenovo Legion Y90 Pro",cat:"Gaming Flagship",dpi:512,pop:false,nw:true,s:{g:164,r:152,x2:133,x4:122,sn:80,fl:130}},
+{id:158,n:"Lenovo Legion Tab Y900",cat:"Gaming Tablet",dpi:407,pop:false,nw:true,s:{g:154,r:143,x2:127,x4:98,sn:75,fl:111}},
+{id:159,n:"RedMagic Nova Tab",cat:"Gaming Tablet",dpi:425,pop:false,nw:true,s:{g:151,r:143,x2:121,x4:101,sn:71,fl:108}},
+{id:160,n:"ASUS ROG Pad X",cat:"Gaming Tablet",dpi:416,pop:false,nw:true,s:{g:154,r:146,x2:126,x4:101,sn:64,fl:119}},
+{id:161,n:"Samsung Galaxy S27",cat:"Premium",dpi:486,pop:false,nw:true,s:{g:182,r:178,x2:163,x4:145,sn:88,fl:136}},
+{id:162,n:"Samsung Galaxy S27+",cat:"Premium",dpi:487,pop:false,nw:true,s:{g:185,r:178,x2:170,x4:145,sn:88,fl:130}},
+{id:163,n:"Samsung Galaxy Z Fold 8",cat:"Premium",dpi:481,pop:false,nw:true,s:{g:191,r:178,x2:163,x4:158,sn:90,fl:126}},
+{id:164,n:"Huawei Mate X7",cat:"Premium",dpi:468,pop:true,nw:false,s:{g:186,r:185,x2:164,x4:152,sn:90,fl:134}},
+{id:165,n:"Huawei P80 Pro",cat:"Premium",dpi:484,pop:false,nw:true,s:{g:186,r:174,x2:169,x4:146,sn:95,fl:122}},
+{id:166,n:"Honor Magic8 Pro",cat:"Premium",dpi:483,pop:false,nw:true,s:{g:191,r:181,x2:158,x4:155,sn:91,fl:128}},
+{id:167,n:"Vivo X300 Pro",cat:"Premium",dpi:471,pop:false,nw:true,s:{g:179,r:178,x2:171,x4:147,sn:95,fl:136}},
+{id:168,n:"OPPO Find X9",cat:"Premium",dpi:485,pop:false,nw:true,s:{g:187,r:182,x2:164,x4:154,sn:89,fl:133}},
+{id:169,n:"Xiaomi 17 Ultra",cat:"Premium",dpi:488,pop:false,nw:true,s:{g:181,r:179,x2:163,x4:154,sn:86,fl:130}},
+{id:170,n:"Google Pixel 11 Pro",cat:"Premium",dpi:481,pop:false,nw:true,s:{g:185,r:182,x2:164,x4:156,sn:96,fl:128}},
+{id:171,n:"Sony Xperia 1 VIII",cat:"Premium",dpi:472,pop:false,nw:true,s:{g:180,r:175,x2:170,x4:148,sn:82,fl:122}},
+{id:172,n:"Meizu 23 Pro",cat:"Premium",dpi:483,pop:false,nw:true,s:{g:187,r:185,x2:166,x4:151,sn:94,fl:130}},
+{id:173,n:"ASUS Zenfone 12 Ultra",cat:"Premium",dpi:482,pop:false,nw:true,s:{g:182,r:185,x2:160,x4:148,sn:93,fl:129}},
+{id:174,n:"ZTE Nubia Z80 Ultra",cat:"Premium",dpi:485,pop:false,nw:true,s:{g:185,r:183,x2:170,x4:151,sn:94,fl:128}},
+{id:175,n:"OnePlus Ace 7",cat:"Flagship Killer",dpi:462,pop:false,nw:true,s:{g:191,r:188,x2:159,x4:159,sn:86,fl:131}},
+{id:176,n:"OnePlus 16R",cat:"Flagship Killer",dpi:464,pop:false,nw:true,s:{g:195,r:186,x2:160,x4:153,sn:93,fl:137}},
+{id:177,n:"iQOO 15",cat:"Flagship Killer",dpi:463,pop:true,nw:false,s:{g:185,r:181,x2:173,x4:148,sn:88,fl:139}},
+{id:178,n:"iQOO Neo 11",cat:"Flagship Killer",dpi:451,pop:false,nw:true,s:{g:182,r:184,x2:163,x4:160,sn:89,fl:131}},
+{id:179,n:"Realme GT 9 Pro",cat:"Flagship Killer",dpi:448,pop:false,nw:true,s:{g:184,r:185,x2:172,x4:152,sn:84,fl:133}},
+{id:180,n:"Realme Neo 8",cat:"Flagship Killer",dpi:450,pop:false,nw:true,s:{g:182,r:174,x2:166,x4:155,sn:90,fl:140}},
+{id:181,n:"Poco F9 Pro",cat:"Flagship Killer",dpi:449,pop:false,nw:true,s:{g:190,r:186,x2:162,x4:149,sn:83,fl:135}},
+{id:182,n:"Poco X9 GT",cat:"Flagship Killer",dpi:459,pop:false,nw:true,s:{g:193,r:182,x2:163,x4:156,sn:94,fl:136}},
+{id:183,n:"Nothing Phone 4",cat:"Flagship Killer",dpi:463,pop:false,nw:true,s:{g:183,r:174,x2:164,x4:156,sn:91,fl:135}},
+{id:184,n:"Redmi Turbo 6",cat:"Flagship Killer",dpi:466,pop:false,nw:true,s:{g:192,r:185,x2:161,x4:154,sn:85,fl:133}},
+{id:185,n:"Redmi K90",cat:"Flagship Killer",dpi:450,pop:false,nw:true,s:{g:183,r:183,x2:173,x4:157,sn:90,fl:130}},
+{id:186,n:"Samsung Galaxy A58",cat:"Mid Range",dpi:408,pop:false,nw:true,s:{g:180,r:168,x2:146,x4:147,sn:72,fl:140}},
+{id:187,n:"Samsung Galaxy A37",cat:"Mid Range",dpi:406,pop:false,nw:true,s:{g:178,r:166,x2:150,x4:139,sn:82,fl:130}},
+{id:188,n:"Samsung Galaxy M57",cat:"Mid Range",dpi:392,pop:false,nw:true,s:{g:186,r:161,x2:150,x4:133,sn:71,fl:134}},
+{id:189,n:"Samsung Galaxy F57",cat:"Mid Range",dpi:390,pop:false,nw:true,s:{g:174,r:171,x2:149,x4:143,sn:75,fl:142}},
+{id:190,n:"Vivo V42",cat:"Mid Range",dpi:404,pop:true,nw:false,s:{g:174,r:166,x2:151,x4:138,sn:80,fl:132}},
+{id:191,n:"Vivo Y301",cat:"Mid Range",dpi:409,pop:false,nw:true,s:{g:179,r:172,x2:145,x4:140,sn:77,fl:137}},
+{id:192,n:"Vivo S31",cat:"Mid Range",dpi:403,pop:false,nw:true,s:{g:186,r:160,x2:146,x4:142,sn:78,fl:131}},
+{id:193,n:"OPPO Reno 15",cat:"Mid Range",dpi:392,pop:false,nw:true,s:{g:183,r:163,x2:151,x4:142,sn:73,fl:138}},
+{id:194,n:"OPPO A7 Pro",cat:"Mid Range",dpi:395,pop:false,nw:true,s:{g:182,r:164,x2:144,x4:136,sn:80,fl:142}},
+{id:195,n:"OPPO K13 Turbo",cat:"Mid Range",dpi:404,pop:false,nw:true,s:{g:174,r:168,x2:152,x4:147,sn:83,fl:128}},
+{id:196,n:"Realme 16 Pro",cat:"Mid Range",dpi:390,pop:false,nw:true,s:{g:187,r:170,x2:154,x4:136,sn:77,fl:139}},
+{id:197,n:"Realme Note 80",cat:"Mid Range",dpi:406,pop:false,nw:true,s:{g:176,r:168,x2:152,x4:136,sn:82,fl:142}},
+{id:198,n:"Realme P4 Pro",cat:"Mid Range",dpi:402,pop:false,nw:true,s:{g:188,r:160,x2:146,x4:143,sn:83,fl:130}},
+{id:199,n:"Xiaomi Redmi Note 17",cat:"Mid Range",dpi:402,pop:false,nw:true,s:{g:178,r:164,x2:152,x4:139,sn:83,fl:129}},
+{id:200,n:"Xiaomi Civi 7",cat:"Mid Range",dpi:405,pop:false,nw:true,s:{g:178,r:160,x2:149,x4:135,sn:74,fl:135}},
+{id:201,n:"Xiaomi Redmi K90 Pro",cat:"Mid Range",dpi:400,pop:false,nw:true,s:{g:186,r:171,x2:150,x4:137,sn:77,fl:130}},
+{id:202,n:"iQOO Z12",cat:"Mid Range",dpi:406,pop:false,nw:true,s:{g:182,r:165,x2:151,x4:134,sn:78,fl:140}},
+{id:203,n:"iQOO U6",cat:"Mid Range",dpi:397,pop:true,nw:false,s:{g:186,r:162,x2:157,x4:134,sn:83,fl:131}},
+{id:204,n:"Poco X9",cat:"Mid Range",dpi:403,pop:false,nw:true,s:{g:174,r:159,x2:158,x4:140,sn:80,fl:133}},
+{id:205,n:"Poco M8 Pro",cat:"Mid Range",dpi:395,pop:false,nw:true,s:{g:182,r:170,x2:157,x4:146,sn:83,fl:138}},
+{id:206,n:"Honor 400",cat:"Mid Range",dpi:408,pop:false,nw:false,s:{g:174,r:163,x2:157,x4:135,sn:75,fl:136}},
+{id:207,n:"Honor X80",cat:"Mid Range",dpi:398,pop:false,nw:false,s:{g:186,r:166,x2:147,x4:134,sn:79,fl:139}},
+{id:208,n:"Honor Play 60",cat:"Mid Range",dpi:399,pop:false,nw:false,s:{g:182,r:170,x2:153,x4:144,sn:73,fl:137}},
+{id:209,n:"Motorola Edge 80",cat:"Mid Range",dpi:398,pop:false,nw:false,s:{g:183,r:162,x2:154,x4:141,sn:72,fl:129}},
+{id:210,n:"Motorola Razr 2026",cat:"Mid Range",dpi:401,pop:false,nw:false,s:{g:175,r:164,x2:146,x4:134,sn:80,fl:128}},
+{id:211,n:"Nubia Z90",cat:"Mid Range",dpi:406,pop:false,nw:false,s:{g:185,r:170,x2:146,x4:143,sn:80,fl:129}},
+{id:212,n:"Nubia Neo 4",cat:"Mid Range",dpi:400,pop:false,nw:false,s:{g:179,r:162,x2:153,x4:146,sn:71,fl:132}},
+{id:213,n:"ZTE Axon 80",cat:"Mid Range",dpi:398,pop:false,nw:false,s:{g:176,r:162,x2:148,x4:134,sn:70,fl:134}},
+{id:214,n:"Asus Zenfone Mini 2026",cat:"Mid Range",dpi:399,pop:false,nw:false,s:{g:180,r:158,x2:144,x4:134,sn:73,fl:128}},
+{id:215,n:"Sharp Aquos R10",cat:"Mid Range",dpi:401,pop:false,nw:false,s:{g:175,r:159,x2:154,x4:141,sn:79,fl:142}},
+{id:216,n:"TCL 60 XE",cat:"Mid Range",dpi:409,pop:false,nw:false,s:{g:179,r:170,x2:151,x4:142,sn:80,fl:138}},
+{id:217,n:"Tecno Spark 32",cat:"Budget",dpi:381,pop:false,nw:false,s:{g:184,r:187,x2:165,x4:150,sn:96,fl:123}},
+{id:218,n:"Tecno Pop 11",cat:"Budget",dpi:373,pop:false,nw:false,s:{g:191,r:179,x2:169,x4:159,sn:88,fl:130}},
+{id:219,n:"Tecno Camon 31",cat:"Budget",dpi:371,pop:false,nw:false,s:{g:197,r:181,x2:169,x4:159,sn:91,fl:126}},
+{id:220,n:"Infinix Smart 12",cat:"Budget",dpi:362,pop:false,nw:false,s:{g:197,r:178,x2:159,x4:156,sn:98,fl:126}},
+{id:221,n:"Infinix Note 52",cat:"Budget",dpi:365,pop:false,nw:false,s:{g:188,r:184,x2:164,x4:149,sn:98,fl:132}},
+{id:222,n:"Infinix Hot 60",cat:"Budget",dpi:362,pop:false,nw:false,s:{g:188,r:185,x2:165,x4:150,sn:96,fl:134}},
+{id:223,n:"Samsung Galaxy A09",cat:"Budget",dpi:365,pop:false,nw:false,s:{g:192,r:178,x2:162,x4:153,sn:87,fl:131}},
+{id:224,n:"Samsung Galaxy F09",cat:"Budget",dpi:378,pop:false,nw:false,s:{g:186,r:182,x2:160,x4:146,sn:87,fl:122}},
+{id:225,n:"Samsung Galaxy M07",cat:"Budget",dpi:375,pop:false,nw:false,s:{g:189,r:182,x2:169,x4:155,sn:91,fl:120}},
+{id:226,n:"Xiaomi Redmi A7",cat:"Budget",dpi:369,pop:false,nw:false,s:{g:193,r:175,x2:164,x4:151,sn:93,fl:126}},
+{id:227,n:"Xiaomi Poco C90",cat:"Budget",dpi:367,pop:false,nw:false,s:{g:196,r:179,x2:169,x4:148,sn:99,fl:122}},
+{id:228,n:"Xiaomi Redmi 16C",cat:"Budget",dpi:379,pop:false,nw:false,s:{g:192,r:173,x2:169,x4:156,sn:101,fl:128}},
+{id:229,n:"Vivo Y30",cat:"Budget",dpi:362,pop:false,nw:false,s:{g:190,r:187,x2:163,x4:157,sn:89,fl:123}},
+{id:230,n:"Vivo Y19t",cat:"Budget",dpi:372,pop:false,nw:false,s:{g:184,r:177,x2:167,x4:152,sn:93,fl:124}},
+{id:231,n:"OPPO A21s",cat:"Budget",dpi:379,pop:false,nw:false,s:{g:186,r:183,x2:168,x4:146,sn:100,fl:122}},
+{id:232,n:"OPPO A40",cat:"Budget",dpi:370,pop:false,nw:false,s:{g:184,r:183,x2:172,x4:158,sn:95,fl:133}},
+{id:233,n:"Realme C77",cat:"Budget",dpi:363,pop:false,nw:false,s:{g:189,r:183,x2:167,x4:157,sn:98,fl:125}},
+{id:234,n:"Realme Narzo N70",cat:"Budget",dpi:363,pop:false,nw:false,s:{g:194,r:186,x2:159,x4:155,sn:90,fl:127}},
+{id:235,n:"Itel P76",cat:"Budget",dpi:374,pop:false,nw:false,s:{g:187,r:183,x2:167,x4:158,sn:89,fl:134}},
+{id:236,n:"Itel A90",cat:"Budget",dpi:370,pop:false,nw:false,s:{g:195,r:178,x2:171,x4:148,sn:95,fl:133}},
+{id:237,n:"Lava Blaze 5",cat:"Budget",dpi:382,pop:false,nw:false,s:{g:189,r:186,x2:162,x4:150,sn:92,fl:127}},
+{id:238,n:"Lava Storm Lite",cat:"Budget",dpi:380,pop:false,nw:false,s:{g:191,r:181,x2:171,x4:152,sn:101,fl:132}},
+{id:239,n:"Micromax IN Note 3",cat:"Budget",dpi:377,pop:false,nw:false,s:{g:188,r:176,x2:161,x4:155,sn:93,fl:122}},
+{id:240,n:"Universal Entry-Level 512MB",cat:"Budget",dpi:375,pop:false,nw:false,s:{g:198,r:173,x2:164,x4:158,sn:100,fl:128}},
+{id:241,n:"Walton Primo R10",cat:"Budget",dpi:373,pop:false,nw:false,s:{g:196,r:173,x2:169,x4:147,sn:88,fl:124}},
+{id:242,n:"Symphony Z45",cat:"Budget",dpi:365,pop:false,nw:false,s:{g:192,r:184,x2:163,x4:147,sn:98,fl:131}},
+{id:243,n:"iPhone 18 Plus",cat:"iOS Flagship",dpi:468,pop:false,nw:false,s:{g:189,r:170,x2:163,x4:143,sn:95,fl:129}},
+{id:244,n:"iPhone 18 Pro Max",cat:"iOS Flagship",dpi:466,pop:false,nw:false,s:{g:179,r:179,x2:155,x4:146,sn:88,fl:124}},
+{id:245,n:"iPhone Air Pro",cat:"iOS Flagship",dpi:452,pop:false,nw:false,s:{g:187,r:180,x2:165,x4:142,sn:90,fl:117}},
+{id:246,n:"iPhone 17e",cat:"iOS Flagship",dpi:459,pop:false,nw:false,s:{g:177,r:181,x2:161,x4:145,sn:90,fl:120}},
+{id:247,n:"Samsung Galaxy Tab A11",cat:"Android Tablet",dpi:377,pop:false,nw:false,s:{g:139,r:142,x2:125,x4:106,sn:72,fl:110}},
+{id:248,n:"Samsung Galaxy Tab S11+",cat:"Android Tablet",dpi:376,pop:false,nw:false,s:{g:153,r:135,x2:120,x4:104,sn:64,fl:112}},
+{id:249,n:"Lenovo Tab P13 Pro",cat:"Android Tablet",dpi:391,pop:false,nw:false,s:{g:145,r:134,x2:127,x4:106,sn:60,fl:120}},
+{id:250,n:"Lenovo Legion Tab 2",cat:"Android Tablet",dpi:389,pop:false,nw:false,s:{g:149,r:138,x2:122,x4:101,sn:72,fl:119}},
+{id:251,n:"Xiaomi Pad 8 Pro",cat:"Android Tablet",dpi:389,pop:false,nw:false,s:{g:141,r:142,x2:124,x4:96,sn:62,fl:112}},
+{id:252,n:"Xiaomi Redmi Pad 3",cat:"Android Tablet",dpi:392,pop:false,nw:false,s:{g:141,r:133,x2:116,x4:110,sn:61,fl:115}},
+{id:253,n:"Realme Pad 4 Pro",cat:"Android Tablet",dpi:381,pop:false,nw:false,s:{g:151,r:131,x2:129,x4:101,sn:61,fl:112}},
+{id:254,n:"Honor Pad 11",cat:"Android Tablet",dpi:376,pop:false,nw:false,s:{g:142,r:139,x2:118,x4:105,sn:69,fl:110}},
+{id:255,n:"OPPO Pad 4",cat:"Android Tablet",dpi:374,pop:false,nw:false,s:{g:140,r:136,x2:123,x4:97,sn:73,fl:120}},
+{id:256,n:"Huawei MatePad 13",cat:"Android Tablet",dpi:383,pop:false,nw:false,s:{g:145,r:135,x2:125,x4:100,sn:70,fl:108}},
+{id:257,n:"iPad Pro 11 M5",cat:"Tablet iOS",dpi:395,pop:false,nw:false,s:{g:142,r:143,x2:121,x4:95,sn:67,fl:112}},
+{id:258,n:"iPad Air 13 M4",cat:"Tablet iOS",dpi:406,pop:false,nw:false,s:{g:148,r:134,x2:124,x4:107,sn:66,fl:118}},
+{id:259,n:"iPad 12",cat:"Tablet iOS",dpi:403,pop:false,nw:false,s:{g:140,r:130,x2:115,x4:106,sn:60,fl:116}},
+{id:260,n:"Black Shark 2026 42",cat:"Gaming Flagship",dpi:515,pop:true,nw:false,s:{g:169,r:149,x2:140,x4:120,sn:75,fl:133}},
+{id:261,n:"Black Shark Pad 2026 26",cat:"Gaming Tablet",dpi:412,pop:false,nw:true,s:{g:157,r:136,x2:130,x4:112,sn:68,fl:113}},
+{id:262,n:"OPPO Find X 2 Flip",cat:"Premium",dpi:490,pop:false,nw:true,s:{g:176,r:177,x2:169,x4:158,sn:93,fl:133}},
+{id:263,n:"iQOO Neo Pro+ 7",cat:"Flagship Killer",dpi:469,pop:false,nw:true,s:{g:195,r:179,x2:170,x4:159,sn:84,fl:135}},
+{id:264,n:"Sharp Aquos 73 Pro",cat:"Mid Range",dpi:398,pop:false,nw:true,s:{g:187,r:171,x2:145,x4:138,sn:77,fl:140}},
+{id:265,n:"Tecno Spark 2026",cat:"Budget",dpi:374,pop:false,nw:true,s:{g:193,r:179,x2:159,x4:155,sn:91,fl:119}},
+{id:266,n:"iPhone 22 Plus",cat:"iOS Flagship",dpi:472,pop:false,nw:true,s:{g:180,r:175,x2:168,x4:148,sn:88,fl:131}},
+{id:267,n:"Vivo Pad 85 X",cat:"Android Tablet",dpi:379,pop:false,nw:true,s:{g:147,r:142,x2:119,x4:95,sn:61,fl:106}},
+{id:268,n:"iPad M5",cat:"Tablet iOS",dpi:404,pop:false,nw:true,s:{g:143,r:143,x2:116,x4:108,sn:68,fl:109}},
+{id:269,n:"Black Shark Pro 55",cat:"Gaming Flagship",dpi:514,pop:false,nw:true,s:{g:158,r:152,x2:131,x4:111,sn:81,fl:118}},
+{id:270,n:"Xiaomi Gaming Pad 95 Pro",cat:"Gaming Tablet",dpi:405,pop:false,nw:true,s:{g:145,r:134,x2:126,x4:110,sn:68,fl:117}},
+{id:271,n:"Huawei Mate 8 Fold",cat:"Premium",dpi:481,pop:false,nw:true,s:{g:188,r:186,x2:160,x4:153,sn:86,fl:126}},
+{id:272,n:"Poco F Plus 21",cat:"Flagship Killer",dpi:458,pop:false,nw:true,s:{g:186,r:183,x2:163,x4:151,sn:89,fl:141}},
+{id:273,n:"OPPO K 58 Max",cat:"Mid Range",dpi:395,pop:false,nw:true,s:{g:179,r:161,x2:147,x4:144,sn:82,fl:136}},
+{id:274,n:"Lava Storm X 24",cat:"Budget",dpi:372,pop:false,nw:true,s:{g:196,r:179,x2:171,x4:158,sn:91,fl:120}},
+{id:275,n:"iPhone 19 e",cat:"iOS Flagship",dpi:448,pop:false,nw:true,s:{g:181,r:172,x2:154,x4:152,sn:81,fl:119}},
+{id:276,n:"Samsung Galaxy Tab S Ultra",cat:"Android Tablet",dpi:384,pop:false,nw:true,s:{g:153,r:145,x2:118,x4:110,sn:66,fl:120}},
+{id:277,n:"iPad mini 2026",cat:"Tablet iOS",dpi:397,pop:true,nw:false,s:{g:136,r:135,x2:129,x4:102,sn:62,fl:116}},
+{id:278,n:"Nubia RedMagic Pro Max 9",cat:"Gaming Flagship",dpi:500,pop:false,nw:true,s:{g:170,r:163,x2:133,x4:109,sn:88,fl:119}},
+{id:279,n:"RedMagic Nova X",cat:"Gaming Tablet",dpi:420,pop:false,nw:true,s:{g:156,r:149,x2:120,x4:106,sn:75,fl:114}},
+{id:280,n:"Huawei Mate Fold",cat:"Premium",dpi:480,pop:false,nw:true,s:{g:182,r:172,x2:162,x4:150,sn:81,fl:130}},
+{id:281,n:"Realme GT 31 X",cat:"Flagship Killer",dpi:469,pop:false,nw:true,s:{g:189,r:178,x2:169,x4:158,sn:87,fl:132}},
+{id:282,n:"Sharp Aquos 37 5G",cat:"Mid Range",dpi:406,pop:false,nw:true,s:{g:175,r:162,x2:155,x4:143,sn:84,fl:133}},
+{id:283,n:"Coolpad Note 57 Max",cat:"Budget",dpi:361,pop:false,nw:true,s:{g:194,r:176,x2:170,x4:148,sn:92,fl:123}},
+{id:284,n:"iPhone 21",cat:"iOS Flagship",dpi:459,pop:false,nw:true,s:{g:180,r:181,x2:165,x4:147,sn:83,fl:126}},
+{id:285,n:"Xiaomi Pad X",cat:"Android Tablet",dpi:383,pop:false,nw:true,s:{g:138,r:138,x2:124,x4:107,sn:68,fl:107}},
+{id:286,n:"iPad 2026",cat:"Tablet iOS",dpi:406,pop:false,nw:true,s:{g:139,r:140,x2:116,x4:107,sn:64,fl:108}},
+{id:287,n:"Nubia RedMagic 80 X",cat:"Gaming Flagship",dpi:504,pop:false,nw:true,s:{g:165,r:148,x2:139,x4:107,sn:77,fl:123}},
+{id:288,n:"ASUS ROG Pad 2 2026",cat:"Gaming Tablet",dpi:421,pop:false,nw:true,s:{g:142,r:148,x2:124,x4:98,sn:69,fl:121}},
+{id:289,n:"Vivo X Pro 82",cat:"Premium",dpi:486,pop:false,nw:true,s:{g:188,r:171,x2:158,x4:152,sn:82,fl:133}},
+{id:290,n:"OnePlus Ace R",cat:"Flagship Killer",dpi:467,pop:false,nw:true,s:{g:195,r:173,x2:172,x4:161,sn:91,fl:140}},
+{id:291,n:"Xiaomi Redmi Note Edge 45",cat:"Mid Range",dpi:400,pop:false,nw:true,s:{g:177,r:168,x2:151,x4:144,sn:82,fl:131}},
+{id:292,n:"Itel A9 86 Pro",cat:"Budget",dpi:381,pop:false,nw:true,s:{g:191,r:175,x2:171,x4:149,sn:95,fl:121}},
+{id:293,n:"iPhone 22",cat:"iOS Flagship",dpi:463,pop:false,nw:true,s:{g:182,r:180,x2:156,x4:147,sn:85,fl:120}},
+{id:294,n:"Huawei MatePad Lite 27",cat:"Android Tablet",dpi:386,pop:true,nw:false,s:{g:154,r:137,x2:123,x4:105,sn:65,fl:109}},
+{id:295,n:"iPad Air 13",cat:"Tablet iOS",dpi:401,pop:false,nw:true,s:{g:134,r:144,x2:120,x4:100,sn:60,fl:106}},
+{id:296,n:"Realme GT Neo Gaming SE 2",cat:"Gaming Flagship",dpi:518,pop:false,nw:true,s:{g:163,r:147,x2:133,x4:118,sn:87,fl:131}},
+{id:297,n:"Lenovo Legion Tab 86 Plus",cat:"Gaming Tablet",dpi:417,pop:false,nw:true,s:{g:158,r:145,x2:128,x4:104,sn:72,fl:108}},
+{id:298,n:"Meizu Ultra 14",cat:"Premium",dpi:469,pop:false,nw:true,s:{g:178,r:170,x2:166,x4:150,sn:81,fl:129}},
+{id:299,n:"iQOO Neo Plus 37",cat:"Flagship Killer",dpi:470,pop:false,nw:true,s:{g:193,r:188,x2:162,x4:161,sn:94,fl:136}},
+{id:300,n:"Vivo Y Max",cat:"Mid Range",dpi:405,pop:false,nw:true,s:{g:173,r:163,x2:146,x4:134,sn:71,fl:139}},
+{id:301,n:"Infinix Hot 2026 80",cat:"Budget",dpi:380,pop:false,nw:true,s:{g:197,r:187,x2:171,x4:155,sn:89,fl:129}},
+{id:302,n:"iPhone 19 Pro",cat:"iOS Flagship",dpi:469,pop:false,nw:true,s:{g:183,r:171,x2:156,x4:153,sn:95,fl:124}},
+{id:303,n:"Samsung Galaxy Tab A 27 Pro",cat:"Android Tablet",dpi:371,pop:false,nw:true,s:{g:148,r:142,x2:122,x4:100,sn:69,fl:112}},
+{id:304,n:"iPad mini M5",cat:"Tablet iOS",dpi:394,pop:false,nw:true,s:{g:146,r:129,x2:122,x4:97,sn:70,fl:115}},
+{id:305,n:"Black Shark 2026 74",cat:"Gaming Flagship",dpi:505,pop:false,nw:true,s:{g:170,r:159,x2:139,x4:121,sn:85,fl:133}},
+{id:306,n:"Xiaomi Gaming Pad 33 Plus",cat:"Gaming Tablet",dpi:417,pop:false,nw:true,s:{g:156,r:142,x2:120,x4:96,sn:63,fl:109}},
+{id:307,n:"Meizu Edge",cat:"Premium",dpi:475,pop:false,nw:true,s:{g:180,r:175,x2:168,x4:147,sn:87,fl:128}},
+{id:308,n:"Poco X X 31",cat:"Flagship Killer",dpi:463,pop:false,nw:true,s:{g:180,r:186,x2:171,x4:151,sn:86,fl:126}},
+{id:309,n:"Honor Play Neo 51",cat:"Mid Range",dpi:403,pop:false,nw:true,s:{g:178,r:162,x2:158,x4:141,sn:84,fl:136}},
+{id:310,n:"Infinix Hot Lite 63",cat:"Budget",dpi:379,pop:false,nw:true,s:{g:183,r:173,x2:167,x4:145,sn:94,fl:132}},
+{id:311,n:"iPhone 19 Pro Max",cat:"iOS Flagship",dpi:449,pop:true,nw:false,s:{g:187,r:173,x2:157,x4:153,sn:96,fl:129}},
+{id:312,n:"Huawei MatePad Ultra",cat:"Android Tablet",dpi:385,pop:false,nw:true,s:{g:142,r:140,x2:118,x4:103,sn:68,fl:111}},
+{id:313,n:"iPad Air M5",cat:"Tablet iOS",dpi:410,pop:false,nw:true,s:{g:139,r:138,x2:119,x4:103,sn:74,fl:113}},
+{id:314,n:"Tecno Pova Gaming Edition",cat:"Gaming Flagship",dpi:515,pop:false,nw:true,s:{g:165,r:149,x2:132,x4:121,sn:80,fl:123}},
+{id:315,n:"RedMagic Nova 88 Pro",cat:"Gaming Tablet",dpi:421,pop:false,nw:true,s:{g:145,r:147,x2:116,x4:102,sn:75,fl:112}},
+{id:316,n:"Meizu 2026 11",cat:"Premium",dpi:472,pop:false,nw:true,s:{g:178,r:176,x2:169,x4:155,sn:82,fl:136}},
+{id:317,n:"Redmi K SE 25",cat:"Flagship Killer",dpi:448,pop:false,nw:true,s:{g:190,r:189,x2:167,x4:153,sn:90,fl:138}},
+{id:318,n:"iQOO Z 12 S",cat:"Mid Range",dpi:400,pop:false,nw:true,s:{g:178,r:170,x2:148,x4:135,sn:77,fl:131}},
+{id:319,n:"Micromax IN 64 T",cat:"Budget",dpi:371,pop:false,nw:true,s:{g:194,r:181,x2:158,x4:158,sn:94,fl:125}},
+{id:320,n:"iPhone 19 mini",cat:"iOS Flagship",dpi:467,pop:false,nw:true,s:{g:174,r:179,x2:155,x4:144,sn:83,fl:129}},
+{id:321,n:"Vivo Pad 55 Lite",cat:"Android Tablet",dpi:389,pop:false,nw:true,s:{g:139,r:131,x2:120,x4:109,sn:71,fl:115}},
+{id:322,n:"iPad mini 13",cat:"Tablet iOS",dpi:391,pop:false,nw:true,s:{g:149,r:128,x2:117,x4:97,sn:67,fl:106}},
+{id:323,n:"ASUS ROG Phone Pro",cat:"Gaming Flagship",dpi:515,pop:false,nw:true,s:{g:165,r:150,x2:135,x4:120,sn:88,fl:119}},
+{id:324,n:"Black Shark Pad 97 Plus",cat:"Gaming Tablet",dpi:412,pop:false,nw:false,s:{g:143,r:150,x2:132,x4:108,sn:73,fl:121}},
+{id:325,n:"OPPO Find X Edge 17",cat:"Premium",dpi:483,pop:false,nw:false,s:{g:183,r:176,x2:165,x4:152,sn:92,fl:137}},
+{id:326,n:"Redmi Turbo GT",cat:"Flagship Killer",dpi:446,pop:false,nw:false,s:{g:193,r:173,x2:168,x4:159,sn:97,fl:131}},
+{id:327,n:"Xiaomi Civi SE 78",cat:"Mid Range",dpi:398,pop:false,nw:false,s:{g:180,r:157,x2:148,x4:142,sn:81,fl:131}},
+{id:328,n:"Samsung Galaxy F0 2026",cat:"Budget",dpi:377,pop:true,nw:false,s:{g:196,r:188,x2:173,x4:157,sn:89,fl:122}},
+{id:329,n:"iPhone 20 Plus",cat:"iOS Flagship",dpi:451,pop:false,nw:false,s:{g:179,r:177,x2:164,x4:147,sn:88,fl:115}},
+{id:330,n:"Samsung Galaxy Tab A 71 2026",cat:"Android Tablet",dpi:370,pop:false,nw:false,s:{g:143,r:142,x2:128,x4:99,sn:75,fl:117}},
+{id:331,n:"iPad 13",cat:"Tablet iOS",dpi:395,pop:false,nw:false,s:{g:137,r:135,x2:116,x4:99,sn:72,fl:116}},
+{id:332,n:"Lenovo Legion 2026 42",cat:"Gaming Flagship",dpi:505,pop:false,nw:false,s:{g:158,r:162,x2:133,x4:118,sn:85,fl:124}},
+{id:333,n:"Black Shark Pad 87 Plus",cat:"Gaming Tablet",dpi:416,pop:false,nw:false,s:{g:151,r:141,x2:119,x4:106,sn:76,fl:117}},
+{id:334,n:"Meizu 20 Plus",cat:"Premium",dpi:478,pop:false,nw:false,s:{g:184,r:186,x2:156,x4:144,sn:83,fl:134}},
+{id:335,n:"OnePlus Ace T",cat:"Flagship Killer",dpi:468,pop:false,nw:false,s:{g:190,r:183,x2:172,x4:160,sn:81,fl:141}},
+{id:336,n:"Nubia Neo 36 S",cat:"Mid Range",dpi:392,pop:false,nw:false,s:{g:189,r:166,x2:147,x4:148,sn:84,fl:134}},
+{id:337,n:"Symphony Z 31 Pro",cat:"Budget",dpi:362,pop:false,nw:false,s:{g:183,r:175,x2:172,x4:144,sn:89,fl:125}},
+{id:338,n:"iPhone 21 Air",cat:"iOS Flagship",dpi:448,pop:false,nw:false,s:{g:188,r:170,x2:160,x4:151,sn:83,fl:130}},
+{id:339,n:"Vivo Pad Plus",cat:"Android Tablet",dpi:386,pop:false,nw:false,s:{g:140,r:138,x2:130,x4:105,sn:70,fl:118}},
+{id:340,n:"iPad Pro 2026",cat:"Tablet iOS",dpi:408,pop:false,nw:false,s:{g:143,r:133,x2:114,x4:99,sn:70,fl:116}},
+{id:341,n:"Infinix GT 1 SE",cat:"Gaming Flagship",dpi:522,pop:false,nw:false,s:{g:164,r:150,x2:136,x4:113,sn:75,fl:119}},
+{id:342,n:"Lenovo Legion Tab 2026 57",cat:"Gaming Tablet",dpi:426,pop:false,nw:false,s:{g:146,r:145,x2:130,x4:110,sn:65,fl:108}},
+{id:343,n:"Samsung Galaxy S Note",cat:"Premium",dpi:467,pop:false,nw:false,s:{g:183,r:171,x2:163,x4:146,sn:88,fl:122}},
+{id:344,n:"iQOO Plus",cat:"Flagship Killer",dpi:465,pop:false,nw:false,s:{g:190,r:188,x2:163,x4:150,sn:85,fl:125}},
+{id:345,n:"Honor Play 46 Edge",cat:"Mid Range",dpi:393,pop:true,nw:false,s:{g:183,r:164,x2:155,x4:141,sn:79,fl:143}},
+{id:346,n:"OPPO A4 SE",cat:"Budget",dpi:376,pop:false,nw:false,s:{g:184,r:176,x2:161,x4:156,sn:95,fl:127}},
+{id:347,n:"iPhone 22 mini",cat:"iOS Flagship",dpi:463,pop:false,nw:false,s:{g:174,r:182,x2:165,x4:143,sn:92,fl:116}},
+{id:348,n:"Xiaomi Pad 55 Plus",cat:"Android Tablet",dpi:394,pop:false,nw:false,s:{g:143,r:140,x2:115,x4:103,sn:73,fl:109}},
+{id:349,n:"iPad Pro M5",cat:"Tablet iOS",dpi:387,pop:false,nw:false,s:{g:136,r:133,x2:113,x4:94,sn:67,fl:103}},
+{id:350,n:"Realme GT Neo Gaming Plus",cat:"Gaming Flagship",dpi:518,pop:false,nw:false,s:{g:165,r:148,x2:142,x4:122,sn:77,fl:132}},
+{id:351,n:"Lenovo Legion Tab 59 2026",cat:"Gaming Tablet",dpi:411,pop:false,nw:false,s:{g:148,r:134,x2:128,x4:98,sn:63,fl:105}},
+{id:352,n:"Meizu Flip",cat:"Premium",dpi:475,pop:false,nw:false,s:{g:191,r:178,x2:164,x4:144,sn:86,fl:131}},
+{id:353,n:"Nothing Phone GT",cat:"Flagship Killer",dpi:469,pop:false,nw:false,s:{g:186,r:173,x2:158,x4:149,sn:85,fl:138}},
+{id:354,n:"Realme P Pro 45",cat:"Mid Range",dpi:394,pop:false,nw:false,s:{g:185,r:172,x2:159,x4:146,sn:79,fl:141}},
+{id:355,n:"Symphony Z 2026",cat:"Budget",dpi:368,pop:false,nw:false,s:{g:197,r:176,x2:169,x4:146,sn:90,fl:127}},
+{id:356,n:"iPhone 18 e",cat:"iOS Flagship",dpi:453,pop:false,nw:false,s:{g:184,r:181,x2:161,x4:149,sn:89,fl:119}},
+{id:357,n:"Lenovo Tab P Plus",cat:"Android Tablet",dpi:373,pop:false,nw:false,s:{g:142,r:134,x2:124,x4:108,sn:68,fl:109}},
+{id:358,n:"iPad Pro 13",cat:"Tablet iOS",dpi:395,pop:false,nw:false,s:{g:135,r:130,x2:117,x4:104,sn:70,fl:109}},
+{id:359,n:"iQOO Neo Gaming 15 2026",cat:"Gaming Flagship",dpi:513,pop:false,nw:false,s:{g:173,r:153,x2:141,x4:112,sn:74,fl:117}},
+{id:360,n:"RedMagic Nova Ultra",cat:"Gaming Tablet",dpi:406,pop:false,nw:false,s:{g:146,r:147,x2:128,x4:98,sn:65,fl:117}},
+{id:361,n:"ASUS Zenfone 24 Plus",cat:"Premium",dpi:475,pop:false,nw:false,s:{g:191,r:181,x2:162,x4:150,sn:95,fl:124}},
+{id:362,n:"iQOO 14 X",cat:"Flagship Killer",dpi:466,pop:false,nw:false,s:{g:180,r:186,x2:171,x4:158,sn:82,fl:134}},
+{id:363,n:"TCL 57 Pro",cat:"Mid Range",dpi:394,pop:false,nw:false,s:{g:181,r:172,x2:153,x4:134,sn:85,fl:140}},
+{id:364,n:"Tecno Camon 2026 4",cat:"Budget",dpi:365,pop:false,nw:false,s:{g:197,r:184,x2:170,x4:158,sn:90,fl:124}},
+{id:365,n:"iPhone 20",cat:"iOS Flagship",dpi:467,pop:false,nw:false,s:{g:177,r:178,x2:154,x4:153,sn:93,fl:127}},
+{id:366,n:"Huawei MatePad Ultra 9",cat:"Android Tablet",dpi:379,pop:false,nw:false,s:{g:150,r:131,x2:130,x4:95,sn:63,fl:114}},
+{id:367,n:"iPad Pro M4",cat:"Tablet iOS",dpi:409,pop:false,nw:false,s:{g:138,r:139,x2:124,x4:97,sn:59,fl:112}},
+{id:368,n:"Lenovo Legion Pro Max 26",cat:"Gaming Flagship",dpi:512,pop:false,nw:false,s:{g:159,r:153,x2:140,x4:115,sn:83,fl:130}},
+{id:369,n:"Black Shark Pad Plus 95",cat:"Gaming Tablet",dpi:409,pop:false,nw:false,s:{g:149,r:135,x2:121,x4:99,sn:75,fl:116}},
+{id:370,n:"Honor Magic Pro",cat:"Premium",dpi:483,pop:false,nw:false,s:{g:188,r:173,x2:171,x4:158,sn:97,fl:125}},
+{id:371,n:"iQOO Neo S 57",cat:"Flagship Killer",dpi:461,pop:false,nw:false,s:{g:183,r:185,x2:167,x4:160,sn:89,fl:136}},
+{id:372,n:"Vivo S T",cat:"Mid Range",dpi:394,pop:false,nw:false,s:{g:189,r:159,x2:148,x4:148,sn:83,fl:137}},
+{id:373,n:"Tecno Spark 76 Pro",cat:"Budget",dpi:378,pop:false,nw:false,s:{g:194,r:176,x2:164,x4:144,sn:101,fl:127}},
+{id:374,n:"iPhone 19 Plus",cat:"iOS Flagship",dpi:469,pop:false,nw:false,s:{g:187,r:172,x2:167,x4:153,sn:84,fl:121}},
+{id:375,n:"Lenovo Legion Tab Lite 89",cat:"Android Tablet",dpi:374,pop:false,nw:false,s:{g:149,r:142,x2:122,x4:105,sn:64,fl:107}},
+{id:376,n:"iPad mini M4",cat:"Tablet iOS",dpi:386,pop:false,nw:false,s:{g:147,r:141,x2:129,x4:109,sn:65,fl:118}},
+{id:377,n:"ASUS ROG Phone Elite 23",cat:"Gaming Flagship",dpi:513,pop:false,nw:false,s:{g:160,r:153,x2:137,x4:113,sn:75,fl:131}},
+{id:378,n:"ASUS ROG Pad 59 Pro",cat:"Gaming Tablet",dpi:423,pop:false,nw:false,s:{g:142,r:149,x2:128,x4:110,sn:66,fl:113}},
+{id:379,n:"Honor Magic Fold",cat:"Premium",dpi:478,pop:false,nw:false,s:{g:191,r:175,x2:156,x4:148,sn:88,fl:122}},
+{id:380,n:"Realme Neo Pro+ 15",cat:"Flagship Killer",dpi:446,pop:false,nw:false,s:{g:183,r:182,x2:164,x4:147,sn:96,fl:140}},
+{id:381,n:"Samsung Galaxy A S 37",cat:"Mid Range",dpi:398,pop:false,nw:false,s:{g:177,r:165,x2:156,x4:143,sn:76,fl:131}},
+{id:382,n:"Lava Storm 55 S",cat:"Budget",dpi:363,pop:false,nw:false,s:{g:183,r:183,x2:174,x4:155,sn:102,fl:135}},
+{id:383,n:"iPhone 22 Pro",cat:"iOS Flagship",dpi:464,pop:false,nw:false,s:{g:177,r:177,x2:155,x4:142,sn:83,fl:127}},
+{id:384,n:"Huawei MatePad X",cat:"Android Tablet",dpi:379,pop:false,nw:false,s:{g:154,r:141,x2:120,x4:103,sn:72,fl:106}},
+{id:385,n:"iPad Air 11",cat:"Tablet iOS",dpi:410,pop:false,nw:false,s:{g:134,r:130,x2:129,x4:96,sn:66,fl:114}},
+{id:386,n:"Infinix GT Pro Max 61",cat:"Gaming Flagship",dpi:510,pop:false,nw:false,s:{g:166,r:161,x2:134,x4:115,sn:87,fl:122}},
+{id:387,n:"Black Shark Pad 50 X",cat:"Gaming Tablet",dpi:406,pop:false,nw:false,s:{g:154,r:143,x2:119,x4:100,sn:71,fl:112}},
+{id:388,n:"Honor Magic Plus 97",cat:"Premium",dpi:481,pop:false,nw:false,s:{g:179,r:179,x2:166,x4:148,sn:92,fl:121}},
+{id:389,n:"OnePlus Ace Pro+",cat:"Flagship Killer",dpi:470,pop:false,nw:false,s:{g:181,r:179,x2:169,x4:149,sn:87,fl:132}},
+{id:390,n:"Samsung Galaxy A Max",cat:"Mid Range",dpi:392,pop:false,nw:false,s:{g:176,r:166,x2:150,x4:133,sn:75,fl:128}},
+{id:391,n:"Tecno Pop 71 5G",cat:"Budget",dpi:381,pop:false,nw:false,s:{g:192,r:180,x2:159,x4:160,sn:86,fl:121}},
+{id:392,n:"iPhone 18 mini",cat:"iOS Flagship",dpi:451,pop:false,nw:false,s:{g:181,r:179,x2:156,x4:149,sn:96,fl:121}},
+{id:393,n:"Vivo Pad 2026",cat:"Android Tablet",dpi:386,pop:false,nw:false,s:{g:140,r:140,x2:120,x4:108,sn:74,fl:120}},
+{id:394,n:"iPad Air 2026",cat:"Tablet iOS",dpi:396,pop:false,nw:false,s:{g:134,r:137,x2:117,x4:107,sn:68,fl:106}},
+{id:395,n:"RedMagic 73 Edition",cat:"Gaming Flagship",dpi:514,pop:false,nw:false,s:{g:158,r:154,x2:127,x4:108,sn:89,fl:123}},
+{id:396,n:"Xiaomi Gaming Pad X 94",cat:"Gaming Tablet",dpi:410,pop:false,nw:false,s:{g:155,r:134,x2:128,x4:96,sn:67,fl:105}},
+{id:397,n:"Honor Magic Edge",cat:"Premium",dpi:481,pop:false,nw:false,s:{g:189,r:173,x2:156,x4:154,sn:97,fl:130}},
+{id:398,n:"iQOO Neo S",cat:"Flagship Killer",dpi:448,pop:false,nw:false,s:{g:184,r:175,x2:159,x4:151,sn:91,fl:140}},
+{id:399,n:"Poco M 31 S",cat:"Mid Range",dpi:408,pop:false,nw:false,s:{g:180,r:166,x2:145,x4:137,sn:71,fl:137}},
+{id:400,n:"OPPO A2 S",cat:"Budget",dpi:380,pop:false,nw:false,s:{g:188,r:183,x2:165,x4:157,sn:99,fl:121}},
+{id:401,n:"iPhone 21 Pro Max",cat:"iOS Flagship",dpi:458,pop:false,nw:false,s:{g:177,r:182,x2:166,x4:139,sn:81,fl:130}},
+{id:402,n:"Samsung Galaxy Tab A Lite 27",cat:"Android Tablet",dpi:373,pop:false,nw:false,s:{g:141,r:133,x2:127,x4:98,sn:66,fl:106}},
+{id:403,n:"iPad M4",cat:"Tablet iOS",dpi:398,pop:false,nw:false,s:{g:149,r:129,x2:114,x4:101,sn:70,fl:114}},
+{id:404,n:"ASUS ROG Phone 27 Plus",cat:"Gaming Flagship",dpi:519,pop:false,nw:false,s:{g:164,r:150,x2:132,x4:119,sn:86,fl:128}},
+{id:405,n:"Lenovo Legion Tab Pro 89",cat:"Gaming Tablet",dpi:427,pop:false,nw:false,s:{g:153,r:143,x2:132,x4:99,sn:75,fl:120}},
+{id:406,n:"Samsung Galaxy Z Plus",cat:"Premium",dpi:490,pop:false,nw:false,s:{g:185,r:172,x2:159,x4:144,sn:82,fl:137}},
+{id:407,n:"OnePlus Ace Turbo 62",cat:"Flagship Killer",dpi:446,pop:false,nw:false,s:{g:182,r:179,x2:158,x4:156,sn:93,fl:137}},
+{id:408,n:"Asus Zenfone Mini Neo 42",cat:"Mid Range",dpi:389,pop:false,nw:false,s:{g:186,r:160,x2:153,x4:134,sn:74,fl:135}},
+{id:409,n:"Realme Narzo Max",cat:"Budget",dpi:368,pop:false,nw:false,s:{g:196,r:174,x2:172,x4:144,sn:101,fl:125}},
+{id:410,n:"iPhone 19",cat:"iOS Flagship",dpi:463,pop:false,nw:false,s:{g:175,r:181,x2:162,x4:155,sn:97,fl:121}},
+{id:411,n:"Lenovo Legion Tab Ultra",cat:"Android Tablet",dpi:392,pop:false,nw:false,s:{g:142,r:141,x2:130,x4:104,sn:62,fl:120}},
+{id:412,n:"iPad mini 11",cat:"Tablet iOS",dpi:403,pop:false,nw:false,s:{g:138,r:131,x2:121,x4:98,sn:63,fl:113}},
+{id:413,n:"RedMagic Edition 82",cat:"Gaming Flagship",dpi:516,pop:false,nw:false,s:{g:159,r:155,x2:129,x4:123,sn:81,fl:121}},
+{id:414,n:"Lenovo Legion Tab Pro",cat:"Gaming Tablet",dpi:423,pop:false,nw:false,s:{g:155,r:144,x2:120,x4:109,sn:65,fl:114}},
+{id:415,n:"Samsung Galaxy S Max",cat:"Premium",dpi:468,pop:false,nw:false,s:{g:179,r:179,x2:159,x4:158,sn:92,fl:132}},
+{id:416,n:"Poco X 98 Pro+",cat:"Flagship Killer",dpi:469,pop:false,nw:false,s:{g:186,r:174,x2:165,x4:160,sn:94,fl:141}},
+{id:417,n:"Realme P Pro 96",cat:"Mid Range",dpi:393,pop:false,nw:false,s:{g:174,r:163,x2:149,x4:137,sn:85,fl:136}},
+{id:418,n:"Symphony Z 47 Pro",cat:"Budget",dpi:363,pop:false,nw:false,s:{g:195,r:181,x2:162,x4:155,sn:101,fl:123}},
+{id:419,n:"iPhone 18 Air",cat:"iOS Flagship",dpi:457,pop:false,nw:false,s:{g:184,r:171,x2:167,x4:142,sn:84,fl:121}},
+{id:420,n:"Lenovo Tab P 30 2026",cat:"Android Tablet",dpi:385,pop:false,nw:false,s:{g:151,r:145,x2:131,x4:108,sn:70,fl:119}},
+{id:421,n:"iPad Pro 11",cat:"Tablet iOS",dpi:397,pop:false,nw:false,s:{g:144,r:137,x2:117,x4:101,sn:72,fl:109}},
+{id:422,n:"Black Shark 2026 91",cat:"Gaming Flagship",dpi:505,pop:false,nw:false,s:{g:163,r:163,x2:140,x4:108,sn:78,fl:128}},
+{id:423,n:"Xiaomi Gaming Pad 53 2026",cat:"Gaming Tablet",dpi:419,pop:false,nw:false,s:{g:157,r:137,x2:127,x4:108,sn:72,fl:105}},
+{id:424,n:"Huawei Mate Fold 89",cat:"Premium",dpi:482,pop:false,nw:false,s:{g:183,r:173,x2:166,x4:147,sn:86,fl:126}},
+{id:425,n:"Redmi Turbo Plus 98",cat:"Flagship Killer",dpi:462,pop:false,nw:false,s:{g:180,r:173,x2:162,x4:157,sn:97,fl:127}},
+{id:426,n:"OPPO Reno Plus",cat:"Mid Range",dpi:410,pop:false,nw:false,s:{g:174,r:164,x2:151,x4:139,sn:80,fl:128}},
+{id:427,n:"Xiaomi Poco C 40 X",cat:"Budget",dpi:382,pop:false,nw:false,s:{g:193,r:177,x2:165,x4:160,sn:88,fl:131}},
+{id:428,n:"iPhone 21 e",cat:"iOS Flagship",dpi:450,pop:false,nw:false,s:{g:187,r:171,x2:161,x4:141,sn:91,fl:122}},
+{id:429,n:"Lenovo Tab P Lite",cat:"Android Tablet",dpi:380,pop:false,nw:false,s:{g:138,r:132,x2:122,x4:105,sn:69,fl:110}},
+{id:430,n:"Asus ROG Strix Phone 115 X",cat:"Gaming Flagship",dpi:513,pop:true,nw:false,s:{g:173,r:160,x2:131,x4:118,sn:86,fl:122}},
+{id:431,n:"Black Shark Pad 2026 13",cat:"Gaming Tablet",dpi:425,pop:false,nw:true,s:{g:145,r:145,x2:116,x4:104,sn:79,fl:121}},
+{id:432,n:"Meizu 63",cat:"Premium",dpi:489,pop:false,nw:true,s:{g:184,r:178,x2:168,x4:149,sn:91,fl:134}},
+{id:433,n:"Realme GT S",cat:"Flagship Killer",dpi:453,pop:false,nw:true,s:{g:186,r:189,x2:166,x4:147,sn:81,fl:130}},
+{id:434,n:"iQOO U 112 Neo",cat:"Mid Range",dpi:402,pop:false,nw:true,s:{g:189,r:164,x2:157,x4:135,sn:72,fl:131}},
+{id:435,n:"Lava Blaze Go",cat:"Budget",dpi:360,pop:false,nw:true,s:{g:191,r:173,x2:168,x4:158,sn:86,fl:134}},
+{id:436,n:"iPhone 25 e",cat:"iOS Flagship",dpi:466,pop:false,nw:true,s:{g:175,r:185,x2:166,x4:150,sn:84,fl:124}},
+{id:437,n:"Samsung Galaxy Tab S Pro",cat:"Android Tablet",dpi:388,pop:false,nw:true,s:{g:144,r:142,x2:131,x4:101,sn:60,fl:120}},
+{id:438,n:"iPad Pro 11 2",cat:"Tablet iOS",dpi:408,pop:false,nw:true,s:{g:136,r:135,x2:119,x4:104,sn:67,fl:111}},
+{id:439,n:"iQOO Neo Gaming 147 Pro Max",cat:"Gaming Flagship",dpi:515,pop:false,nw:true,s:{g:160,r:158,x2:133,x4:117,sn:78,fl:128}},
+{id:440,n:"ASUS ROG Pad 7",cat:"Gaming Tablet",dpi:405,pop:false,nw:true,s:{g:150,r:138,x2:119,x4:112,sn:74,fl:121}},
+{id:441,n:"Huawei Nova Edge 7",cat:"Premium",dpi:478,pop:false,nw:true,s:{g:186,r:184,x2:159,x4:145,sn:83,fl:133}},
+{id:442,n:"iQOO 112",cat:"Flagship Killer",dpi:463,pop:false,nw:true,s:{g:185,r:182,x2:169,x4:153,sn:91,fl:130}},
+{id:443,n:"CAT Phone SE",cat:"Mid Range",dpi:410,pop:false,nw:true,s:{g:180,r:158,x2:151,x4:138,sn:76,fl:140}},
+{id:444,n:"Tecno Pop 98",cat:"Budget",dpi:373,pop:false,nw:true,s:{g:184,r:179,x2:171,x4:148,sn:96,fl:132}},
+{id:445,n:"iPhone 23 Plus",cat:"iOS Flagship",dpi:452,pop:false,nw:true,s:{g:175,r:184,x2:159,x4:139,sn:92,fl:131}},
+{id:446,n:"Lenovo Legion Tab 20 Ultra",cat:"Android Tablet",dpi:371,pop:false,nw:true,s:{g:152,r:132,x2:129,x4:110,sn:74,fl:117}},
+{id:447,n:"iPad 13 2",cat:"Tablet iOS",dpi:386,pop:true,nw:false,s:{g:135,r:138,x2:126,x4:97,sn:69,fl:110}},
+{id:448,n:"Realme GT Neo Gaming Pro Max",cat:"Gaming Flagship",dpi:515,pop:false,nw:true,s:{g:169,r:154,x2:141,x4:112,sn:81,fl:118}},
+{id:449,n:"Lenovo Legion Tab 2026",cat:"Gaming Tablet",dpi:404,pop:false,nw:true,s:{g:157,r:147,x2:126,x4:96,sn:67,fl:109}},
+{id:450,n:"Huawei P 56",cat:"Premium",dpi:489,pop:false,nw:true,s:{g:176,r:184,x2:171,x4:147,sn:85,fl:123}},
+{id:451,n:"Realme GT 51",cat:"Flagship Killer",dpi:448,pop:false,nw:true,s:{g:185,r:180,x2:165,x4:155,sn:87,fl:134}},
+{id:452,n:"Honor Play Max",cat:"Mid Range",dpi:390,pop:false,nw:true,s:{g:182,r:159,x2:151,x4:141,sn:76,fl:141}},
+{id:453,n:"Oukitel C 2026",cat:"Budget",dpi:362,pop:false,nw:true,s:{g:197,r:183,x2:170,x4:146,sn:96,fl:129}},
+{id:454,n:"iPhone 20 Pro",cat:"iOS Flagship",dpi:450,pop:false,nw:true,s:{g:190,r:176,x2:162,x4:153,sn:95,fl:123}},
+{id:455,n:"Vivo Pad 51",cat:"Android Tablet",dpi:381,pop:false,nw:true,s:{g:146,r:146,x2:129,x4:97,sn:60,fl:118}},
+{id:456,n:"iPad Air M5 2",cat:"Tablet iOS",dpi:390,pop:false,nw:true,s:{g:145,r:134,x2:117,x4:107,sn:63,fl:112}},
+{id:457,n:"Razer Phone Edition",cat:"Gaming Flagship",dpi:506,pop:false,nw:false,s:{g:157,r:159,x2:132,x4:121,sn:89,fl:117}},
+{id:458,n:"ASUS ROG Pad 117",cat:"Gaming Tablet",dpi:420,pop:false,nw:false,s:{g:157,r:148,x2:125,x4:102,sn:70,fl:118}},
+{id:459,n:"Honor Note 140 Pro",cat:"Premium",dpi:485,pop:false,nw:false,s:{g:183,r:183,x2:166,x4:157,sn:94,fl:132}},
+{id:460,n:"iQOO Neo 51 SE",cat:"Flagship Killer",dpi:467,pop:false,nw:false,s:{g:191,r:187,x2:168,x4:145,sn:84,fl:131}},
+{id:461,n:"Realme P Plus",cat:"Mid Range",dpi:390,pop:false,nw:false,s:{g:177,r:159,x2:148,x4:147,sn:78,fl:131}},
+{id:462,n:"Xiaomi Redmi A SE",cat:"Budget",dpi:362,pop:false,nw:false,s:{g:195,r:176,x2:160,x4:159,sn:95,fl:129}},
+{id:463,n:"iPhone 22 e",cat:"iOS Flagship",dpi:452,pop:false,nw:false,s:{g:181,r:175,x2:166,x4:149,sn:97,fl:122}},
+{id:464,n:"Samsung Galaxy Tab A 73",cat:"Android Tablet",dpi:376,pop:true,nw:false,s:{g:148,r:131,x2:118,x4:97,sn:72,fl:106}},
+{id:465,n:"iPad M5 2",cat:"Tablet iOS",dpi:390,pop:false,nw:false,s:{g:137,r:138,x2:114,x4:99,sn:66,fl:111}},
+{id:466,n:"Asus ROG Strix Phone 117",cat:"Gaming Flagship",dpi:508,pop:false,nw:false,s:{g:166,r:153,x2:133,x4:119,sn:90,fl:123}},
+{id:467,n:"RedMagic Nova Plus 76",cat:"Gaming Tablet",dpi:403,pop:false,nw:false,s:{g:147,r:148,x2:120,x4:111,sn:79,fl:114}},
+{id:468,n:"Xiaomi 47 Note",cat:"Premium",dpi:490,pop:false,nw:false,s:{g:186,r:185,x2:157,x4:155,sn:85,fl:136}},
+{id:469,n:"Realme Neo 123",cat:"Flagship Killer",dpi:459,pop:false,nw:false,s:{g:183,r:174,x2:167,x4:161,sn:86,fl:139}},
+{id:470,n:"iQOO U 118 S",cat:"Mid Range",dpi:405,pop:false,nw:false,s:{g:176,r:173,x2:151,x4:146,sn:73,fl:141}},
+{id:471,n:"Itel P7 T",cat:"Budget",dpi:382,pop:false,nw:false,s:{g:187,r:183,x2:160,x4:144,sn:93,fl:128}},
+{id:472,n:"iPhone 25 Pro",cat:"iOS Flagship",dpi:462,pop:false,nw:false,s:{g:176,r:185,x2:160,x4:153,sn:93,fl:115}},
+{id:473,n:"Xiaomi Pad 16 Lite",cat:"Android Tablet",dpi:379,pop:false,nw:false,s:{g:146,r:130,x2:116,x4:95,sn:63,fl:122}},
+{id:474,n:"iPad mini 11 2",cat:"Tablet iOS",dpi:393,pop:false,nw:false,s:{g:142,r:137,x2:122,x4:106,sn:72,fl:116}},
+{id:475,n:"Black Shark Pro",cat:"Gaming Flagship",dpi:516,pop:false,nw:false,s:{g:160,r:163,x2:134,x4:113,sn:79,fl:123}},
+{id:476,n:"ASUS ROG Pad Ultra",cat:"Gaming Tablet",dpi:404,pop:false,nw:false,s:{g:153,r:136,x2:126,x4:110,sn:69,fl:112}},
+{id:477,n:"Sony Xperia Elite",cat:"Premium",dpi:470,pop:false,nw:false,s:{g:179,r:174,x2:162,x4:149,sn:81,fl:129}},
+{id:478,n:"Nothing Phone Plus 87",cat:"Flagship Killer",dpi:452,pop:false,nw:false,s:{g:181,r:185,x2:169,x4:150,sn:96,fl:132}},
+{id:479,n:"Blackview 5G",cat:"Mid Range",dpi:392,pop:false,nw:false,s:{g:184,r:169,x2:154,x4:137,sn:76,fl:131}},
+{id:480,n:"Itel P7 132",cat:"Budget",dpi:365,pop:false,nw:false,s:{g:195,r:181,x2:173,x4:156,sn:94,fl:128}},
+{id:481,n:"iPhone 24 mini",cat:"iOS Flagship",dpi:449,pop:false,nw:false,s:{g:176,r:169,x2:165,x4:144,sn:96,fl:115}},
+{id:482,n:"Realme Pad 104 Lite",cat:"Android Tablet",dpi:373,pop:false,nw:false,s:{g:152,r:142,x2:126,x4:100,sn:61,fl:120}},
+{id:483,n:"iPad Air 11 2",cat:"Tablet iOS",dpi:389,pop:false,nw:false,s:{g:136,r:143,x2:116,x4:93,sn:71,fl:116}},
+{id:484,n:"Nubia RedMagic 23 Edition",cat:"Gaming Flagship",dpi:503,pop:false,nw:false,s:{g:158,r:163,x2:139,x4:108,sn:83,fl:119}},
+{id:485,n:"Lenovo Legion Tab 38",cat:"Gaming Tablet",dpi:420,pop:false,nw:false,s:{g:150,r:135,x2:121,x4:99,sn:64,fl:109}},
+{id:486,n:"Xiaomi Fold 15",cat:"Premium",dpi:488,pop:false,nw:false,s:{g:191,r:184,x2:164,x4:145,sn:95,fl:123}},
+{id:487,n:"iQOO Neo Plus 31",cat:"Flagship Killer",dpi:461,pop:false,nw:false,s:{g:185,r:183,x2:162,x4:154,sn:95,fl:127}},
+{id:488,n:"Asus Zenfone Mini 64 Rugged",cat:"Mid Range",dpi:391,pop:false,nw:false,s:{g:174,r:163,x2:158,x4:138,sn:73,fl:127}},
+{id:489,n:"Micromax IN Pro",cat:"Budget",dpi:366,pop:false,nw:false,s:{g:185,r:173,x2:164,x4:147,sn:95,fl:133}},
+{id:490,n:"iPhone 24 Pro Max",cat:"iOS Flagship",dpi:469,pop:false,nw:false,s:{g:185,r:173,x2:165,x4:148,sn:90,fl:118}},
+{id:491,n:"Realme Pad 30",cat:"Android Tablet",dpi:372,pop:false,nw:false,s:{g:154,r:134,x2:117,x4:110,sn:62,fl:109}},
+{id:492,n:"iPad 2026 2",cat:"Tablet iOS",dpi:393,pop:false,nw:false,s:{g:136,r:129,x2:119,x4:107,sn:64,fl:111}},
+{id:493,n:"Lenovo Legion 68 GT",cat:"Gaming Flagship",dpi:516,pop:false,nw:false,s:{g:159,r:155,x2:129,x4:109,sn:85,fl:129}},
+{id:494,n:"Lenovo Legion Tab Plus",cat:"Gaming Tablet",dpi:410,pop:false,nw:false,s:{g:151,r:140,x2:127,x4:109,sn:66,fl:107}},
+{id:495,n:"Meizu 2 2026",cat:"Premium",dpi:481,pop:false,nw:false,s:{g:186,r:177,x2:166,x4:155,sn:94,fl:126}},
+{id:496,n:"Realme GT Sport",cat:"Flagship Killer",dpi:450,pop:false,nw:false,s:{g:180,r:178,x2:165,x4:154,sn:86,fl:136}},
+{id:497,n:"Realme P 5G 109",cat:"Mid Range",dpi:411,pop:false,nw:false,s:{g:185,r:171,x2:154,x4:137,sn:78,fl:128}},
+{id:498,n:"Walton Primo Pro",cat:"Budget",dpi:378,pop:false,nw:false,s:{g:191,r:175,x2:160,x4:157,sn:98,fl:128}},
+{id:499,n:"iPhone 21 mini",cat:"iOS Flagship",dpi:448,pop:false,nw:false,s:{g:184,r:179,x2:155,x4:153,sn:90,fl:121}},
+{id:500,n:"Realme Pad 142",cat:"Android Tablet",dpi:384,pop:false,nw:false,s:{g:146,r:139,x2:119,x4:109,sn:73,fl:117}},
+{id:501,n:"Realme GT Race Elite",cat:"Gaming Flagship",dpi:502,pop:true,nw:false,s:{g:170,r:150,x2:139,x4:106,sn:75,fl:120}},
+{id:502,n:"Xiaomi Game Tab 264",cat:"Gaming Tablet",dpi:424,pop:false,nw:true,s:{g:152,r:134,x2:121,x4:113,sn:75,fl:108}},
+{id:503,n:"Galaxy S Edge 187 Premium",cat:"Premium",dpi:468,pop:false,nw:true,s:{g:184,r:178,x2:159,x4:154,sn:82,fl:130}},
+{id:504,n:"Nothing Phone Sound Pro+",cat:"Flagship Killer",dpi:466,pop:false,nw:true,s:{g:189,r:186,x2:168,x4:151,sn:84,fl:137}},
+{id:505,n:"OPPO Reno Glow Joy 2855G",cat:"Mid Range",dpi:394,pop:false,nw:true,s:{g:187,r:169,x2:155,x4:143,sn:69,fl:143}},
+{id:506,n:"Tecno Spark Go 93 Plus",cat:"Budget",dpi:379,pop:false,nw:true,s:{g:184,r:180,x2:159,x4:151,sn:96,fl:128}},
+{id:507,n:"iPhone 25 Plus",cat:"iOS Flagship",dpi:460,pop:false,nw:true,s:{g:190,r:175,x2:160,x4:153,sn:83,fl:124}},
+{id:508,n:"TCL Tab Max Ultra 45",cat:"Android Tablet",dpi:392,pop:false,nw:true,s:{g:151,r:141,x2:132,x4:104,sn:59,fl:111}},
+{id:509,n:"iPad mini 2027",cat:"Tablet iOS",dpi:399,pop:false,nw:true,s:{g:137,r:136,x2:119,x4:97,sn:59,fl:105}},
+{id:510,n:"Nubia Red Devil Apex",cat:"Gaming Flagship",dpi:521,pop:false,nw:true,s:{g:158,r:152,x2:144,x4:111,sn:74,fl:125}},
+{id:511,n:"Razer Edge 2 59",cat:"Gaming Tablet",dpi:404,pop:false,nw:true,s:{g:157,r:136,x2:119,x4:105,sn:77,fl:119}},
+{id:512,n:"Vivo X Note Fold",cat:"Premium",dpi:482,pop:false,nw:true,s:{g:187,r:173,x2:158,x4:158,sn:98,fl:133}},
+{id:513,n:"Nothing Phone Sound S 235G",cat:"Flagship Killer",dpi:471,pop:false,nw:true,s:{g:192,r:175,x2:166,x4:162,sn:93,fl:136}},
+{id:514,n:"Redmi Note Turbo 240",cat:"Mid Range",dpi:395,pop:false,nw:true,s:{g:187,r:173,x2:158,x4:149,sn:74,fl:137}},
+{id:515,n:"Tecno Pop Easy 6",cat:"Budget",dpi:374,pop:false,nw:true,s:{g:191,r:174,x2:161,x4:151,sn:90,fl:129}},
+{id:516,n:"iPhone 23 Pro",cat:"iOS Flagship",dpi:453,pop:false,nw:true,s:{g:186,r:176,x2:158,x4:152,sn:83,fl:114}},
+{id:517,n:"Legion Tab Power 66",cat:"Android Tablet",dpi:381,pop:false,nw:true,s:{g:155,r:144,x2:115,x4:104,sn:59,fl:109}},
+{id:518,n:"iPad Air 3",cat:"Tablet iOS",dpi:405,pop:false,nw:true,s:{g:150,r:143,x2:127,x4:108,sn:67,fl:102}},
+{id:519,n:"Razer Edge Phone 250",cat:"Gaming Flagship",dpi:523,pop:false,nw:true,s:{g:173,r:147,x2:137,x4:116,sn:78,fl:124}},
+{id:520,n:"Lenovo Legion Tab Hero 89 Pro",cat:"Gaming Tablet",dpi:421,pop:false,nw:true,s:{g:144,r:134,x2:133,x4:111,sn:78,fl:117}},
+{id:521,n:"Honor Note Ultra Edge 76",cat:"Premium",dpi:475,pop:true,nw:false,s:{g:177,r:176,x2:167,x4:146,sn:82,fl:136}},
+{id:522,n:"OnePlus Nord Pro Turbo 106",cat:"Flagship Killer",dpi:449,pop:false,nw:true,s:{g:182,r:173,x2:164,x4:157,sn:96,fl:132}},
+{id:523,n:"Cat Phone Rugged Air 183",cat:"Mid Range",dpi:408,pop:false,nw:true,s:{g:173,r:171,x2:150,x4:149,sn:68,fl:141}},
+{id:524,n:"Doogee X Mini 83",cat:"Budget",dpi:375,pop:false,nw:true,s:{g:193,r:175,x2:173,x4:158,sn:85,fl:129}},
+{id:525,n:"iPhone 25 Air",cat:"iOS Flagship",dpi:452,pop:false,nw:true,s:{g:185,r:172,x2:157,x4:143,sn:88,fl:119}},
+{id:526,n:"TCL Tab Max 2027 158",cat:"Android Tablet",dpi:372,pop:false,nw:true,s:{g:150,r:133,x2:128,x4:108,sn:71,fl:117}},
+{id:527,n:"iPad mini 3",cat:"Tablet iOS",dpi:390,pop:false,nw:true,s:{g:148,r:132,x2:114,x4:98,sn:75,fl:111}},
+{id:528,n:"Meizu PANDAER Apex 1705G",cat:"Gaming Flagship",dpi:501,pop:false,nw:true,s:{g:160,r:163,x2:138,x4:106,sn:91,fl:123}},
+{id:529,n:"ROG Pad Vanguard Plus 234",cat:"Gaming Tablet",dpi:412,pop:false,nw:true,s:{g:146,r:136,x2:119,x4:109,sn:65,fl:105}},
+{id:530,n:"Pixel Pro Fold Plus 91",cat:"Premium",dpi:470,pop:false,nw:true,s:{g:188,r:172,x2:172,x4:152,sn:93,fl:138}},
+{id:531,n:"Realme GT Master R 1415G",cat:"Flagship Killer",dpi:469,pop:false,nw:true,s:{g:195,r:173,x2:157,x4:162,sn:97,fl:136}},
+{id:532,n:"Nubia Neo Air Lite 272",cat:"Mid Range",dpi:413,pop:false,nw:true,s:{g:178,r:174,x2:152,x4:137,sn:78,fl:126}},
+{id:533,n:"Cubot Note Lite 181 Lite",cat:"Budget",dpi:373,pop:false,nw:true,s:{g:199,r:180,x2:168,x4:148,sn:102,fl:134}},
+{id:534,n:"iPhone 27 mini",cat:"iOS Flagship",dpi:453,pop:false,nw:true,s:{g:183,r:186,x2:170,x4:139,sn:98,fl:121}},
+{id:535,n:"OPPO Pad Air Mini 555G",cat:"Android Tablet",dpi:379,pop:false,nw:true,s:{g:139,r:135,x2:127,x4:112,sn:59,fl:111}},
+{id:536,n:"iPad 3",cat:"Tablet iOS",dpi:403,pop:false,nw:true,s:{g:148,r:140,x2:130,x4:104,sn:72,fl:112}},
+{id:537,n:"RedMagic Phantom Ultra 455G",cat:"Gaming Flagship",dpi:504,pop:false,nw:true,s:{g:166,r:163,x2:136,x4:124,sn:84,fl:120}},
+{id:538,n:"Razer Edge 2 2027 198",cat:"Gaming Tablet",dpi:404,pop:false,nw:true,s:{g:149,r:137,x2:129,x4:102,sn:76,fl:106}},
+{id:539,n:"Asus Zenfone Prime 163",cat:"Premium",dpi:480,pop:false,nw:true,s:{g:192,r:173,x2:162,x4:146,sn:92,fl:132}},
+{id:540,n:"Redmi Turbo Plus Plus 211",cat:"Flagship Killer",dpi:457,pop:false,nw:true,s:{g:196,r:181,x2:166,x4:161,sn:88,fl:142}},
+{id:541,n:"OPPO K Champ 279 SE",cat:"Mid Range",dpi:395,pop:true,nw:false,s:{g:173,r:169,x2:160,x4:136,sn:72,fl:144}},
+{id:542,n:"Redmi Standard 95 T",cat:"Budget",dpi:362,pop:false,nw:true,s:{g:188,r:174,x2:161,x4:144,sn:100,fl:122}},
+{id:543,n:"iPhone 25 Pro Max",cat:"iOS Flagship",dpi:461,pop:false,nw:true,s:{g:176,r:180,x2:158,x4:146,sn:80,fl:129}},
+{id:544,n:"Honor Pad Vision 144",cat:"Android Tablet",dpi:375,pop:false,nw:true,s:{g:144,r:139,x2:128,x4:102,sn:69,fl:109}},
+{id:545,n:"iPad Pro 2027",cat:"Tablet iOS",dpi:396,pop:false,nw:true,s:{g:138,r:139,x2:112,x4:104,sn:73,fl:112}},
+{id:546,n:"Tecno Pova Striker 2027",cat:"Gaming Flagship",dpi:523,pop:false,nw:true,s:{g:161,r:154,x2:141,x4:115,sn:88,fl:118}},
+{id:547,n:"Xiaomi Game Tab 150",cat:"Gaming Tablet",dpi:419,pop:false,nw:true,s:{g:146,r:135,x2:121,x4:110,sn:80,fl:104}},
+{id:548,n:"Galaxy S Edge 235 Pro",cat:"Premium",dpi:470,pop:false,nw:true,s:{g:181,r:185,x2:155,x4:151,sn:89,fl:132}},
+{id:549,n:"Nothing Phone Sound GT 1355G",cat:"Flagship Killer",dpi:450,pop:false,nw:true,s:{g:185,r:190,x2:175,x4:159,sn:95,fl:135}},
+{id:550,n:"Honor Magic Lite SE 57",cat:"Mid Range",dpi:398,pop:false,nw:true,s:{g:180,r:162,x2:152,x4:141,sn:83,fl:128}},
+{id:551,n:"Coolpad Note Plus 92",cat:"Budget",dpi:382,pop:false,nw:true,s:{g:197,r:176,x2:162,x4:152,sn:86,fl:127}},
+{id:552,n:"iPhone 21 Pro",cat:"iOS Flagship",dpi:470,pop:false,nw:true,s:{g:185,r:182,x2:163,x4:139,sn:97,fl:117}},
+{id:553,n:"Nokia Tab Note 257 Pro",cat:"Android Tablet",dpi:390,pop:false,nw:true,s:{g:149,r:132,x2:117,x4:111,sn:76,fl:110}},
+{id:554,n:"iPad Air M6",cat:"Tablet iOS",dpi:405,pop:false,nw:true,s:{g:151,r:145,x2:112,x4:106,sn:72,fl:118}},
+{id:555,n:"Tecno Pova Striker SE 1645G",cat:"Gaming Flagship",dpi:522,pop:false,nw:true,s:{g:167,r:155,x2:131,x4:113,sn:86,fl:125}},
+{id:556,n:"Lenovo Legion Tab Hero Plus 605G",cat:"Gaming Tablet",dpi:408,pop:false,nw:true,s:{g:148,r:151,x2:128,x4:112,sn:70,fl:106}},
+{id:557,n:"Asus Zenfone Prime 195 Premium",cat:"Premium",dpi:465,pop:false,nw:true,s:{g:179,r:172,x2:166,x4:160,sn:92,fl:138}},
+{id:558,n:"Vivo iQOO V 78 Speed",cat:"Flagship Killer",dpi:469,pop:false,nw:true,s:{g:180,r:182,x2:160,x4:157,sn:98,fl:136}},
+{id:559,n:"Vivo S Style Star 65",cat:"Mid Range",dpi:395,pop:false,nw:true,s:{g:189,r:170,x2:155,x4:133,sn:83,fl:133}},
+{id:560,n:"Asus Zenfone Go Pro 164",cat:"Budget",dpi:384,pop:false,nw:true,s:{g:192,r:177,x2:174,x4:160,sn:96,fl:134}},
+{id:561,n:"iPhone 26 Pro Max",cat:"iOS Flagship",dpi:458,pop:true,nw:false,s:{g:176,r:177,x2:164,x4:156,sn:97,fl:128}},
+{id:562,n:"Nokia Tab Note Lite",cat:"Android Tablet",dpi:392,pop:false,nw:true,s:{g:143,r:136,x2:129,x4:96,sn:72,fl:119}},
+{id:563,n:"iPad Air 2027",cat:"Tablet iOS",dpi:397,pop:false,nw:true,s:{g:139,r:144,x2:121,x4:92,sn:68,fl:105}},
+{id:564,n:"Infinix GT Force SE 1865G",cat:"Gaming Flagship",dpi:516,pop:false,nw:true,s:{g:168,r:164,x2:144,x4:117,sn:88,fl:124}},
+{id:565,n:"RedMagic Astra Pro Mini 288",cat:"Gaming Tablet",dpi:405,pop:false,nw:false,s:{g:154,r:142,x2:115,x4:100,sn:63,fl:115}},
+{id:566,n:"Nubia Focus 139",cat:"Premium",dpi:483,pop:false,nw:false,s:{g:183,r:176,x2:160,x4:142,sn:96,fl:125}},
+{id:567,n:"Redmi K Champion GT 1965G",cat:"Flagship Killer",dpi:456,pop:false,nw:false,s:{g:193,r:184,x2:173,x4:162,sn:88,fl:131}},
+{id:568,n:"Vivo V Star 9 Max",cat:"Mid Range",dpi:411,pop:false,nw:false,s:{g:180,r:172,x2:142,x4:147,sn:86,fl:144}},
+{id:569,n:"Blackview A Note Go 286",cat:"Budget",dpi:378,pop:false,nw:false,s:{g:185,r:183,x2:160,x4:151,sn:87,fl:122}},
+{id:570,n:"iPhone 24",cat:"iOS Flagship",dpi:450,pop:false,nw:false,s:{g:176,r:185,x2:158,x4:139,sn:86,fl:129}},
+{id:571,n:"Huawei MatePad Pro 236",cat:"Android Tablet",dpi:385,pop:false,nw:false,s:{g:145,r:134,x2:116,x4:105,sn:72,fl:122}},
+{id:572,n:"iPad M6",cat:"Tablet iOS",dpi:404,pop:false,nw:false,s:{g:133,r:132,x2:114,x4:98,sn:75,fl:102}},
+{id:573,n:"Tecno Pova Striker Vanguard",cat:"Gaming Flagship",dpi:510,pop:false,nw:false,s:{g:162,r:159,x2:135,x4:115,sn:91,fl:130}},
+{id:574,n:"Razer Edge 2 X 27",cat:"Gaming Tablet",dpi:413,pop:false,nw:false,s:{g:159,r:151,x2:127,x4:111,sn:68,fl:106}},
+{id:575,n:"Vivo X Fold Classic",cat:"Premium",dpi:489,pop:false,nw:false,s:{g:178,r:183,x2:164,x4:159,sn:84,fl:133}},
+{id:576,n:"iQOO Z Fold 292 Turbo",cat:"Flagship Killer",dpi:464,pop:false,nw:false,s:{g:190,r:185,x2:172,x4:154,sn:89,fl:134}},
+{id:577,n:"Vsmart Live Star 2025G",cat:"Mid Range",dpi:400,pop:false,nw:false,s:{g:190,r:169,x2:150,x4:149,sn:68,fl:137}},
+{id:578,n:"Lava Storm X Go 230",cat:"Budget",dpi:372,pop:false,nw:false,s:{g:189,r:183,x2:157,x4:149,sn:103,fl:123}},
+{id:579,n:"iPhone 20 Pro Max",cat:"iOS Flagship",dpi:449,pop:false,nw:false,s:{g:188,r:185,x2:159,x4:145,sn:91,fl:117}},
+{id:580,n:"Realme Pad Mini 4",cat:"Android Tablet",dpi:380,pop:false,nw:false,s:{g:155,r:136,x2:129,x4:100,sn:61,fl:107}},
+{id:581,n:"iPad Pro 3",cat:"Tablet iOS",dpi:393,pop:true,nw:false,s:{g:138,r:141,x2:117,x4:106,sn:58,fl:106}},
+{id:582,n:"Nubia Red Devil Max",cat:"Gaming Flagship",dpi:506,pop:false,nw:false,s:{g:162,r:159,x2:131,x4:106,sn:79,fl:130}},
+{id:583,n:"Legion Tab Titan 238 2027",cat:"Gaming Tablet",dpi:414,pop:false,nw:false,s:{g:158,r:137,x2:130,x4:113,sn:64,fl:114}},
+{id:584,n:"Xiaomi Mix Ultra Ultra",cat:"Premium",dpi:470,pop:false,nw:false,s:{g:176,r:169,x2:168,x4:148,sn:95,fl:132}},
+{id:585,n:"iQOO Z Fold SE",cat:"Flagship Killer",dpi:466,pop:false,nw:false,s:{g:184,r:174,x2:166,x4:157,sn:90,fl:125}},
+{id:586,n:"Honor Magic Lite 5G",cat:"Mid Range",dpi:396,pop:false,nw:false,s:{g:173,r:160,x2:149,x4:140,sn:83,fl:138}},
+{id:587,n:"Galaxy F0 Mini SE 635G",cat:"Budget",dpi:361,pop:false,nw:false,s:{g:193,r:173,x2:157,x4:146,sn:86,fl:127}},
+{id:588,n:"iPhone 27 Ultra",cat:"iOS Flagship",dpi:468,pop:false,nw:false,s:{g:187,r:176,x2:159,x4:156,sn:89,fl:130}},
+{id:589,n:"Vivo Pad Air Lite 665G",cat:"Android Tablet",dpi:369,pop:false,nw:false,s:{g:150,r:135,x2:127,x4:108,sn:73,fl:114}},
+{id:590,n:"iPad 2027",cat:"Tablet iOS",dpi:398,pop:false,nw:false,s:{g:148,r:140,x2:129,x4:93,sn:65,fl:112}},
+{id:591,n:"RedMagic Phantom Max",cat:"Gaming Flagship",dpi:521,pop:false,nw:false,s:{g:167,r:152,x2:134,x4:108,sn:81,fl:125}},
+{id:592,n:"ROG Pad Vanguard Ultra 1165G",cat:"Gaming Tablet",dpi:418,pop:false,nw:false,s:{g:154,r:141,x2:131,x4:97,sn:78,fl:112}},
+{id:593,n:"Pixel Pro Fold Elite 94",cat:"Premium",dpi:490,pop:false,nw:false,s:{g:188,r:184,x2:162,x4:145,sn:84,fl:134}},
+{id:594,n:"CMF Phone T 202",cat:"Flagship Killer",dpi:454,pop:false,nw:false,s:{g:194,r:175,x2:157,x4:156,sn:93,fl:132}},
+{id:595,n:"OPPO A Spark 1",cat:"Mid Range",dpi:388,pop:false,nw:false,s:{g:174,r:158,x2:155,x4:148,sn:78,fl:141}},
+{id:596,n:"Galaxy M0 Basic 23 Lite",cat:"Budget",dpi:376,pop:false,nw:false,s:{g:190,r:173,x2:164,x4:147,sn:99,fl:134}},
+{id:597,n:"iPhone 27 Pro",cat:"iOS Flagship",dpi:461,pop:false,nw:false,s:{g:188,r:171,x2:166,x4:150,sn:89,fl:132}},
+{id:598,n:"Legion Tab Power Pro",cat:"Android Tablet",dpi:391,pop:false,nw:false,s:{g:150,r:139,x2:118,x4:99,sn:73,fl:112}},
+{id:599,n:"iPad mini M6",cat:"Tablet iOS",dpi:400,pop:false,nw:false,s:{g:142,r:141,x2:119,x4:97,sn:64,fl:112}},
+{id:600,n:"Realme GT Race Plus 1295G",cat:"Gaming Flagship",dpi:512,pop:false,nw:false,s:{g:165,r:152,x2:141,x4:122,sn:89,fl:131}},
+{id:601,n:"Razer Edge 2 204",cat:"Gaming Tablet",dpi:416,pop:true,nw:false,s:{g:147,r:139,x2:123,x4:111,sn:67,fl:112}},
+{id:602,n:"Xiaomi Mix Ultra Plus 1455G",cat:"Premium",dpi:472,pop:false,nw:false,s:{g:188,r:181,x2:164,x4:157,sn:88,fl:125}},
+{id:603,n:"iQOO Neo Storm 111 X",cat:"Flagship Killer",dpi:462,pop:false,nw:false,s:{g:192,r:181,x2:167,x4:153,sn:94,fl:132}},
+{id:604,n:"Vivo V Star 115",cat:"Mid Range",dpi:412,pop:false,nw:false,s:{g:185,r:170,x2:150,x4:137,sn:69,fl:142}},
+{id:605,n:"Oukitel C Pro SE 2075G",cat:"Budget",dpi:364,pop:false,nw:false,s:{g:200,r:182,x2:168,x4:155,sn:99,fl:130}},
+{id:606,n:"iPhone 22 Pro Max",cat:"iOS Flagship",dpi:467,pop:false,nw:false,s:{g:182,r:184,x2:168,x4:146,sn:82,fl:115}},
+{id:607,n:"Vivo Pad Air 178 Pro",cat:"Android Tablet",dpi:390,pop:false,nw:false,s:{g:137,r:134,x2:120,x4:95,sn:68,fl:108}},
+{id:608,n:"iPad Pro M6",cat:"Tablet iOS",dpi:400,pop:false,nw:false,s:{g:138,r:130,x2:119,x4:104,sn:70,fl:108}},
+{id:609,n:"Nubia Red Devil SE 132",cat:"Gaming Flagship",dpi:519,pop:false,nw:false,s:{g:169,r:159,x2:138,x4:118,sn:86,fl:131}},
+{id:610,n:"ROG Pad Vanguard 209",cat:"Gaming Tablet",dpi:415,pop:false,nw:false,s:{g:153,r:151,x2:115,x4:102,sn:69,fl:107}},
+{id:611,n:"Honor Note Ultra 295 2027",cat:"Premium",dpi:466,pop:false,nw:false,s:{g:179,r:171,x2:167,x4:150,sn:83,fl:136}},
+{id:612,n:"OnePlus Ace Racing 243 Racing",cat:"Flagship Killer",dpi:446,pop:false,nw:false,s:{g:186,r:189,x2:161,x4:154,sn:93,fl:142}},
+{id:613,n:"Cat Phone Rugged SE 585G",cat:"Mid Range",dpi:389,pop:false,nw:false,s:{g:187,r:162,x2:154,x4:144,sn:73,fl:139}},
+{id:614,n:"Doogee X Mini 208 SE",cat:"Budget",dpi:370,pop:false,nw:false,s:{g:190,r:173,x2:170,x4:159,sn:101,fl:119}},
+{id:615,n:"iPhone 26 mini",cat:"iOS Flagship",dpi:472,pop:false,nw:false,s:{g:189,r:169,x2:159,x4:139,sn:93,fl:114}},
+{id:616,n:"Realme Pad Mini Pro 160",cat:"Android Tablet",dpi:385,pop:false,nw:false,s:{g:154,r:146,x2:126,x4:95,sn:74,fl:122}},
+{id:617,n:"Legion Tab Titan Max 793",cat:"Gaming Tablet",dpi:422,pop:true,nw:false,s:{g:159,r:136,x2:131,x4:108,sn:62,fl:108}},
+{id:618,n:"OPPO Reno Glow SE 1575G",cat:"Mid Range",dpi:389,pop:false,nw:true,s:{g:190,r:169,x2:155,x4:149,sn:76,fl:139}},
+{id:619,n:"Legion Tab Titan 823 2027",cat:"Gaming Tablet",dpi:417,pop:false,nw:true,s:{g:148,r:141,x2:129,x4:104,sn:73,fl:114}},
+{id:620,n:"iPhone 27 Plus",cat:"iOS Flagship",dpi:449,pop:false,nw:true,s:{g:191,r:168,x2:167,x4:139,sn:94,fl:119}},
+{id:621,n:"iQOO U Light Pro 694",cat:"Mid Range",dpi:413,pop:false,nw:true,s:{g:172,r:165,x2:146,x4:138,sn:81,fl:131}},
+{id:622,n:"iQOO Z Neo SE",cat:"Mid Range",dpi:389,pop:false,nw:true,s:{g:172,r:174,x2:148,x4:139,sn:79,fl:137}},
+{id:623,n:"Realme GT Race 444",cat:"Gaming Flagship",dpi:498,pop:false,nw:true,s:{g:157,r:159,x2:137,x4:124,sn:90,fl:129}},
+{id:624,n:"Legion Tab Titan Plus 668",cat:"Gaming Tablet",dpi:419,pop:false,nw:true,s:{g:158,r:141,x2:131,x4:105,sn:64,fl:121}},
+{id:625,n:"ROG Pad Vanguard 359",cat:"Gaming Tablet",dpi:411,pop:false,nw:true,s:{g:145,r:151,x2:133,x4:112,sn:64,fl:108}},
+{id:626,n:"Nokia G Series S",cat:"Budget",dpi:366,pop:false,nw:true,s:{g:193,r:184,x2:165,x4:157,sn:100,fl:119}},
+{id:627,n:"Huawei MatePad Pro X",cat:"Android Tablet",dpi:376,pop:false,nw:true,s:{g:153,r:139,x2:114,x4:98,sn:65,fl:106}},
+{id:628,n:"iPhone 28 e",cat:"iOS Flagship",dpi:454,pop:false,nw:true,s:{g:176,r:179,x2:170,x4:148,sn:96,fl:116}},
+{id:629,n:"Zenfone Compact T 171",cat:"Mid Range",dpi:396,pop:false,nw:true,s:{g:181,r:161,x2:156,x4:146,sn:83,fl:132}},
+{id:630,n:"Vivo Pad Air Plus 805G",cat:"Android Tablet",dpi:377,pop:false,nw:true,s:{g:139,r:129,x2:115,x4:106,sn:58,fl:121}},
+{id:631,n:"iQOO Z Fold 846 Speed",cat:"Flagship Killer",dpi:463,pop:false,nw:true,s:{g:197,r:185,x2:166,x4:151,sn:85,fl:128}},
+{id:632,n:"RedMagic Astra Pro 489",cat:"Gaming Tablet",dpi:421,pop:false,nw:true,s:{g:156,r:142,x2:119,x4:109,sn:63,fl:105}},
+{id:633,n:"Galaxy F0 Mini Easy 6485G",cat:"Budget",dpi:375,pop:false,nw:true,s:{g:185,r:185,x2:163,x4:154,sn:100,fl:129}},
+{id:634,n:"Legion Tab Power 234",cat:"Android Tablet",dpi:387,pop:false,nw:true,s:{g:150,r:134,x2:116,x4:107,sn:72,fl:115}},
+{id:635,n:"Tecno Spark Go Pro 8375G",cat:"Budget",dpi:385,pop:false,nw:true,s:{g:184,r:175,x2:159,x4:147,sn:97,fl:119}},
+{id:636,n:"Vivo V Star 731 Air",cat:"Mid Range",dpi:404,pop:false,nw:true,s:{g:181,r:164,x2:145,x4:148,sn:84,fl:127}},
+{id:637,n:"Oukitel C Pro 2027 4",cat:"Budget",dpi:383,pop:false,nw:true,s:{g:182,r:189,x2:169,x4:152,sn:101,fl:127}},
+{id:638,n:"OnePlus Nord Pro 293",cat:"Flagship Killer",dpi:449,pop:false,nw:true,s:{g:180,r:182,x2:171,x4:148,sn:89,fl:134}},
+{id:639,n:"Vivo X Note Classic 5795G",cat:"Premium",dpi:488,pop:false,nw:true,s:{g:181,r:177,x2:161,x4:160,sn:81,fl:138}},
+{id:640,n:"OPPO Pad Air 819 Mini",cat:"Android Tablet",dpi:373,pop:false,nw:true,s:{g:154,r:131,x2:115,x4:108,sn:74,fl:121}},
+{id:641,n:"Redmi Standard Max",cat:"Budget",dpi:381,pop:true,nw:false,s:{g:183,r:186,x2:170,x4:147,sn:93,fl:131}},
+{id:642,n:"Huawei Mate XT 342",cat:"Premium",dpi:490,pop:false,nw:true,s:{g:190,r:178,x2:168,x4:158,sn:89,fl:133}},
+{id:643,n:"Vivo X Note Ultra 7465G",cat:"Premium",dpi:485,pop:false,nw:true,s:{g:187,r:182,x2:158,x4:143,sn:96,fl:124}},
+{id:644,n:"Ulefone Armor 499 Pro",cat:"Mid Range",dpi:401,pop:false,nw:true,s:{g:175,r:169,x2:159,x4:139,sn:79,fl:129}},
+{id:645,n:"iPhone 28",cat:"iOS Flagship",dpi:461,pop:false,nw:true,s:{g:173,r:168,x2:170,x4:152,sn:88,fl:119}},
+{id:646,n:"Xiaomi Civi Mix S 619",cat:"Mid Range",dpi:413,pop:false,nw:true,s:{g:180,r:160,x2:150,x4:135,sn:69,fl:133}},
+{id:647,n:"Black Shark Falcon 888",cat:"Gaming Flagship",dpi:516,pop:false,nw:true,s:{g:170,r:163,x2:142,x4:124,sn:84,fl:127}},
+{id:648,n:"iPhone 34",cat:"iOS Flagship",dpi:458,pop:false,nw:true,s:{g:185,r:173,x2:155,x4:146,sn:82,fl:121}},
+{id:649,n:"iPad mini M5 S",cat:"Tablet iOS",dpi:397,pop:false,nw:true,s:{g:136,r:144,x2:118,x4:102,sn:73,fl:103}},
+{id:650,n:"Vivo iQOO Gaming 214 Elite",cat:"Gaming Flagship",dpi:499,pop:false,nw:true,s:{g:169,r:146,x2:126,x4:122,sn:83,fl:127}},
+{id:651,n:"Black Shark Falcon 396 Plus",cat:"Gaming Flagship",dpi:499,pop:false,nw:true,s:{g:174,r:149,x2:129,x4:120,sn:81,fl:123}},
+{id:652,n:"Lenovo Legion Tab Hero 2027",cat:"Gaming Tablet",dpi:416,pop:false,nw:true,s:{g:149,r:147,x2:125,x4:96,sn:78,fl:114}},
+{id:653,n:"Poco X Turbo Sport",cat:"Flagship Killer",dpi:451,pop:false,nw:true,s:{g:179,r:178,x2:164,x4:147,sn:81,fl:125}},
+{id:654,n:"Tecno Pova Striker 607 2027",cat:"Gaming Flagship",dpi:517,pop:false,nw:true,s:{g:158,r:160,x2:138,x4:123,sn:86,fl:127}},
+{id:655,n:"Xiaomi Game Tab 394",cat:"Gaming Tablet",dpi:411,pop:false,nw:true,s:{g:150,r:137,x2:119,x4:104,sn:64,fl:106}},
+{id:656,n:"iPhone 20 e",cat:"iOS Flagship",dpi:471,pop:false,nw:true,s:{g:182,r:185,x2:159,x4:145,sn:92,fl:125}},
+{id:657,n:"Razer Edge 2 Ultra",cat:"Gaming Tablet",dpi:425,pop:false,nw:true,s:{g:141,r:134,x2:131,x4:111,sn:74,fl:119}},
+{id:658,n:"RedMagic Phantom 582",cat:"Gaming Flagship",dpi:523,pop:false,nw:true,s:{g:169,r:161,x2:140,x4:109,sn:88,fl:130}},
+{id:659,n:"Tecno Pova Striker 379",cat:"Gaming Flagship",dpi:501,pop:false,nw:true,s:{g:165,r:153,x2:137,x4:117,sn:73,fl:129}},
+{id:660,n:"Pixel Pro Fold Note 4045G",cat:"Premium",dpi:487,pop:false,nw:true,s:{g:178,r:182,x2:159,x4:153,sn:82,fl:131}},
+{id:661,n:"Razer Edge Phone Edition",cat:"Gaming Flagship",dpi:523,pop:false,nw:true,s:{g:165,r:146,x2:143,x4:107,sn:76,fl:131}},
+{id:662,n:"ROG Phone Storm Plus 6505G",cat:"Gaming Flagship",dpi:521,pop:false,nw:true,s:{g:160,r:162,x2:141,x4:110,sn:73,fl:132}},
+{id:663,n:"Honor Pad Vision Note",cat:"Android Tablet",dpi:392,pop:false,nw:true,s:{g:149,r:144,x2:122,x4:94,sn:75,fl:105}},
+{id:664,n:"OPPO Pad Air Plus 112",cat:"Android Tablet",dpi:372,pop:false,nw:true,s:{g:140,r:144,x2:130,x4:112,sn:58,fl:116}},
+{id:665,n:"ROG Pad Vanguard 707 X",cat:"Gaming Tablet",dpi:414,pop:true,nw:false,s:{g:147,r:150,x2:122,x4:109,sn:79,fl:117}},
+{id:666,n:"iPad Pro M4 6",cat:"Tablet iOS",dpi:392,pop:false,nw:true,s:{g:151,r:127,x2:127,x4:97,sn:62,fl:112}},
+{id:667,n:"Vivo S Style T",cat:"Mid Range",dpi:411,pop:false,nw:true,s:{g:188,r:173,x2:142,x4:136,sn:84,fl:135}},
+{id:668,n:"iQOO Neo Storm 727 GT",cat:"Flagship Killer",dpi:450,pop:false,nw:true,s:{g:181,r:186,x2:167,x4:161,sn:85,fl:128}},
+{id:669,n:"Symphony Z Pro 646 Pro",cat:"Budget",dpi:385,pop:false,nw:true,s:{g:194,r:183,x2:158,x4:154,sn:88,fl:121}},
+{id:670,n:"iPad M5 S",cat:"Tablet iOS",dpi:388,pop:false,nw:false,s:{g:134,r:127,x2:130,x4:106,sn:72,fl:119}},
+{id:671,n:"Lava Storm X 520",cat:"Budget",dpi:369,pop:false,nw:false,s:{g:183,r:186,x2:162,x4:157,sn:90,fl:133}},
+{id:672,n:"Legion Tab Titan Pro 785",cat:"Gaming Tablet",dpi:402,pop:false,nw:false,s:{g:151,r:137,x2:125,x4:112,sn:62,fl:106}},
+{id:673,n:"Zenfone Compact SE 667",cat:"Mid Range",dpi:413,pop:false,nw:false,s:{g:175,r:156,x2:149,x4:147,sn:71,fl:139}},
+{id:674,n:"Lenovo Yoga Tab 189",cat:"Android Tablet",dpi:393,pop:false,nw:false,s:{g:143,r:146,x2:119,x4:95,sn:59,fl:114}},
+{id:675,n:"Moto G Stylus Plus",cat:"Mid Range",dpi:391,pop:false,nw:false,s:{g:189,r:164,x2:149,x4:149,sn:70,fl:137}},
+{id:676,n:"Black Shark SlatePad Mini",cat:"Gaming Tablet",dpi:428,pop:false,nw:false,s:{g:145,r:148,x2:125,x4:100,sn:80,fl:107}},
+{id:677,n:"Legion Tab Power Ultra",cat:"Android Tablet",dpi:369,pop:false,nw:false,s:{g:146,r:133,x2:119,x4:106,sn:68,fl:122}},
+{id:678,n:"Realme Note Air 349",cat:"Mid Range",dpi:391,pop:false,nw:false,s:{g:188,r:172,x2:144,x4:146,sn:70,fl:142}},
+{id:679,n:"Blackview A Note 147 Max",cat:"Budget",dpi:363,pop:false,nw:false,s:{g:200,r:171,x2:173,x4:143,sn:87,fl:123}},
+{id:680,n:"Wiko Power Lite Easy",cat:"Budget",dpi:378,pop:false,nw:false,s:{g:190,r:171,x2:169,x4:147,sn:89,fl:136}},
+{id:681,n:"iPhone 31 Ultra",cat:"iOS Flagship",dpi:453,pop:false,nw:false,s:{g:178,r:185,x2:153,x4:141,sn:94,fl:123}},
+{id:682,n:"iPhone 26 Ultra",cat:"iOS Flagship",dpi:462,pop:false,nw:false,s:{g:183,r:184,x2:155,x4:146,sn:80,fl:123}},
+{id:683,n:"Vivo V Star Joy 6305G",cat:"Mid Range",dpi:402,pop:false,nw:false,s:{g:186,r:170,x2:159,x4:145,sn:68,fl:140}},
+{id:684,n:"TCL Tab Max 176",cat:"Android Tablet",dpi:379,pop:false,nw:false,s:{g:146,r:145,x2:119,x4:104,sn:72,fl:107}},
+{id:685,n:"Ulefone Armor Air 5365G",cat:"Mid Range",dpi:409,pop:false,nw:false,s:{g:173,r:167,x2:156,x4:137,sn:80,fl:130}},
+{id:686,n:"Razer Edge 2 Pro 452",cat:"Gaming Tablet",dpi:406,pop:false,nw:false,s:{g:143,r:145,x2:130,x4:108,sn:72,fl:116}},
+{id:687,n:"Blackview Tank S 4925G",cat:"Mid Range",dpi:398,pop:false,nw:false,s:{g:185,r:161,x2:160,x4:139,sn:73,fl:142}},
+{id:688,n:"Realme Neo Pro 587",cat:"Flagship Killer",dpi:450,pop:false,nw:false,s:{g:188,r:182,x2:168,x4:145,sn:83,fl:128}},
+{id:689,n:"iPad Air M4 9",cat:"Tablet iOS",dpi:405,pop:true,nw:false,s:{g:141,r:137,x2:122,x4:108,sn:72,fl:113}},
+{id:690,n:"Redmi Standard Pro 5805G",cat:"Budget",dpi:375,pop:false,nw:false,s:{g:182,r:182,x2:159,x4:160,sn:90,fl:133}},
+{id:691,n:"Sharp Aquos Sense 525",cat:"Mid Range",dpi:404,pop:false,nw:false,s:{g:189,r:156,x2:156,x4:147,sn:81,fl:143}},
+{id:692,n:"Lenovo Legion Tab Hero Pro 538",cat:"Gaming Tablet",dpi:414,pop:false,nw:false,s:{g:158,r:139,x2:133,x4:104,sn:72,fl:107}},
+{id:693,n:"iPad mini M4 9",cat:"Tablet iOS",dpi:386,pop:false,nw:false,s:{g:145,r:145,x2:123,x4:108,sn:64,fl:117}},
+{id:694,n:"Galaxy S Edge 491",cat:"Premium",dpi:467,pop:false,nw:false,s:{g:179,r:186,x2:163,x4:158,sn:81,fl:124}},
+{id:695,n:"iPad Air 2027 S",cat:"Tablet iOS",dpi:386,pop:false,nw:false,s:{g:147,r:131,x2:114,x4:104,sn:64,fl:110}},
+{id:696,n:"iPhone 31 mini",cat:"iOS Flagship",dpi:472,pop:false,nw:false,s:{g:176,r:178,x2:160,x4:140,sn:81,fl:129}},
+{id:697,n:"Lenovo Legion Tab Hero Pro 171",cat:"Gaming Tablet",dpi:402,pop:false,nw:false,s:{g:148,r:133,x2:124,x4:102,sn:69,fl:119}},
+{id:698,n:"OPPO Pad Air 2027",cat:"Android Tablet",dpi:377,pop:false,nw:false,s:{g:149,r:130,x2:124,x4:102,sn:71,fl:111}},
+{id:699,n:"Galaxy Z UltraFold Classic 549",cat:"Premium",dpi:488,pop:false,nw:false,s:{g:186,r:174,x2:158,x4:146,sn:88,fl:133}},
+{id:700,n:"Lenovo Legion Tab Hero 435 Pro",cat:"Gaming Tablet",dpi:407,pop:false,nw:false,s:{g:156,r:139,x2:130,x4:98,sn:71,fl:118}},
+{id:701,n:"Sharp Aquos Sense Star 310",cat:"Mid Range",dpi:398,pop:false,nw:false,s:{g:179,r:170,x2:156,x4:146,sn:74,fl:130}},
+{id:702,n:"Poco X Turbo 580",cat:"Flagship Killer",dpi:445,pop:false,nw:false,s:{g:180,r:177,x2:163,x4:144,sn:97,fl:128}},
+{id:703,n:"Pixel Pro Fold 603",cat:"Premium",dpi:487,pop:false,nw:false,s:{g:187,r:172,x2:158,x4:147,sn:91,fl:127}},
+{id:704,n:"Nothing Phone Sound 861 Pro+",cat:"Flagship Killer",dpi:468,pop:false,nw:false,s:{g:187,r:175,x2:174,x4:153,sn:89,fl:138}},
+{id:705,n:"Itel A9 Lite Easy 796",cat:"Budget",dpi:377,pop:false,nw:false,s:{g:185,r:185,x2:173,x4:149,sn:85,fl:119}},
+{id:706,n:"Sony Xperia Pro-I 2027",cat:"Premium",dpi:470,pop:false,nw:false,s:{g:191,r:181,x2:158,x4:149,sn:80,fl:122}},
+{id:707,n:"Galaxy F Fast Edge 8005G",cat:"Mid Range",dpi:407,pop:false,nw:false,s:{g:185,r:163,x2:147,x4:137,sn:86,fl:142}},
+{id:708,n:"Nokia Tab Note 150",cat:"Android Tablet",dpi:385,pop:false,nw:false,s:{g:143,r:139,x2:125,x4:111,sn:58,fl:123}},
+{id:709,n:"ROG Pad Vanguard Max 6785G",cat:"Gaming Tablet",dpi:427,pop:false,nw:false,s:{g:143,r:137,x2:123,x4:105,sn:68,fl:104}},
+{id:710,n:"iPhone 27 Air",cat:"iOS Flagship",dpi:457,pop:false,nw:false,s:{g:183,r:174,x2:159,x4:144,sn:92,fl:120}},
+{id:711,n:"Xiaomi Game Tab 57",cat:"Gaming Tablet",dpi:423,pop:false,nw:false,s:{g:155,r:150,x2:117,x4:111,sn:69,fl:120}},
+{id:712,n:"Itel P7 Plus 815 Max",cat:"Budget",dpi:369,pop:false,nw:false,s:{g:197,r:174,x2:165,x4:154,sn:99,fl:127}},
+{id:713,n:"TCL Tab Max 434 Lite",cat:"Android Tablet",dpi:370,pop:true,nw:false,s:{g:150,r:137,x2:128,x4:106,sn:68,fl:105}},
+{id:714,n:"iPad M6 S",cat:"Tablet iOS",dpi:409,pop:false,nw:false,s:{g:144,r:136,x2:117,x4:93,sn:65,fl:107}},
+{id:715,n:"Honor Magic Vault S",cat:"Premium",dpi:476,pop:false,nw:false,s:{g:176,r:175,x2:167,x4:146,sn:92,fl:126}},
+{id:716,n:"Vivo X Fold 798 Plus",cat:"Premium",dpi:466,pop:false,nw:false,s:{g:185,r:183,x2:173,x4:152,sn:91,fl:122}},
+{id:717,n:"iPhone 34 e",cat:"iOS Flagship",dpi:459,pop:false,nw:false,s:{g:183,r:174,x2:154,x4:156,sn:85,fl:128}},
+{id:718,n:"Honor Pad Vision 731",cat:"Android Tablet",dpi:388,pop:false,nw:false,s:{g:137,r:132,x2:125,x4:97,sn:70,fl:108}},
+{id:719,n:"Asus Zenfone Prime 2027 6905G",cat:"Premium",dpi:472,pop:false,nw:false,s:{g:178,r:172,x2:169,x4:150,sn:87,fl:135}},
+{id:720,n:"Vivo X Fold Max",cat:"Premium",dpi:472,pop:false,nw:false,s:{g:186,r:179,x2:162,x4:144,sn:95,fl:127}},
+{id:721,n:"Realme GT Master Plus",cat:"Flagship Killer",dpi:466,pop:false,nw:false,s:{g:192,r:172,x2:161,x4:156,sn:85,fl:140}},
+{id:722,n:"Vivo V Star Neo",cat:"Mid Range",dpi:411,pop:false,nw:false,s:{g:179,r:172,x2:150,x4:132,sn:68,fl:137}},
+{id:723,n:"Lenovo Yoga Tab X 8025G",cat:"Android Tablet",dpi:375,pop:false,nw:false,s:{g:154,r:143,x2:115,x4:101,sn:60,fl:116}},
+{id:724,n:"RedMagic Phantom Racing 485G",cat:"Gaming Flagship",dpi:499,pop:false,nw:false,s:{g:170,r:154,x2:136,x4:113,sn:80,fl:118}},
+{id:725,n:"iPad mini 3 S",cat:"Tablet iOS",dpi:393,pop:false,nw:false,s:{g:148,r:135,x2:128,x4:92,sn:67,fl:102}},
+{id:726,n:"Vivo iQOO Gaming Edition 15",cat:"Gaming Flagship",dpi:512,pop:false,nw:false,s:{g:169,r:163,x2:132,x4:122,sn:83,fl:120}},
+{id:727,n:"OPPO Pad Air 63",cat:"Android Tablet",dpi:386,pop:false,nw:false,s:{g:140,r:140,x2:128,x4:94,sn:71,fl:116}},
+{id:728,n:"Redmi K Champion Sport 369",cat:"Flagship Killer",dpi:467,pop:false,nw:false,s:{g:181,r:184,x2:173,x4:161,sn:96,fl:126}},
+{id:729,n:"iPhone 31 e",cat:"iOS Flagship",dpi:459,pop:false,nw:false,s:{g:179,r:182,x2:166,x4:146,sn:97,fl:132}},
+{id:730,n:"iPhone 34 Pro Max",cat:"iOS Flagship",dpi:454,pop:false,nw:false,s:{g:173,r:168,x2:157,x4:144,sn:97,fl:115}},
+{id:731,n:"Realme GT Master Turbo",cat:"Flagship Killer",dpi:462,pop:false,nw:false,s:{g:182,r:185,x2:168,x4:145,sn:98,fl:129}},
+{id:732,n:"Black Shark SlatePad 626 Plus",cat:"Gaming Tablet",dpi:408,pop:false,nw:false,s:{g:142,r:135,x2:122,x4:108,sn:77,fl:122}},
+{id:733,n:"iPad Air 13 Plus",cat:"Tablet iOS",dpi:410,pop:false,nw:false,s:{g:139,r:142,x2:114,x4:109,sn:66,fl:106}},
+{id:734,n:"Vivo iQOO V 761",cat:"Flagship Killer",dpi:451,pop:false,nw:false,s:{g:193,r:190,x2:175,x4:146,sn:90,fl:138}},
+{id:735,n:"Legion Tab Power Ultra 7625G",cat:"Android Tablet",dpi:369,pop:false,nw:false,s:{g:149,r:131,x2:114,x4:112,sn:62,fl:121}},
+{id:736,n:"Honor Pad Vision Lite 846",cat:"Android Tablet",dpi:377,pop:false,nw:false,s:{g:142,r:132,x2:120,x4:97,sn:62,fl:107}},
+{id:737,n:"Vivo X Note 2027 266",cat:"Premium",dpi:484,pop:false,nw:false,s:{g:175,r:174,x2:157,x4:144,sn:90,fl:131}},
+{id:738,n:"iPad Air 13 9",cat:"Tablet iOS",dpi:399,pop:false,nw:false,s:{g:147,r:128,x2:127,x4:95,sn:65,fl:103}},
+{id:739,n:"RedMagic Astra Pro 2027",cat:"Gaming Tablet",dpi:422,pop:false,nw:false,s:{g:153,r:138,x2:126,x4:98,sn:66,fl:117}},
+{id:740,n:"Redmi Note Turbo Star",cat:"Mid Range",dpi:396,pop:false,nw:false,s:{g:182,r:161,x2:154,x4:142,sn:82,fl:144}},
+{id:741,n:"Vivo iQOO V Speed",cat:"Flagship Killer",dpi:450,pop:false,nw:false,s:{g:185,r:179,x2:160,x4:145,sn:94,fl:136}},
+{id:742,n:"Honor Choice 696 Air",cat:"Mid Range",dpi:402,pop:false,nw:false,s:{g:180,r:163,x2:157,x4:134,sn:74,fl:143}},
+{id:743,n:"iPhone 30 Pro Max",cat:"iOS Flagship",dpi:467,pop:false,nw:false,s:{g:191,r:175,x2:168,x4:147,sn:92,fl:119}},
+{id:744,n:"Black Shark SlatePad 15 X",cat:"Gaming Tablet",dpi:417,pop:false,nw:false,s:{g:149,r:148,x2:123,x4:111,sn:66,fl:106}},
+{id:745,n:"iPhone 35 Ultra",cat:"iOS Flagship",dpi:451,pop:false,nw:false,s:{g:177,r:170,x2:155,x4:143,sn:84,fl:132}},
+{id:746,n:"Huawei Nova Prime 819",cat:"Premium",dpi:473,pop:false,nw:false,s:{g:189,r:174,x2:170,x4:151,sn:98,fl:137}},
+{id:747,n:"Moto G Stylus Joy",cat:"Mid Range",dpi:408,pop:false,nw:false,s:{g:190,r:169,x2:154,x4:149,sn:83,fl:128}},
+{id:748,n:"Asus Zenfone Prime Pro",cat:"Premium",dpi:465,pop:false,nw:false,s:{g:181,r:187,x2:159,x4:156,sn:83,fl:135}},
+{id:749,n:"Black Shark SlatePad Mini 2385G",cat:"Gaming Tablet",dpi:420,pop:false,nw:false,s:{g:155,r:137,x2:126,x4:112,sn:64,fl:108}},
+{id:750,n:"Realme GT Master Pro",cat:"Flagship Killer",dpi:469,pop:false,nw:false,s:{g:186,r:187,x2:165,x4:145,sn:90,fl:138}},
+{id:751,n:"Huawei MatePad Pro 52",cat:"Android Tablet",dpi:376,pop:false,nw:false,s:{g:137,r:131,x2:114,x4:99,sn:66,fl:120}},
+{id:752,n:"iPad mini 11 S",cat:"Tablet iOS",dpi:395,pop:false,nw:false,s:{g:134,r:141,x2:113,x4:104,sn:61,fl:109}},
+{id:753,n:"Realme GT Race SE 6005G",cat:"Gaming Flagship",dpi:507,pop:false,nw:false,s:{g:162,r:150,x2:127,x4:122,sn:75,fl:118}},
+{id:754,n:"Poco X Turbo 603",cat:"Flagship Killer",dpi:448,pop:false,nw:false,s:{g:187,r:186,x2:169,x4:144,sn:96,fl:136}},
+{id:755,n:"Galaxy Z UltraFold Pro 241",cat:"Premium",dpi:471,pop:false,nw:false,s:{g:181,r:185,x2:164,x4:143,sn:96,fl:134}},
+{id:756,n:"Infinix GT Force 472",cat:"Gaming Flagship",dpi:499,pop:false,nw:false,s:{g:173,r:150,x2:144,x4:109,sn:90,fl:132}},
+{id:757,n:"iQOO Z Gaming Racing 208",cat:"Gaming Flagship",dpi:516,pop:false,nw:false,s:{g:173,r:147,x2:141,x4:106,sn:82,fl:126}},
+{id:758,n:"iPad M6 Plus",cat:"Tablet iOS",dpi:390,pop:false,nw:false,s:{g:144,r:135,x2:120,x4:110,sn:62,fl:110}},
+{id:759,n:"Realme GT Race Edition 675G",cat:"Gaming Flagship",dpi:509,pop:false,nw:false,s:{g:165,r:164,x2:142,x4:109,sn:73,fl:133}},
+{id:760,n:"Realme GT Master 789 SE",cat:"Flagship Killer",dpi:458,pop:false,nw:false,s:{g:194,r:185,x2:163,x4:161,sn:85,fl:140}},
+{id:761,n:"ROG Pad Vanguard Mini 1055G",cat:"Gaming Tablet",dpi:421,pop:false,nw:false,s:{g:149,r:148,x2:121,x4:103,sn:64,fl:107}},
+{id:762,n:"iPad Air 3 6",cat:"Tablet iOS",dpi:388,pop:false,nw:false,s:{g:134,r:143,x2:127,x4:102,sn:73,fl:111}},
+{id:763,n:"iPad Air 11 7",cat:"Tablet iOS",dpi:386,pop:false,nw:false,s:{g:139,r:132,x2:124,x4:103,sn:58,fl:113}},
+{id:764,n:"Galaxy S Edge S",cat:"Premium",dpi:467,pop:false,nw:false,s:{g:188,r:183,x2:160,x4:158,sn:93,fl:126}},
+{id:765,n:"Honor X Play T 6295G",cat:"Mid Range",dpi:391,pop:false,nw:false,s:{g:187,r:161,x2:152,x4:136,sn:76,fl:126}},
+{id:766,n:"Nothing Phone Sound S 5165G",cat:"Flagship Killer",dpi:468,pop:false,nw:false,s:{g:190,r:188,x2:157,x4:151,sn:92,fl:142}},
+{id:767,n:"Infinix GT Force 114 Max",cat:"Gaming Flagship",dpi:503,pop:false,nw:false,s:{g:167,r:159,x2:127,x4:106,sn:80,fl:130}},
+{id:768,n:"Tecno Camon Lite Max 6865G",cat:"Budget",dpi:359,pop:false,nw:false,s:{g:187,r:173,x2:161,x4:161,sn:103,fl:128}},
+{id:769,n:"iQOO Z Gaming X 691",cat:"Gaming Flagship",dpi:517,pop:false,nw:false,s:{g:156,r:148,x2:136,x4:108,sn:81,fl:126}},
+{id:770,n:"ROG Pad Vanguard Mini",cat:"Gaming Tablet",dpi:405,pop:false,nw:false,s:{g:159,r:147,x2:115,x4:107,sn:74,fl:117}},
+{id:771,n:"Lenovo Legion Tab Hero Ultra 6825G",cat:"Gaming Tablet",dpi:423,pop:false,nw:false,s:{g:148,r:146,x2:120,x4:99,sn:67,fl:110}},
+{id:772,n:"iQOO Z Fold 41 Pro",cat:"Flagship Killer",dpi:455,pop:false,nw:false,s:{g:183,r:172,x2:171,x4:158,sn:90,fl:142}},
+{id:773,n:"ROG Phone Storm 480",cat:"Gaming Flagship",dpi:514,pop:false,nw:false,s:{g:166,r:152,x2:130,x4:117,sn:77,fl:126}},
+{id:774,n:"Vsmart Joy Go 176",cat:"Budget",dpi:380,pop:false,nw:false,s:{g:200,r:183,x2:169,x4:156,sn:89,fl:134}},
+{id:775,n:"iQOO Neo Storm T",cat:"Flagship Killer",dpi:460,pop:false,nw:false,s:{g:182,r:175,x2:160,x4:149,sn:86,fl:125}},
+{id:776,n:"Tecno Pova Striker X 6765G",cat:"Gaming Flagship",dpi:503,pop:false,nw:false,s:{g:162,r:153,x2:139,x4:124,sn:86,fl:117}},
+{id:777,n:"Honor Pad Vision 862",cat:"Android Tablet",dpi:382,pop:false,nw:false,s:{g:153,r:129,x2:121,x4:94,sn:69,fl:106}},
+{id:778,n:"Itel A9 Lite Easy 1385G",cat:"Budget",dpi:375,pop:false,nw:false,s:{g:196,r:174,x2:159,x4:145,sn:99,fl:122}},
+{id:779,n:"Huawei MatePad Pro Plus 8775G",cat:"Android Tablet",dpi:384,pop:false,nw:false,s:{g:139,r:134,x2:127,x4:107,sn:63,fl:112}},
+{id:780,n:"Coolpad Cool 288",cat:"Mid Range",dpi:402,pop:false,nw:false,s:{g:179,r:169,x2:145,x4:144,sn:80,fl:144}},
+{id:781,n:"Zenfone Compact 669 Lite",cat:"Mid Range",dpi:413,pop:false,nw:false,s:{g:183,r:157,x2:144,x4:148,sn:86,fl:135}},
+{id:782,n:"iQOO Neo Storm 30 Speed",cat:"Flagship Killer",dpi:452,pop:false,nw:false,s:{g:182,r:172,x2:173,x4:144,sn:81,fl:128}},
+{id:783,n:"Nubia Red Devil 766",cat:"Gaming Flagship",dpi:507,pop:false,nw:false,s:{g:173,r:146,x2:140,x4:114,sn:85,fl:119}},
+{id:784,n:"Black Shark SlatePad 301 Max",cat:"Gaming Tablet",dpi:409,pop:false,nw:false,s:{g:152,r:136,x2:123,x4:96,sn:62,fl:114}},
+{id:785,n:"Cat Phone Rugged 5G 2295G",cat:"Mid Range",dpi:400,pop:false,nw:false,s:{g:181,r:166,x2:154,x4:133,sn:86,fl:141}},
+{id:786,n:"Pixel Pro Fold Ultra 6655G",cat:"Premium",dpi:475,pop:false,nw:false,s:{g:179,r:187,x2:160,x4:150,sn:83,fl:122}},
+{id:787,n:"CMF Phone Racing 517",cat:"Flagship Killer",dpi:452,pop:false,nw:false,s:{g:197,r:186,x2:159,x4:155,sn:84,fl:128}},
+{id:788,n:"Vivo iQOO Gaming 104 SE",cat:"Gaming Flagship",dpi:499,pop:false,nw:false,s:{g:166,r:152,x2:132,x4:117,sn:79,fl:118}},
+{id:789,n:"ROG Pad Vanguard 562",cat:"Gaming Tablet",dpi:412,pop:false,nw:false,s:{g:143,r:149,x2:122,x4:97,sn:78,fl:121}},
+{id:790,n:"iPad Air 2027 Plus",cat:"Tablet iOS",dpi:391,pop:false,nw:false,s:{g:137,r:142,x2:126,x4:92,sn:59,fl:119}},
+{id:791,n:"TCL Ion 46",cat:"Mid Range",dpi:408,pop:false,nw:false,s:{g:186,r:160,x2:157,x4:143,sn:83,fl:127}},
+{id:792,n:"Vivo iQOO V 807 X",cat:"Flagship Killer",dpi:454,pop:false,nw:false,s:{g:184,r:175,x2:168,x4:153,sn:93,fl:134}},
+{id:793,n:"RedMagic Astra Pro 2027 408",cat:"Gaming Tablet",dpi:405,pop:false,nw:false,s:{g:154,r:149,x2:130,x4:106,sn:72,fl:112}},
+{id:794,n:"RedMagic Astra Pro Mini 765G",cat:"Gaming Tablet",dpi:410,pop:false,nw:false,s:{g:141,r:146,x2:121,x4:101,sn:64,fl:105}},
+{id:795,n:"Lenovo Legion Tab Hero 128 Mini",cat:"Gaming Tablet",dpi:421,pop:false,nw:false,s:{g:145,r:144,x2:130,x4:111,sn:76,fl:110}},
+{id:796,n:"OPPO A4 Basic Lite 1795G",cat:"Budget",dpi:370,pop:false,nw:false,s:{g:186,r:185,x2:165,x4:154,sn:86,fl:118}},
+{id:797,n:"Lenovo Legion Tab Hero 2027 5905G",cat:"Gaming Tablet",dpi:418,pop:false,nw:false,s:{g:144,r:138,x2:124,x4:97,sn:72,fl:120}},
+{id:798,n:"iPhone 19 Air",cat:"iOS Flagship",dpi:470,pop:false,nw:false,s:{g:187,r:185,x2:153,x4:148,sn:98,fl:120}},
+{id:799,n:"Coolpad Cool T 4365G",cat:"Mid Range",dpi:411,pop:false,nw:false,s:{g:177,r:158,x2:142,x4:133,sn:77,fl:138}},
+{id:800,n:"Meizu PANDAER Ultra 3745G",cat:"Gaming Flagship",dpi:510,pop:false,nw:false,s:{g:166,r:160,x2:144,x4:111,sn:76,fl:120}},
+];
+
+let curP='home',Q='',CAT='All',SORT='def',fbCat='kritik';
+let BM=JSON.parse(localStorage.getItem('s_bm')||'[]');
+let TH=localStorage.getItem('s_th')||'dark';
+
+const xe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ago=t=>{const d=~~((Date.now()-t)/1e3);return d<60?'baru saja':d<3600?~~(d/60)+' mnt lalu':d<86400?~~(d/3600)+' jam lalu':~~(d/86400)+' hari lalu';};
+const ini=n=>{const p=(n||'?').trim().split(/\s+/);return(p[0][0]+(p[1]?p[1][0]:'')).toUpperCase();};
+const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+const catCls={'Gaming Flagship':'cg','Gaming Tablet':'cg','Premium':'cp','Mid Range':'cm','Budget':'cb','Flagship Killer':'cf','iOS Flagship':'ci','Android Tablet':'ct','Tablet iOS':'ct'};
+const BARS=[
+{k:'g',l:'General',c:'fg',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>'},
+{k:'r',l:'Red Dot',c:'fr',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>'},
+{k:'x2',l:'Scope 2x',c:'f2',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'},
+{k:'x4',l:'Scope 4x',c:'f4',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg>'},
+{k:'sn',l:'Sniper',c:'fs',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>'},
+{k:'fl',l:'Free Look',c:'ff',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="5,9 2,12 5,15"/><polyline points="9,5 12,2 15,5"/><polyline points="15,19 12,22 9,19"/><polyline points="19,9 22,12 19,15"/></svg>'},
+];
+const CIC={'Gaming Flagship':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4m-2-2v4"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="12" r="1" fill="currentColor" stroke="none"/></svg>','Gaming Tablet':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M8 12h2m-1-1v2"/></svg>','Premium':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"/></svg>','Mid Range':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>','Budget':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>','Flagship Killer':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>','iOS Flagship':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2c0 0-3 1-3 4s3 3 3 3 3-1 3-3-3-4-3-4z"/><ellipse cx="12" cy="16" rx="7" ry="6"/></svg>','Android Tablet':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>','Tablet iOS':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>'};
+
+function setTh(t){TH=t;document.documentElement.setAttribute('data-t',t);document.getElementById('mc').content=t==='dark'?'#070711':'#EEEFF8';localStorage.setItem('s_th',t);}
+document.getElementById('tBtn').onclick=()=>setTh(TH==='dark'?'light':'dark');
+setTh(TH);
+
+/* COLOR THEME PICKER */
+const COLORS=[
+  {n:'or',hex:'#FF4D1A',h2:'#FF7744'},
+  {n:'rd',hex:'#FF3050',h2:'#FF6680'},
+  {n:'pk',hex:'#FF4FA8',h2:'#FF85C8'},
+  {n:'ma',hex:'#E040FB',h2:'#F080FF'},
+  {n:'pu',hex:'#A855FF',h2:'#C888FF'},
+  {n:'in',hex:'#6C63FF',h2:'#9890FF'},
+  {n:'bl',hex:'#3E8EFF',h2:'#70B0FF'},
+  {n:'sk',hex:'#22B8F0',h2:'#5ED0FF'},
+  {n:'cy',hex:'#22C8DC',h2:'#5EE0F0'},
+  {n:'tl',hex:'#14C9A0',h2:'#50E8C4'},
+  {n:'gr',hex:'#1ED990',h2:'#5EF0B4'},
+  {n:'li',hex:'#8BD936',h2:'#B0F060'},
+  {n:'yl',hex:'#FFB020',h2:'#FFD060'},
+  {n:'am',hex:'#FF8C20',h2:'#FFB060'},
+  {n:'br',hex:'#B8773C',h2:'#D49860'},
+  {n:'sl',hex:'#64748B',h2:'#94A3B8'},
+];
+let ACC=localStorage.getItem('s_acc')||'or';
+function hexToRgb(h){const v=parseInt(h.slice(1),16);return[(v>>16)&255,(v>>8)&255,v&255].join(',');}
+function setAcc(name){
+  ACC=name;localStorage.setItem('s_acc',name);
+  const c=COLORS.find(x=>x.n===name)||COLORS[0];
+  const r=document.documentElement.style;
+  r.setProperty('--ac',c.hex);r.setProperty('--ac2',c.h2);
+  const rgb=hexToRgb(c.hex);
+  r.setProperty('--acg',`rgba(${rgb},.2)`);r.setProperty('--acg2',`rgba(${rgb},.09)`);r.setProperty('--acg3',`rgba(${rgb},.04)`);
+  document.querySelectorAll('.col-sw').forEach(s=>s.classList.toggle('sel',s.dataset.n===name));
+}
+function buildColPicker(){
+  const g=document.getElementById('colGrid');
+  g.innerHTML=COLORS.map(c=>`<button class="col-sw${ACC===c.n?' sel':''}" data-n="${c.n}" style="background:${c.hex}" title="${c.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20,6 9,17 4,12"/></svg></button>`).join('');
+  g.querySelectorAll('.col-sw').forEach(s=>s.onclick=()=>{setAcc(s.dataset.n);document.getElementById('colPop').classList.remove('on');});
+}
+document.getElementById('cBtn2').onclick=(e)=>{e.stopPropagation();document.getElementById('colPop').classList.toggle('on');};
+document.addEventListener('click',(e)=>{if(!e.target.closest('#colPop')&&!e.target.closest('#cBtn2'))document.getElementById('colPop').classList.remove('on');});
+buildColPicker();setAcc(ACC);
+
+const TIC={ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20,6 9,17 4,12"/></svg>',er:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',nf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'};
+function toast(type,title,desc){const h=document.getElementById('TH'),id='T'+Date.now(),el=document.createElement('div');el.className='toast '+type;el.id=id;el.innerHTML=`<div class="tic">${TIC[type]||TIC.nf}</div><div class="tb"><div class="tt">${xe(title)}</div>${desc?`<div class="td">${xe(desc)}</div>`:''}</div><button class="tx" onclick="rmT('${id}')">${TIC.er}</button>`;h.appendChild(el);setTimeout(()=>rmT(id),4000);}
+function rmT(id){const el=document.getElementById(id);if(!el)return;el.classList.add('bye');setTimeout(()=>el.remove(),220);}
+
+const fabEl=document.getElementById('fab');
+window.addEventListener('scroll',()=>fabEl.classList.toggle('off',scrollY<180),{passive:true});
+fabEl.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+function goP(p){
+  if(curP===p){scrollTo({top:0,behavior:'smooth'});return;}
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-'+p).classList.add('on');
+  document.querySelector(`[data-p="${p}"]`).classList.add('on');
+  curP=p;scrollTo({top:0,behavior:'instant'});
+  if(p==='pub')loadPub();
+  if(p==='dash')loadDash();
+  if(p==='kalk')buildKalk();
+}
+
+function toggleBM(id){const i=BM.indexOf(id);if(i===-1){BM.push(id);toast('ok','Tersimpan','Ditambahkan ke favorit');}else{BM.splice(i,1);toast('nf','Dihapus','Dihapus dari favorit');}localStorage.setItem('s_bm',JSON.stringify(BM));const b=document.querySelector(`.bm[data-id="${id}"]`);if(b){b.classList.toggle('on',BM.includes(id));b.querySelector('svg').setAttribute('fill',BM.includes(id)?'currentColor':'none');}const el=document.getElementById('dBm');if(el)el.textContent=BM.length;}
+
+function copyCard(id){const d=DB.find(x=>x.id===id);if(!d)return;const txt=`${d.n}\nGeneral: ${d.s.g} | Red Dot: ${d.s.r} | Scope 2x: ${d.s.x2} | Scope 4x: ${d.s.x4} | Sniper: ${d.s.sn} | Free Look: ${d.s.fl}\nDPI: ${d.dpi}`;navigator.clipboard.writeText(txt).then(()=>{const b=document.querySelector(`.cpbtn[data-id="${id}"]`);if(b){b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1800);}toast('ok','Tersalin!',d.n+' disalin ke clipboard');}).catch(()=>toast('er','Gagal','Tidak bisa akses clipboard'));}
+
+/* DOWNLOAD PRESET */
+function fmtDevice(d){return`━━━━━━━━━━━━━━━━━━━━━━\n${d.n}\nKategori: ${d.cat}\nDPI Rekomendasi: ${d.dpi}\n\nGeneral    : ${d.s.g}\nRed Dot    : ${d.s.r}\nScope 2x   : ${d.s.x2}\nScope 4x   : ${d.s.x4}\nSniper     : ${d.s.sn}\nFree Look  : ${d.s.fl}\n`;}
+function dlFile(filename,text){
+  const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},200);
+}
+function dlOne(id){
+  const d=DB.find(x=>x.id===id);if(!d)return;
+  const header=`SENSI 2026 — Preset Sensitivitas\nDiunduh dari Kalth Development\n`;
+  dlFile(`sensi-${d.n.replace(/[^a-z0-9]+/gi,'-').toLowerCase()}.txt`,header+fmtDevice(d));
+  toast('ok','Diunduh!',d.n+' tersimpan ke perangkat');
+}
+document.getElementById('dlAllBtn').onclick=()=>{
+  const list=getList();
+  if(!list.length){toast('er','Tidak ada data','Tidak ada perangkat untuk diunduh');return;}
+  const header=`SENSI 2026 — Database Preset Sensitivitas\nTotal: ${list.length} perangkat\nDiunduh dari Kalth Development\n`;
+  const body=list.map(fmtDevice).join('\n');
+  dlFile('sensi-2026-semua-preset.txt',header+body);
+  toast('ok','Diunduh!',list.length+' preset berhasil disimpan');
+};
+
+const barIO=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.bar-fill[data-w]').forEach(b=>{b.style.width=b.dataset.w+'%';b.removeAttribute('data-w');});barIO.unobserve(e.target);}});},{threshold:.08});
+
+function mkBars(s){return BARS.map(({k,l,c,ic})=>{const v=s[k],p=~~(v/200*100);return`<div class="br"><div class="bm2"><span class="bl">${ic}${l}</span><span class="bv">${v}</span></div><div class="bb"><div class="bar-fill ${c}" data-w="${p}"></div></div></div>`;}).join('');}
+
+function buildMini(items,rowId,type){const row=document.getElementById(rowId);if(!row)return;row.innerHTML=items.map(d=>`<div class="mc"><div class="mc-b ${type==='pop'?'hot':'nw'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="8" height="8">${type==='pop'?'<polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"/>':'<circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/>'}</svg>${type==='pop'?'Populer':'Terbaru'}</div><div class="mc-n">${xe(d.n)}</div><div class="mc-s">${xe(d.cat)} · DPI ${d.dpi}</div><div class="mc-g"><div class="mc-c"><span>General</span><b>${d.s.g}</b></div><div class="mc-c"><span>Red Dot</span><b>${d.s.r}</b></div><div class="mc-c"><span>2x</span><b>${d.s.x2}</b></div><div class="mc-c"><span>Free Look</span><b>${d.s.fl}</b></div></div></div>`).join('');}
+
+const CHIC={'All':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>'};
+function buildChips(){const cats=['All',...[...new Set(DB.map(d=>d.cat))].sort()];const row=document.getElementById('CT');row.innerHTML=cats.map(c=>`<button class="chip${CAT===c?' on':''}" data-c="${xe(c)}">${CHIC[c]||CIC[c]||''}${c==='All'?'Semua':c}</button>`).join('');row.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{CAT=ch.dataset.c;buildChips();renderCards();});}
+
+function getList(){const q=Q.toLowerCase();let list=DB.filter(d=>(!q||d.n.toLowerCase().includes(q)||d.cat.toLowerCase().includes(q))&&(CAT==='All'||d.cat===CAT));if(SORT==='az')list.sort((a,b)=>a.n.localeCompare(b.n));else if(SORT==='gen')list.sort((a,b)=>b.s.g-a.s.g);else if(SORT==='dpi')list.sort((a,b)=>b.dpi-a.dpi);return list;}
+
+function renderCards(){
+  const list=getList();
+  document.getElementById('RC').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/></svg>${list.length} perangkat`;
+  const grid=document.getElementById('DG');
+  if(!list.length){grid.innerHTML=`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><h3>Tidak ditemukan</h3><p>Coba kata kunci atau filter lain</p><button class="ebtn" onclick="resetF()">Reset Filter</button></div>`;return;}
+  grid.innerHTML=list.map((d,i)=>{const sv=BM.includes(d.id);const cc=catCls[d.cat]||'';return`<div class="card" style="animation-delay:${i*.03}s"><div class="c-top"><div class="c-inf"><div class="c-nm">${xe(d.n)}</div><div class="c-cat ${cc}">${CIC[d.cat]||''}${xe(d.cat)}</div></div><div class="c-acts"><button class="bm${sv?' on':''}" data-id="${d.id}" onclick="toggleBM(${d.id})" title="Simpan favorit"><svg viewBox="0 0 24 24" fill="${sv?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button><button class="cpbtn" data-id="${d.id}" onclick="copyCard(${d.id})" title="Salin nilai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button class="cpbtn" onclick="dlOne(${d.id})" title="Download preset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button></div></div><div class="bars">${mkBars(d.s)}</div><div class="c-ft"><span class="cfl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>DPI Rekomendasi</span><span class="dpi">${d.dpi}</span></div></div>`;}).join('');
+  grid.querySelectorAll('.card').forEach(c=>barIO.observe(c));
+}
+function resetF(){Q='';CAT='All';SORT='def';document.getElementById('SI').value='';document.getElementById('SS').value='def';buildChips();renderCards();}
+document.getElementById('SI').oninput=function(){Q=this.value;renderCards();};
+document.getElementById('SC').onclick=()=>{document.getElementById('SI').value='';Q='';renderCards();};
+document.getElementById('SS').onchange=function(){SORT=this.value;renderCards();};
+
+async function loadPub(){
+  const el=document.getElementById('CL');el.innerHTML='<div class="ld"><div class="spin"></div></div>';
+  if(!FB){el.innerHTML='<div class="cempty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><p>Firebase tidak tersedia</p></div>';return;}
+  try{const snap=await FB.ref('public-sensi').limitToLast(30).get();const data=snap.val();const items=data?Object.entries(data).map(([k,v])=>({...v,fid:k})).reverse():[];document.getElementById('dCm').textContent=items.length;
+  if(!items.length){el.innerHTML='<div class="cempty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><p>Belum ada kiriman.<br>Jadilah yang pertama!</p></div>';return;}
+  el.innerHTML='<div class="cwrap">'+items.map(it=>`<div class="cc"><div class="cc-h"><div class="cc-av">${xe(ini(it.nickname))}</div><div class="cc-m"><div class="cc-nk">${xe(it.nickname||'Anonim')}</div><div class="cc-dv">${xe(it.device||'Unknown')}</div></div><div class="cc-ts">${ago(it.timestamp||0)}</div></div>${it.title?`<div class="cc-tt">${xe(it.title)}</div>`:''}<div class="cc-vg"><div class="cv"><span>General</span><b>${it.general||'-'}</b></div><div class="cv"><span>Red Dot</span><b>${it.redDot||'-'}</b></div><div class="cv"><span>2x</span><b>${it.scope2x||'-'}</b></div><div class="cv"><span>4x</span><b>${it.scope4x||'-'}</b></div><div class="cv"><span>Sniper</span><b>${it.sniper||'-'}</b></div><div class="cv"><span>Free Look</span><b>${it.freeLook||'-'}</b></div></div>${it.notes?`<div class="cc-note">${xe(it.notes)}</div>`:''}</div>`).join('')+'</div>';}
+  catch(e){el.innerHTML='<div class="cempty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg><p>Gagal memuat. Cek rules Firebase.</p></div>';}
+}
+document.getElementById('pBtn').onclick=async()=>{
+  const nick=document.getElementById('pNk').value.trim(),dev=document.getElementById('pDv').value.trim(),tit=document.getElementById('pTi').value.trim();
+  const vals=[+document.getElementById('pG').value,+document.getElementById('pR').value,+document.getElementById('pS2').value,+document.getElementById('pS4').value,+document.getElementById('pSn').value,+document.getElementById('pFl').value];
+  const notes=document.getElementById('pNo').value.trim();
+  if(!nick||!dev||!tit){toast('er','Form belum lengkap','Nickname, perangkat & judul wajib');return;}
+  if(vals.some(v=>isNaN(v)||v<0||v>200)){toast('er','Nilai tidak valid','Semua sensi harus 0–200');return;}
+  if(!FB){toast('er','Firebase tidak tersedia');return;}
+  const btn=document.getElementById('pBtn');btn.disabled=true;btn.textContent='Mengirim...';
+  try{await FB.ref('public-sensi').push({nickname:nick,device:dev,title:tit,general:vals[0],redDot:vals[1],scope2x:vals[2],scope4x:vals[3],sniper:vals[4],freeLook:vals[5],notes,timestamp:Date.now()});toast('ok','Terkirim!','Setting sensimu sudah live di komunitas');['pNk','pDv','pTi','pG','pR','pS2','pS4','pSn','pFl','pNo'].forEach(id=>document.getElementById(id).value='');loadPub();}
+  catch(e){toast('er','Gagal mengirim','Cek rules Firebase');}
+  btn.disabled=false;btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9 22,2"/></svg>Kirim Setting Sensi';
+};
+
+function buildKalk(){
+  const sel=document.getElementById('cRef');if(sel.options.length)return;
+  DB.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.n+' (DPI '+d.dpi+')';sel.appendChild(o);});
+  ['cA','cB'].forEach(id=>{const s=document.getElementById(id);if(!s.options.length)DB.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.n;s.appendChild(o);});});
+  document.getElementById('cB').selectedIndex=1;
+  buildSaved();buildResPicker();
+}
+document.getElementById('cBtn').onclick=()=>{
+  const refId=+document.getElementById('cRef').value;const dpiA=+document.getElementById('cDA').value||0;const dpiB=+document.getElementById('cDB').value||0;
+  const dev=DB.find(d=>d.id===refId);if(!dev){toast('er','Pilih perangkat dulu');return;}
+  if(!dpiA||!dpiB){toast('er','Masukkan kedua nilai DPI');return;}
+  if(dpiA<50||dpiB<50){toast('er','DPI minimal 50');return;}
+  const ratio=dpiA/dpiB;const labels=['General','Red Dot','Scope 2x','Scope 4x','Sniper','Free Look'];const keys=['g','r','x2','x4','sn','fl'];
+  document.getElementById('cGrid').innerHTML=keys.map((k,i)=>{const orig=dev.s[k];const adj=clamp(Math.round(orig*ratio),0,200);const diff=adj-orig;return`<div class="cri"><span class="crl">${labels[i]}</span><div class="crv">${adj}</div><div class="crd">${diff>0?'+'+diff:diff}</div></div>`;}).join('');
+  document.getElementById('cNote').innerHTML=`Referensi: <b>${dev.n}</b> (DPI ${dpiA}) → DPI kamu ${dpiB} · Rasio ${ratio.toFixed(2)}x`;
+  document.getElementById('cRes').style.display='block';toast('ok','Kalkulasi selesai!','Nilai sudah disesuaikan');
+};
+
+document.getElementById('cmpBtn').onclick=()=>{
+  const idA=+document.getElementById('cA').value,idB=+document.getElementById('cB').value;
+  if(idA===idB){toast('er','Pilih 2 perangkat berbeda');return;}
+  const dA=DB.find(d=>d.id===idA),dB=DB.find(d=>d.id===idB);if(!dA||!dB)return;
+  document.getElementById('lA').textContent=dA.n;document.getElementById('lB').textContent=dB.n;
+  const labels=['General','Red Dot','Scope 2x','Scope 4x','Sniper','Free Look'];const keys=['g','r','x2','x4','sn','fl'];
+  document.getElementById('cBars').innerHTML=keys.map((k,i)=>{const va=dA.s[k],vb=dB.s[k],mx=Math.max(va,vb,1);const pa=~~(va/mx*100),pb=~~(vb/mx*100);return`<div class="cmpbr"><div class="cmptop"><span class="cmplb">${labels[i]}</span><div class="cmpvs"><span class="cmpa">${va}</span><span>vs</span><span class="cmpbv">${vb}</span></div></div><div class="cmptrk"><div class="fa" style="width:${pa}%"></div><div class="fb" style="width:${pb}%"></div></div></div>`;}).join('');
+  document.getElementById('cmpR').classList.add('on');toast('nf','Perbandingan siap','Lihat hasil di bawah');
+};
+
+function buildSaved(){
+  const el=document.getElementById('svdL');const saved=DB.filter(d=>BM.includes(d.id));
+  if(!saved.length){el.innerHTML='<p style="font-size:.73rem;color:var(--t2);text-align:center;padding:.4rem 0">Belum ada perangkat tersimpan.<br>Tap ikon bookmark di kartu perangkat.</p>';return;}
+  el.innerHTML='<div class="svd-list">'+saved.map(d=>`<div class="svd-row"><div class="svd-l"><div class="svd-n">${xe(d.n)}</div><div class="svd-s">Gen:${d.s.g} · Red:${d.s.r} · 2x:${d.s.x2}</div></div><button class="svd-cp" onclick="copyCard(${d.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Salin</button></div>`).join('')+'</div>'
+  +`<button class="cbtn" style="width:100%;justify-content:center;margin-top:11px" onclick="dlSaved()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download Semua Favorit (${saved.length})</button>`;
+}
+function dlSaved(){
+  const saved=DB.filter(d=>BM.includes(d.id));
+  if(!saved.length){toast('er','Belum ada favorit');return;}
+  const header=`SENSI 2026 — Preset Favorit Tersimpan\nTotal: ${saved.length} perangkat\nDiunduh dari Kalth Development\n`;
+  dlFile('sensi-2026-favorit-saya.txt',header+saved.map(fmtDevice).join('\n'));
+  toast('ok','Diunduh!',saved.length+' preset favorit berhasil disimpan');
+}
+
+/* RESOLUTION CALCULATOR */
+const RES_LIST=[
+  {n:'HD+ (720×1600)',w:720,h:1600},
+  {n:'Full HD+ (1080×2400)',w:1080,h:2400},
+  {n:'Full HD+ (1080×2340)',w:1080,h:2340},
+  {n:'WQHD+ (1440×3200)',w:1440,h:3200},
+  {n:'2K (1440×3088)',w:1440,h:3088},
+  {n:'Tablet HD (1200×1920)',w:1200,h:1920},
+  {n:'Tablet 2K (1600×2560)',w:1600,h:2560},
+  {n:'iPhone Standard (1170×2532)',w:1170,h:2532},
+  {n:'iPhone Pro Max (1290×2796)',w:1290,h:2796},
+  {n:'Custom...',w:0,h:0},
+];
+function buildResPicker(){
+  const sel=document.getElementById('resPick');if(sel.options.length)return;
+  RES_LIST.forEach(r=>{const o=document.createElement('option');o.value=r.w+'x'+r.h;o.textContent=r.n;sel.appendChild(o);});
+  sel.onchange=function(){
+    const v=this.value;if(v==='0x0')return;
+    const[w,h]=v.split('x').map(Number);
+    document.getElementById('resW').value=w;document.getElementById('resH').value=h;
+  };
+  sel.selectedIndex=1;sel.onchange.call(sel);
+}
+function gcd(a,b){return b===0?a:gcd(b,a%b);}
+document.getElementById('resBtn').onclick=()=>{
+  const w=+document.getElementById('resW').value||0,h=+document.getElementById('resH').value||0;
+  if(!w||!h){toast('er','Lengkapi lebar & tinggi');return;}
+  if(w<240||h<240){toast('er','Resolusi terlalu kecil');return;}
+  const g=gcd(w,h);const rw=w/g,rh=h/g;
+  const totalPx=(w*h/1e6).toFixed(2);
+  const dpiEst=Math.round(Math.sqrt(w*w+h*h)/6.1);
+  const orient=w>h?'Landscape':'Portrait';
+  document.getElementById('resGrid').innerHTML=`
+    <div class="cri"><span class="crl">Aspect Ratio</span><div class="crv" style="font-size:.95rem">${rw}:${rh}</div></div>
+    <div class="cri"><span class="crl">Total Piksel</span><div class="crv" style="font-size:.95rem">${totalPx}MP</div></div>
+    <div class="cri"><span class="crl">Estimasi DPI</span><div class="crv" style="font-size:.95rem">${dpiEst}</div></div>`;
+  document.getElementById('resNote').innerHTML=`Resolusi <b>${w}×${h}</b> (${orient}) · Rasio aspek <b>${rw}:${rh}</b><br>Estimasi DPI dihitung dari diagonal layar rata-rata 6.1"`;
+  document.getElementById('resRes').style.display='block';toast('ok','Berhasil dihitung!','Detail resolusi siap dilihat');
+};
+
+function loadDash(){
+  document.getElementById('dBm').textContent=BM.length;
+  const cc={};DB.forEach(d=>{cc[d.cat]=(cc[d.cat]||0)+1;});
+  const COL={'Gaming Flagship':'#FF4D1A','Gaming Tablet':'#FF7040','Premium':'#FFAA20','Mid Range':'#3EA6FF','Budget':'#1ED990','Flagship Killer':'#A855FF','iOS Flagship':'#A0A0C0','Android Tablet':'#60C0FF','Tablet iOS':'#88D0FF'};
+  const mx=Math.max(...Object.values(cc));
+  document.getElementById('catL').innerHTML=Object.entries(cc).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<div class="dsr"><div class="dsd" style="background:${COL[c]||'#888'}"></div><span class="dsn">${c}</span><div class="dsbb"><div class="dsbf" style="background:${COL[c]||'#888'};width:${~~(n/mx*100)}%"></div></div><span class="dsc">${n}</span></div>`).join('');
+  if(!FB){document.getElementById('actL').innerHTML='<div style="padding:1rem;text-align:center;font-size:.72rem;color:var(--t2)">Firebase tidak tersedia</div>';return;}
+  FB.ref('public-sensi').limitToLast(8).get().then(snap=>{const data=snap.val();const items=data?Object.entries(data).map(([k,v])=>({...v,fid:k})).reverse():[];document.getElementById('dCm').textContent=items.length;document.getElementById('actL').innerHTML=items.length?items.map(it=>`<div class="ar"><div class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="atx"><div class="atn">${xe(it.nickname||'Anonim')} — ${xe(it.device||'?')}</div><div class="ats">Gen:${it.general||'-'} · Red:${it.redDot||'-'} · 2x:${it.scope2x||'-'}</div></div><div class="atw">${ago(it.timestamp||0)}</div></div>`).join(''):'<div style="padding:1rem;text-align:center;font-size:.72rem;color:var(--t2)">Belum ada aktivitas</div>';}).catch(()=>{document.getElementById('actL').innerHTML='<div style="padding:1rem;text-align:center;font-size:.72rem;color:var(--t2)">Gagal memuat</div>';});
+}
+
+document.getElementById('catG').querySelectorAll('.fb-cat').forEach(b=>{b.onclick=()=>{document.querySelectorAll('.fb-cat').forEach(x=>x.classList.remove('on'));b.classList.add('on');fbCat=b.dataset.c;};});
+document.getElementById('sBtn').onclick=async()=>{
+  const msg=document.getElementById('fM').value.trim(),name=document.getElementById('fN').value.trim();
+  if(!msg){toast('er','Pesan kosong','Tulis pesanmu dulu');return;}
+  if(!FB){toast('er','Firebase tidak tersedia');return;}
+  const btn=document.getElementById('sBtn');btn.disabled=true;btn.textContent='Mengirim...';
+  try{await FB.ref('saran').push({category:fbCat,name:name||'Anonim',message:msg,timestamp:Date.now()});toast('ok','Terima kasih!','Masukanmu sudah diterima tim Kalth Dev');document.getElementById('fM').value='';document.getElementById('fN').value='';}
+  catch(e){toast('er','Gagal mengirim','Coba lagi beberapa saat');}
+  btn.disabled=false;btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9 22,2"/></svg>Kirim Masukan';
+};
+
+(function(){const bg=document.getElementById('spbg');for(let i=0;i<24;i++){const p=document.createElement('div');p.className='sp';const sz=Math.random()>.5?3:2;p.style.cssText=`width:${sz}px;height:${sz}px;left:${~~(Math.random()*100)}%;top:${22+~~(Math.random()*60)}%;--d:${(2+Math.random()*2.4).toFixed(1)}s;--dl:${(Math.random()*3).toFixed(1)}s`;bg.appendChild(p);}})();
+
+window.addEventListener('load',()=>{
+  buildChips();renderCards();
+  buildMini(DB.filter(d=>d.pop),'rPop','pop');
+  buildMini(DB.filter(d=>d.nw).slice(-6).reverse(),'rNew','new');
+  setTimeout(()=>{document.getElementById('splash').classList.add('out');setTimeout(()=>{document.getElementById('splash').style.display='none';document.getElementById('app').classList.add('on');},530);},2500);
+});
+</script></body></html>
